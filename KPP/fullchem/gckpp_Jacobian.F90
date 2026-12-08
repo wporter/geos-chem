@@ -4204,8 +4204,8 @@ IF (DO_JVS(164)) &
 ! JVS(164) = Jac_FULL(28,354)
   JVS(164) = 0.25*B(387)
 IF (DO_JVS(165)) &
-! JVS(165) = Jac_FULL(29,29)
-  JVS(165) = 0
+! JVS(165) = Jac_FULL(28,388)
+  JVS(165) = B(10)
 IF (DO_JVS(166)) &
 ! JVS(166) = Jac_FULL(29,172)
   JVS(166) = B(8)
@@ -4216,8 +4216,8 @@ IF (DO_JVS(168)) &
 ! JVS(168) = Jac_FULL(29,357)
   JVS(168) = B(10)
 IF (DO_JVS(169)) &
-! JVS(169) = Jac_FULL(30,30)
-  JVS(169) = 0
+! JVS(169) = Jac_FULL(29,341)
+  JVS(169) = 1.5*B(1683)
 IF (DO_JVS(170)) &
 ! JVS(170) = Jac_FULL(30,119)
   JVS(170) = 1.5*B(1629)
@@ -4228,8 +4228,8 @@ IF (DO_JVS(172)) &
 ! JVS(172) = Jac_FULL(30,301)
   JVS(172) = 1.5*B(1619)
 IF (DO_JVS(173)) &
-! JVS(173) = Jac_FULL(31,31)
-  JVS(173) = 0
+! JVS(173) = Jac_FULL(30,193)
+  JVS(173) = B(1684)
 IF (DO_JVS(174)) &
 ! JVS(174) = Jac_FULL(31,112)
   JVS(174) = 0.8*B(1630)
@@ -4246,8 +4246,8 @@ IF (DO_JVS(178)) &
 ! JVS(178) = Jac_FULL(31,219)
   JVS(178) = B(1635)
 IF (DO_JVS(179)) &
-! JVS(179) = Jac_FULL(32,32)
-  JVS(179) = 0
+! JVS(179) = Jac_FULL(31,385)
+  JVS(179) = B(759)+B(767)
 IF (DO_JVS(180)) &
 ! JVS(180) = Jac_FULL(32,249)
   JVS(180) = B(714)
