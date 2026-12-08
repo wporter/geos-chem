@@ -30,7 +30,6 @@ MODULE DUST_MOD
   PUBLIC  :: RDUST_ONLINE
   PUBLIC  :: GET_DUST_ALK
   PUBLIC  :: INIT_DUST
-  PUBLIC  :: CLEANUP_DUST
 !
 ! !PRIVATE MEMBER FUNCTIONS:
 !
@@ -55,10 +54,6 @@ MODULE DUST_MOD
   INTEGER               :: id_DALbin3, id_DALbin4, id_DALbin5
   INTEGER               :: id_DALbin6, id_DALbin7, id_DUST01
   INTEGER               :: id_NK01
-
-  ! Arrays
-  REAL(fp), ALLOCATABLE :: FRAC_S(:)
-  REAL(fp), ALLOCATABLE :: SRCE_FUNC(:,:,:)
 
 #ifdef TOMAS
   ! To replicate the obsolete Input_Opt%IDDEP field
@@ -194,9 +189,11 @@ CONTAINS
        IDDST(N) = HCO_GetHcoID( S, HcoState )
     ENDDO
 
-    !$OMP PARALLEL DO       &
-    !$OMP DEFAULT( SHARED ) &
-    !$OMP PRIVATE( N, J, I, A_M2, E_DST )
+    !$OMP PARALLEL DO                                                        &
+    !$OMP DEFAULT( SHARED                                                   )&
+    !$OMP PRIVATE( N, J, I, A_M2, E_DST                                     )&
+    !$OMP COLLAPSE( 2                                                       )&
+    !$OMP SCHEDULE( STATIC                                                  )
     DO J = 1, State_Grid%NY
     DO I = 1, State_Grid%NX
 
@@ -736,14 +733,9 @@ CONTAINS
     ! Dust settling timestep [s]
     DT_SETTL  = GET_TS_CHEM()
 
-    !$OMP PARALLEL DO       &
-    !$OMP DEFAULT( SHARED ) &
-    !$OMP PRIVATE( I,     J,        L,    N,     DEN,  REFF, DP    ) &
-    !$OMP PRIVATE( CONST, AREA_CM2, VTS,  TEMP,  P,    PDP,  SLIP  ) &
-    !$OMP PRIVATE( VISC,  TC0,      DELZ, DELZ1, TOT1, TOT2, FLUX  ) &
-    !$OMP PRIVATE( NA,    ThisSpc,  ND,   S                        )
-
     ! Loop over only the advected dust species
+    ! NOTE: Parallelize over grid columns below instead of over the
+    ! few dust species, which would leave most threads idle.
     DO NA = Ind0, Ind1
 
        ! Look up this species in the species database
@@ -764,6 +756,13 @@ CONTAINS
        CONST   =  2e+0_fp * DEN * REFF**2 * g0 / 9e+0_fp
 
        ! Loop over grid latitude and longitude
+       !$OMP PARALLEL DO                                                     &
+       !$OMP DEFAULT( SHARED                                                )&
+       !$OMP PRIVATE( I,    J,     L,    AREA_CM2, VTS,  TEMP, P, PDP       )&
+       !$OMP PRIVATE( SLIP, VISC,  TC0,  DELZ,     DELZ1                    )&
+       !$OMP PRIVATE( TOT1, TOT2,  FLUX, S                                  )&
+       !$OMP COLLAPSE( 2                                                    )&
+       !$OMP SCHEDULE( STATIC                                               )
        DO J = 1, State_Grid%NY
        DO I = 1, State_Grid%NX
 
@@ -827,12 +826,12 @@ CONTAINS
           ENDDO
 
           ! We know the boundary condition at the model top
-          L           = State_Grid%MaxChemLev
+          L           = State_Met%MaxChemLev
           DELZ        = State_Met%BXHEIGHT(I,J,L)
           Spc(NA)%Conc(I,J,L) =Spc(NA)%Conc(I,J,L) / &
                          ( 1.e+0_fp + DT_SETTL * VTS(L) / DELZ )
 
-          DO L = State_Grid%MaxChemLev-1, 1, -1
+          DO L = State_Met%MaxChemLev-1, 1, -1
              DELZ         = State_Met%BXHEIGHT(I,J,L)
              DELZ1        = State_Met%BXHEIGHT(I,J,L+1)
              Spc(NA)%Conc(I,J,L) = 1.e+0_fp / &
@@ -877,11 +876,11 @@ CONTAINS
           ENDIF
        ENDDO
        ENDDO
+       !$OMP END PARALLEL DO
 
        ! Nullify pointer
        ThisSpc => NULL()
     ENDDO
-    !$OMP END PARALLEL DO
 
     ! Free pointers
     ThisSpc => NULL()
@@ -995,12 +994,13 @@ CONTAINS
 
     IDTEMP = APMIDS%id_DSTBIN1+NDSTB-1
 
-    !$OMP PARALLEL DO       &
-    !$OMP DEFAULT( SHARED ) &
-    !$OMP PRIVATE( I, J, L, N, K, DEN, REFF, DP )       &
-    !$OMP PRIVATE( CONST, VTS, TEMP, P, PDP, SLIP )     &
-    !$OMP PRIVATE( MASS, OLD, VISC, TC0, DELZ, DELZ1  ) &
-    !$OMP SCHEDULE( DYNAMIC )
+    !$OMP PARALLEL DO                                                        &
+    !$OMP DEFAULT( SHARED                                                   )&
+    !$OMP PRIVATE( I, J, L, N, K, DEN, REFF, DP                             )&
+    !$OMP PRIVATE( CONST, VTS, TEMP, P, PDP, SLIP                           )&
+    !$OMP PRIVATE( MASS, OLD, VISC, TC0, DELZ, DELZ1                        )&
+    !$OMP COLLAPSE( 2                                                       )&
+    !$OMP SCHEDULE( DYNAMIC, 8                                              )
     DO J = 1, State_Grid%NY
     DO I = 1, State_Grid%NX
 
@@ -1347,9 +1347,11 @@ CONTAINS
           ENDIF
        ENDIF
 
-       !$OMP PARALLEL DO       &
-       !$OMP DEFAULT( SHARED ) &
-       !$OMP PRIVATE( I, J, L, N )
+       !$OMP PARALLEL DO                                                     &
+       !$OMP DEFAULT( SHARED                                                )&
+       !$OMP PRIVATE( I, J, L, N                                            )&
+       !$OMP COLLAPSE( 4                                                    )&
+       !$OMP SCHEDULE( STATIC                                               )
        DO N = 1, NDUST
        DO L = 1, State_Grid%NZ
        DO J = 1, State_Grid%NY
@@ -1396,9 +1398,11 @@ CONTAINS
     ! TAREA(:,1:NDUST) and ERADIUS(:,1:NDUST) are for
     ! the NDUST FAST-J dust wavelength bins (read into DUST)
     !==============================================================
-    !$OMP PARALLEL DO       &
-    !$OMP DEFAULT( SHARED ) &
-    !$OMP PRIVATE( I, J, L, N, XRH )
+    !$OMP PARALLEL DO                                                        &
+    !$OMP DEFAULT( SHARED                                                   )&
+    !$OMP PRIVATE( I, J, L, N, XRH                                          )&
+    !$OMP COLLAPSE( 4                                                       )&
+    !$OMP SCHEDULE( STATIC                                                  )
     DO N = 1, NDUST
     DO L = 1, State_Grid%NZ
     DO J = 1, State_Grid%NY
@@ -1445,12 +1449,14 @@ CONTAINS
        ENDDO
 
        ! Loop over dust bins, # of wavelengths, and all grid cells
-       !$OMP PARALLEL DO       &
-       !$OMP DEFAULT( SHARED ) &
-       !$OMP PRIVATE( I, J, L, N, W, NOUT, LINTERP, S )
+       !$OMP PARALLEL DO                                                     &
+       !$OMP DEFAULT( SHARED                                                )&
+       !$OMP PRIVATE( I, J, L, N, W, NOUT, LINTERP, S                       )&
+       !$OMP COLLAPSE( 5                                                    )&
+       !$OMP SCHEDULE( STATIC                                               )
        DO W = 1, Input_Opt%NWVSELECT
        DO N = 1, NDUST
-       DO L = 1, State_Grid%MaxChemLev
+       DO L = 1, State_Met%MaxChemLev
        DO J = 1, State_Grid%NY
        DO I = 1, State_Grid%NX
 
@@ -1508,10 +1514,12 @@ CONTAINS
        ! Set dust optical depth diagnostic
        !---------------------------------------------------
        IF ( State_Diag%Archive_AODDust ) THEN
-          !$OMP PARALLEL DO       &
-          !$OMP DEFAULT( SHARED ) &
-          !$OMP PRIVATE( I, J, L )
-          DO L = 1, State_Grid%MaxChemLev
+          !$OMP PARALLEL DO                                                  &
+          !$OMP DEFAULT( SHARED                                             )&
+          !$OMP PRIVATE( I, J, L                                            )&
+          !$OMP COLLAPSE( 3                                                 )&
+          !$OMP SCHEDULE( STATIC                                            )
+          DO L = 1, State_Met%MaxChemLev
           DO J = 1, State_Grid%NY
           DO I = 1, State_Grid%NX
              State_Diag%AODDust(I,J,L) = SUM( tempOD(I,J,L,:,:) )
@@ -1525,10 +1533,12 @@ CONTAINS
 
     ! Archive total dust surface area (sum across all bins)
     IF ( State_Diag%Archive_AerSurfAreaDust ) THEN
-       !$OMP PARALLEL DO       &
-       !$OMP DEFAULT( SHARED ) &
-       !$OMP PRIVATE( I, J, L )
-       DO L = 1, State_Grid%MaxChemLev
+       !$OMP PARALLEL DO                                                     &
+       !$OMP DEFAULT( SHARED                                                )&
+       !$OMP PRIVATE( I, J, L                                               )&
+       !$OMP COLLAPSE( 3                                                    )&
+       !$OMP SCHEDULE( STATIC                                               )
+       DO L = 1, State_Met%MaxChemLev
        DO J = 1, State_Grid%NY
        DO I = 1, State_Grid%NX
           State_Diag%AerSurfAreaDust(I,J,L) = SUM( TAREA(I,J,L,1:NDUST) )
@@ -2076,9 +2086,6 @@ CONTAINS
     id_DUST01 = Ind_('DUST01')
     id_NK01   = Ind_('NK01'  )
 
-    !----------------------------------
-    ! Set up FRAC_S (only for Ginoux)
-    !----------------------------------
     !%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     !% NOTE: LDEAD has not been set by HCOI_GC_INIT yet. This code needs %
     !% to be moved or modified accordingly (mps, 4/9/15)                 %
@@ -2105,44 +2112,6 @@ CONTAINS
     ENDIF
 #endif
 
-#if defined( ESMF_ ) || defined( TOMAS )
-    ! EXPERIMENTAL: For archiving the dust source for GCHP
-    !
-    ! Changed to use the ESMF_ flag and not EXTERNAL_GRID/EXTERNAL_FORCING, as
-    ! WRF-GC which uses these flags does not require SRCE_FUNC (hplin, 1/22/19)
-    ALLOCATE( SRCE_FUNC(State_Grid%NX,State_Grid%NY,3), STAT=AS )
-    IF ( AS /= 0 ) CALL ALLOC_ERR( 'SRCE_FUNC' )
-    SRCE_FUNC = 0.e+0_fp
-#endif
-
   END SUBROUTINE INIT_DUST
-!EOC
-!------------------------------------------------------------------------------
-!                  GEOS-Chem Global Chemical Transport Model                  !
-!------------------------------------------------------------------------------
-!BOP
-!
-! !IROUTINE: cleanup_dust
-!
-! !DESCRIPTION: Subroutine CLEANUP\_DUST deallocates all module arrays.
-!\\
-!\\
-! !INTERFACE:
-!
-  SUBROUTINE CLEANUP_DUST
-!
-! !REVISION HISTORY:
-!  30 Mar 2004 - R. Yantosca - Initial version
-!  See https://github.com/geoschem/geos-chem for complete history
-!EOP
-!------------------------------------------------------------------------------
-!BOC
-    !=================================================================
-    ! CLEANUP_DUST begins here!
-    !=================================================================
-    IF ( ALLOCATED( FRAC_S    ) ) DEALLOCATE( FRAC_S    )
-    IF ( ALLOCATED( SRCE_FUNC ) ) DEALLOCATE( SRCE_FUNC )
-
-  END SUBROUTINE CLEANUP_DUST
 !EOC
 END MODULE DUST_MOD

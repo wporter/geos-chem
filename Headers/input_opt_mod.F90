@@ -16,8 +16,12 @@ MODULE Input_Opt_Mod
 ! !USES:
 !
   USE PRECISION_MOD    ! For GEOS-Chem Precision (fp)
-#if defined( ESMF_ )
-    USE pFlogger
+#ifdef MAPL_ESMF
+#ifdef MAPL3
+  USE pflogger, only: logger_t => logger
+#else
+  USE pFlogger
+#endif
 #endif
 
   IMPLICIT NONE
@@ -195,7 +199,7 @@ MODULE Input_Opt_Mod
      LOGICAL                     :: USE_ONLINE_O3
      LOGICAL                     :: USE_O3_FROM_MET
      LOGICAL                     :: USE_TOMS_O3
-     ! for nitrate aerosol photolysis (TMS, 23/08/2018)
+     LOGICAL                     :: CloudJ_Verbose     ! sets Cloud-J var LPRTJ
      LOGICAL                     :: hvAerNIT
      REAL(fp)                    :: hvAerNIT_JNIT
      REAL(fp)                    :: hvAerNIT_JNITs
@@ -349,6 +353,7 @@ MODULE Input_Opt_Mod
      LOGICAL                     :: LGTMM
      CHARACTER(LEN=255)          :: GTMM_RST_FILE
      LOGICAL                     :: LARCTICRIV
+     LOGICAL                     :: LHighSoil 
      LOGICAL                     :: LKRedUV
 
      !----------------------------------------
@@ -450,10 +455,14 @@ MODULE Input_Opt_Mod
      INTEGER                     :: LINOZ_NFIELDS
      REAL(fp),           POINTER :: LINOZ_TPARM(:,:,:,:)
 
-#if defined( ESMF_ )
+#ifdef MAPL_ESMF
+#ifdef MAPL3
+     class(logger_t), pointer    :: lgr
+#else     
      ! ESMF logger
      class(Logger), pointer      :: lgr
      Character(Len=255)          :: compname
+#endif
 #endif
 
   END TYPE OptInput
@@ -693,11 +702,12 @@ CONTAINS
     Input_Opt%USE_ONLINE_O3         = .FALSE.
     Input_Opt%USE_O3_FROM_MET       = .FALSE.
     Input_Opt%USE_TOMS_O3           = .FALSE.
-    Input_Opt%hvAerNIT               = .FALSE.
-    Input_Opt%hvAerNIT_JNIT          = 0.0_fp
-    Input_Opt%hvAerNIT_JNITs         = 0.0_fp
-    Input_Opt%JNITChanA              = 0.0_fp
-    Input_Opt%JNITChanB              = 0.0_fp
+    Input_Opt%hvAerNIT              = .FALSE.
+    Input_Opt%CloudJ_Verbose        = .FALSE.
+    Input_Opt%hvAerNIT_JNIT         = 0.0_fp
+    Input_Opt%hvAerNIT_JNITs        = 0.0_fp
+    Input_Opt%JNITChanA             = 0.0_fp
+    Input_Opt%JNITChanB             = 0.0_fp
 
     !----------------------------------------
     ! RADIATION MENU fields (for RRTMG only)
@@ -867,6 +877,9 @@ CONTAINS
     Input_Opt%LPREINDHG              = .FALSE.
     Input_Opt%LGTMM                  = .FALSE.
     Input_Opt%GTMM_RST_FILE          = ''
+    Input_Opt%LARCTICRIV             = .FALSE.
+    Input_Opt%LHighSoil              = .FALSE.
+    Input_Opt%LKRedUV                = .FALSE.
 
     !----------------------------------------
     ! CH4 MENU fields
@@ -953,11 +966,13 @@ CONTAINS
 
     Input_Opt%LINOZ_TPARM            = 0.0_fp
 
-#if defined( ESMF_ )
+#ifdef MAPL_ESMF
+#ifndef MAPL3
     ! Logger handle is set up by Chem_GridCompMod
     Input_Opt%lgr => NULL()
-    ! Component name is acquired externally - this is a placeholder
+    ! Component name is acquired externally - this is a placeholder and might not be necessary in MAPL3
     Input_Opt%compname = 'GC'
+#endif
 #endif
 
   END SUBROUTINE Set_Input_Opt
@@ -1092,7 +1107,7 @@ CONTAINS
     ENDIF
 #endif
 
-#if defined( ESMF_ )
+#ifdef MAPL_ESMF
     If (Associated(Input_Opt%lgr)) Input_Opt%lgr => NULL()
 #endif
 

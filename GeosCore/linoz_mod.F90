@@ -330,11 +330,13 @@ CONTAINS
        !   CALL FLUSH(6)
        !END IF
 
-       !$OMP PARALLEL DO       &
-       !$OMP DEFAULT( SHARED ) &
-       !$OMP PRIVATE( I,       J,     LBOT,   LPOS,   L      ) &
-       !$OMP PRIVATE( CLIMPML, DERO3, CLIMO3, DERCO3, DCO3   ) &
-       !$OMP PRIVATE( DERTMP,  DTMP,  SSO3,   DMASS )
+       !$OMP PARALLEL DO                                                     &
+       !$OMP DEFAULT( SHARED                                                )&
+       !$OMP PRIVATE( I,       J,     LBOT,   LPOS,   L                     )&
+       !$OMP PRIVATE( CLIMPML, DERO3, CLIMO3, DERCO3, DCO3                  )&
+       !$OMP PRIVATE( DERTMP,  DTMP,  SSO3,   DMASS                         )&
+       !$OMP COLLAPSE( 2                                                    )&
+       !$OMP SCHEDULE( DYNAMIC, 8                                           )
        DO J = 1, JM
        DO I = 1, IM
 
@@ -352,11 +354,11 @@ CONTAINS
 
           !IF ( Input_Opt%Verbose ) CALL DEBUG_MSG('DONE GET_PEDGE')
 
-#if defined( ESMF_ ) || defined( EXTERNAL_GRID ) || defined( EXTERNAL_FORCING )
+#if defined( EXTERNAL_GRID ) || defined( EXTERNAL_FORCING )
           !-----------------------------------------------------------
           !       %%%%%%% GEOS-Chem HP (with ESMF & MPI) %%%%%%%
           !
-          ! When we are connecting to the GEOS-5 GCM, we don't define
+          ! When we are connecting to a GCM, we don't define
           ! L_OVERWRLD.  We cannot know the maximum extent of the
           ! tropopause in the GCM; we instead have to diagnose it at
           ! every timestep by comparing the pressure at a grid box to

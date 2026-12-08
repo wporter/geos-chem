@@ -427,7 +427,7 @@ CONTAINS
     REAL*8  :: AERAREA1(NSO4+NSEA+NDSTB+4)
     REAL*8  :: AERDRYR1(NSO4+NSEA+NDSTB+4)
     REAL*8  :: GAMMAPM1(NTYP)
-    INTEGER :: NCOAG1,NCOAG2
+    INTEGER :: NCOAG1,NCOAG2,NCOAG4
     INTEGER, PARAMETER :: IFSITEADD = 1
 
     !REAL*8  :: SITEOUT(MAXSITE,LOUT,35),YTOP(MAXSITE,2)
@@ -510,7 +510,7 @@ CONTAINS
     REAL*8                   :: HETP_HCl,   HETP_Na,   HETP_Ca,    HETP_K
     REAL*8                   :: HETP_Mg,    HETP_H,    HETP_OH,    HETP_LWC
     REAL*8                   :: HETP_frNa,  HETP_frCa, HETP_frK,   HETP_frMg
-    REAL*8                   :: HETP_frSO4, HETP_num
+    REAL*8                   :: HETP_frSO4, HETP_num,  HETP_IONIC
 
     !--------------------------------------------------------------------------
     ! These do not appear to be used anymore (bmy, 6/18/19)
@@ -723,24 +723,25 @@ CONTAINS
     !$OMP END PARALLEL DO
 
     if(IFDOISRP==1.or.IFDOISRP==2.or.IFDOISRP==3.or.IFDOISRP==4)then
-       !******* DO ISORROPIA *******
-       !$OMP PARALLEL DO                                                      &
-       !$OMP DEFAULT( SHARED )                                                &
-       !$OMP PRIVATE( I,    J,      L,       N,      WI,   WT,  GAS1,  TEMPI )&
-       !$OMP PRIVATE( RHI,  VOL,    TSO4,    TNH3,   TNA,  TCL, ANO3, GNO3  ) &
-       !$OMP PRIVATE( TCA,  TMG,    TK,      SCASI                          ) &
-       !$OMP PRIVATE( TNO3, AERLIQ, OTHER,   TNH4,   TNIT                   ) &
-       !$OMP PRIVATE( TSO4COAT ,DNH3MAX            )                          &
-       !$OMP PRIVATE( TH2O, XM,VRATIO)                                        &
-       !$OMP PRIVATE( SO4_bin_sum, SEA_bin_sum)                               &
-       !$OMP PRIVATE( HETP_SO4,   HETP_HSO4, HETP_CaSO4, HETP_NH4             ) &
-       !$OMP PRIVATE( HETP_NH3,   HETP_NO3,  HETP_HNO3,  HETP_Cl              ) &
-       !$OMP PRIVATE( HETP_HCl,   HETP_Na,   HETP_Ca,    HETP_K               ) &
-       !$OMP PRIVATE( HETP_Mg,    HETP_H,    HETP_OH,    HETP_LWC             ) &
-       !$OMP PRIVATE( HETP_frNa,  HETP_frCa, HETP_frK,   HETP_frMg            ) &
-       !$OMP PRIVATE( HETP_frSO4, HETP_num                                    ) &
-       !$OMP COLLAPSE( 3                                                      ) &
-       !$OMP SCHEDULE( DYNAMIC, 8                                             )
+       !******* DO AEROSOL THERMODYNAMICAL EQUILIBRIUM *******
+       !$OMP PARALLEL DO                                                     &
+       !$OMP DEFAULT( SHARED )                                               &
+       !$OMP PRIVATE( I,          J,          L,           M                )&
+       !$OMP PRIVATE( N,          WI,         WT,          GAS1             )&
+       !$OMP PRIVATE( TEMPI,      RHI,        VOL,         TSO4             )&
+       !$OMP PRIVATE( TNH3,       TNA,        TCL,         ANO3             )&
+       !$OMP PRIVATE( GNO3,       TCA,        TMG,         TK               )&
+       !$OMP PRIVATE( TNO3,       AERLIQ,     OTHER,       TNH4             )&
+       !$OMP PRIVATE( TNIT,       TSO4COAT,   DNH3MAX,     TH2O             )&
+       !$OMP PRIVATE( XM,         VRATIO,     SO4_bin_sum, SEA_bin_sum      )&
+       !$OMP PRIVATE( HETP_SO4,   HETP_HSO4,  HETP_CaSO4,  HETP_NH4         )&
+       !$OMP PRIVATE( HETP_NH3,   HETP_NO3,   HETP_HNO3,   HETP_Cl          )&
+       !$OMP PRIVATE( HETP_HCl,   HETP_Na,    HETP_Ca,     HETP_K           )&
+       !$OMP PRIVATE( HETP_Mg,    HETP_H,     HETP_OH,     HETP_LWC         )&
+       !$OMP PRIVATE( HETP_frNa,  HETP_frCa,  HETP_frK,    HETP_frMg        )&
+       !$OMP PRIVATE( HETP_frSO4, HETP_num,   HETP_IONIC                    )&
+       !$OMP COLLAPSE( 3                                                    )&
+       !$OMP SCHEDULE( DYNAMIC, 8                                           )
        DO L = 1, State_Grid%NZ
        DO J = 1, State_Grid%NY
        DO I = 1, State_Grid%NX
@@ -852,18 +853,73 @@ CONTAINS
              WI(7)    = MAX( TK,   CONMIN )
              WI(8)    = MAX( TMG,  CONMIN )
 
+             ! Zero variables for safety's sake
+             GAS1       = 0.0d0
+             AERLIQ     = 0.0d0
+             HETP_SO4   = 0.0d0
+             HETP_HSO4  = 0.0d0
+             HETP_CaSO4 = 0.0d0
+             HETP_NH4   = 0.0d0
+             HETP_NH3   = 0.0d0
+             HETP_NO3   = 0.0d0
+             HETP_HNO3  = 0.0d0
+             HETP_Cl    = 0.0d0
+             HETP_HCl   = 0.0d0
+             HETP_Na    = 0.0d0
+             HETP_Ca    = 0.0d0
+             HETP_K     = 0.0d0
+             HETP_Mg    = 0.0d0
+             HETP_H     = 0.0d0
+             HETP_OH    = 0.0d0
+             HETP_LWC   = 0.0d0
+             HETP_frNa  = 0.0d0
+             HETP_frCa  = 0.0d0
+             HETP_frK   = 0.0d0
+             HETP_frMg  = 0.0d0
+             HETP_frSO4 = 0.0d0
+             HETP_IONIC = 0.0d0
+             HETP_num   = 0.0d0
+
              ! Perform aerosol thermodynamic equilibrium
-             ! For safety
-             GAS = 0.0d0
-             AERLIQ = 0.0d0
-             Call MACH_HETP_Main_15Cases( WI(2), WI(3), WI(4), WI(1), WI(5),            &
-                                          WI(6), WI(7), WI(8), TEMPI, RHI,              &
-                                          HETP_SO4,   HETP_HSO4, HETP_CaSO4, HETP_NH4,  &
-                                          HETP_NH3,   HETP_NO3,  HETP_HNO3,  HETP_Cl,   &
-                                          HETP_HCl,   HETP_Na,   HETP_Ca,    HETP_K,    &
-                                          HETP_Mg,    HETP_H,    HETP_OH,    HETP_LWC,  &
-                                          HETP_frNa,  HETP_frCa, HETP_frK,   HETP_frMg, &
-                                          HETP_frSO4, HETP_num                          )
+             Call MACH_HETP_Main_15Cases(                                    &
+                  !
+                  ! --- Inputs ---
+                  TS          = WI(2),                                       &
+                  TA          = WI(3),                                       &
+                  TN          = WI(4),                                       &
+                  TNa         = WI(1),                                       &
+                  TCl         = WI(5),                                       &
+                  TCa         = WI(6),                                       &
+                  TK          = WI(7),                                       &
+                  TMg         = WI(8),                                       &
+                  temp        = TEMPI,                                       &
+                  rh          = RHI,                                         &
+                  !
+                  ! --- Outputs ---
+                  SO4         = HETP_SO4,                                    &
+                  HSO4        = HETP_HSO4,                                   &
+                  CaSO4       = HETP_CaSO4,                                  &
+                  NH4         = HETP_NH4,                                    &
+                  NH3         = HETP_NH3,                                    &
+                  NO3         = HETP_NO3,                                    &
+                  HNO3        = HETP_HNO3,                                   &
+                  Cl          = HETP_Cl,                                     &
+                  HCl         = HETP_HCl,                                    &
+                  Na          = HETP_Na,                                     &
+                  Ca          = HETP_Ca,                                     &
+                  K           = HETP_K,                                      &
+                  Mg          = HETP_Mg,                                     &
+                  H           = HETP_H,                                      &
+                  OH          = HETP_OH,                                     &
+                  LWC         = HETP_LWC,                                    &
+                  frNa        = HETP_frNa,                                   &
+                  frCa        = HETP_frCa,                                   &
+                  frK         = HETP_frK,                                    &
+                  frMg        = HETP_frMg,                                   &
+                  frSO4       = HETP_frSO4,                                  &
+                  IONIC       = HETP_IONIC,                                  &
+                  case_number = HETP_num                                    )
+
              ! Spoof ISORROPIA outputs which are still used
              GAS1(1) = HETP_NH3
              GAS1(2) = HETP_HNO3
@@ -1083,7 +1139,7 @@ CONTAINS
 !    !$OMP PRIVATE( XQ,PLVSOG01,PLVSOG1,GFTOT1,GFTOT2,DENWET1,DENWET2)       &
 !    !$OMP PRIVATE( IACT10,IACT20,IACT30,FCLOUD1,AERAREA1,AERDRYR1,GAMMAPM1) &
 !    !$OMP PRIVATE( RACT1,RACT2,RACT3)                                       &
-!    !$OMP PRIVATE( NCOAG1,NCOAG2)                                           &
+!    !$OMP PRIVATE( NCOAG1,NCOAG2,NCOAG4)                                    &
 !    !$OMP PRIVATE( YSPGF,XBCLIFE,XOCLIFE,XCSNH3)                            &!Yu+
 !    !$OMP PRIVATE( XOH, XSINK,XAREA,XX0,XX1,DXX,ACS,XLAT, XLON,XAMINE)      &
 !    !$OMP PRIVATE( KYEAR,KMON,KDAY,KHOUR,KMIN,ISITE,JSITE,NSITE)            &
@@ -1383,6 +1439,7 @@ CONTAINS
 
           NCOAG1 = NCOAG3D(I,J,L,1)
           NCOAG2 = NCOAG3D(I,J,L,2)
+          NCOAG4 = NCOAG3D(I,J,L,3)
 
           YCLDLIQ=  State_Met%QL(I,J,L)*State_Met%AIRDEN(I,J,L)*1E3  ! Cloud liquid water content [g/m3]
 
@@ -1390,7 +1447,7 @@ CONTAINS
           !VZ = 3.d0 ! vertical velocity in m/s
 
           CALL APM_PHYS(I,J,L, &
-                 NCOAG1,NCOAG2,IACT10,IACT20,IACT30, &
+                 NCOAG1,NCOAG2,NCOAG4,IACT10,IACT20,IACT30, &
                  RACT1,RACT2,RACT3,NTEMPOUT1, &
                  State_Met%AIRDEN(I,J,L), &
                  PRESS,YSIGMA,TK,RHIN,XQ,PLVSOG01,PLVSOG1,CACID,PACID,CNH3, &
@@ -1550,6 +1607,7 @@ CONTAINS
           GAMMAPM(I,J,L,:) = GAMMAPM1(:)
           NCOAG3D(I,J,L,1)=NCOAG1 ! count step that coag is not call in the grid
           NCOAG3D(I,J,L,2)=NCOAG2 ! count step that coag is not call in the grid
+          NCOAG3D(I,J,L,3)=NCOAG4 ! count step that BC/OC coag is not called in the grid
 
           Spc(APMIDS%id_SO4G)%Conc(I,J,L)=  CACID*VOL*M1ACID*1.d6
 
@@ -2417,7 +2475,7 @@ CONTAINS
 
     USE ErrCode_Mod
     Use Input_Opt_Mod,  ONLY : OptInput
-    USE State_Chm_Mod,  ONLY : ChmState
+    USE State_Chm_Mod,  ONLY : ChmState, Ind_
     Use State_Diag_Mod, ONLY : DgnState
     USE State_Grid_Mod, ONLY : GrdState
     USE State_Met_Mod,  ONLY : MetState
@@ -2538,6 +2596,10 @@ CONTAINS
 
     RC = GC_SUCCESS
 
+    ! Species indices for O3 and CO (used by the radiative forcing calculation)
+    id_O3 = Ind_('O3')
+    id_CO = Ind_('CO')
+
     LEV = State_Grid%NZ+1
 
     WRITE(6,*)'    - APM RADF_DRIV  '
@@ -2629,7 +2691,7 @@ CONTAINS
     !$OMP PRIVATE( WCL, WCI )                           &
     !$OMP PRIVATE( SALB )                               &
     !$OMP PRIVATE( YYAOD,BEXTL13,YVIS,RHL1 )            &
-    !$OMP PRIVATE( YYAOD1 )                             &
+    !$OMP PRIVATE( YYAOD1, YYAOD3 )                      &
     !$OMP PRIVATE( YYAODT )                             &
     !$OMP PRIVATE( PSURF,TSURF,SCOS )                   &
     !$OMP PRIVATE( AIRD,P1D,PE1D,PDP,T1D,TE1D)          &
@@ -2941,6 +3003,8 @@ CONTAINS
        TFDL = 0.
        TFLA = 0.
        THRL = 0.
+       WCL  = 0.0d0
+       WCI  = 0.0d0
 
        ! Total
        !CALL APM_RADF(J,I,State_Grid%NZ,LEV,NBS,NBL,                    &
@@ -5758,10 +5822,10 @@ CONTAINS
     IF ( RC /= GC_SUCCESS ) RETURN
     SO2toSO4 = 0d0
 
-    ALLOCATE( NCOAG3D(NX,NY,NZ,2), STAT=RC )
+    ALLOCATE( NCOAG3D(NX,NY,NZ,3), STAT=RC )
     CALL GC_CheckVar( 'apm_driv_mod.F%NCOAG3D', 0, RC )
     IF ( RC /= GC_SUCCESS ) RETURN
-    NCOAG3D = 0d0
+    NCOAG3D = 0
 
     ALLOCATE( IACT1(NX,NY,NZ), STAT=RC )
     CALL GC_CheckVar( 'apm_driv_mod.F%IACT1', 0, RC )
@@ -5796,12 +5860,12 @@ CONTAINS
     ALLOCATE( BCLIFE( NX, NY, NZ ), STAT=RC )
     CALL GC_CheckVar( 'apm_driv_mod.F%BCLIFE', 0, RC )
     IF ( RC /= GC_SUCCESS ) RETURN
-    PLVSOG = 0d0
+    BCLIFE = 0d0
 
     ALLOCATE( OCLIFE( NX, NY, NZ ), STAT=RC )
     CALL GC_CheckVar( 'apm_driv_mod.F%OCLIFE', 0, RC )
     IF ( RC /= GC_SUCCESS ) RETURN
-    PLVSOG = 0d0
+    OCLIFE = 0d0
 
     ALLOCATE( IFOUTIJ( NX, NY ) )
     CALL GC_CheckVar( 'apm_driv_mod.F%IFOUTIJ', 0, RC )
@@ -5983,14 +6047,14 @@ CONTAINS
     ZTCLB = 0.0D0
 
     ALLOCATE( ZTFUL(NX,NY,NTYP), STAT=RC )
-    CALL GC_CheckVar( 'apm_driv_mod.F%', 0, RC )
+    CALL GC_CheckVar( 'apm_driv_mod.F%ZTFUL', 0, RC )
     IF ( RC /= GC_SUCCESS ) RETURN
-    ALBDRR = 0.0D0
+    ZTFUL = 0.0
 
     ALLOCATE( ZTFDL(NX,NY,NTYP), STAT=RC )
-    CALL GC_CheckVar( 'apm_driv_mod.F%', 0, RC )
+    CALL GC_CheckVar( 'apm_driv_mod.F%ZTFDL', 0, RC )
     IF ( RC /= GC_SUCCESS ) RETURN
-    ALBDRR = 0.0D0
+    ZTFDL = 0.0
 
     ALLOCATE( ZTFLA(NX,NY,NTYP), STAT=RC )
     CALL GC_CheckVar( 'apm_driv_mod.F%ZTFLA', 0, RC )
@@ -6198,9 +6262,9 @@ CONTAINS
     AAODOUT1 = 0.0D0
 
     ALLOCATE( AODOUT3(NX,NY), STAT=RC )
-    CALL GC_CheckVar( 'apm_driv_mod.F%', 0, RC )
+    CALL GC_CheckVar( 'apm_driv_mod.F%AODOUT3', 0, RC )
     IF ( RC /= GC_SUCCESS ) RETURN
-    ALBDRR = 0.0D0
+    AODOUT3 = 0.0
 
     ALLOCATE( AAODOUT3(NX,NY), STAT=RC )
     CALL GC_CheckVar( 'apm_driv_mod.F%AAODOUT3', 0, RC )

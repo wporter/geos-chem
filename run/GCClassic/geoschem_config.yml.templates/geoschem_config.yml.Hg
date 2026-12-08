@@ -20,7 +20,7 @@ simulation:
     activate: false
     on_cores: root       # Allowed values: root all
   use_gcclassic_timers: ${RUNDIR_USE_GCCLASSIC_TIMERS}
-  read_restart_as_real8: false
+  read_restart_as_real8: ${RUNDIR_READ_RESTART_AS_REAL8}
 
 #============================================================================
 # Grid settings
@@ -136,6 +136,7 @@ Hg_simulation_options:
     use_dynamic_ocean_Hg: false
     use_preindustrial_Hg: false
     use_arctic_river_Hg: true
+    use_larger_Hg0_soil_emissions: false 
 
   chemistry:
     tie_HgIIaq_reduction_to_UVB: true

@@ -4,14 +4,189 @@ This file documents all notable changes to the GEOS-Chem repository starting in 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased] - TBD
+## [14.8.1] - 2026-12-02
+### Added
+- Added `Is_DryAlt` flag for SO4, NIT, NH4, SOAS in `run/shared/species_database.yml` to enable the `SpeciesConcALT1` diagnostic for these species
+- Added `.gitattributes`, `CITATION.cff`, `GOVERNANCE.md`, `SECURITY.md` for GitHub
+- Added `CLAUDE.md`, which gives guidance to Claude Code AI
+- Added `.release/changeVersionNumbers.sh` to change version numbers in relevant files in this repository
+- Added AI disclosure section to `.github/PULL_REQUEST_TEMPLATE.md`
+- Added `.github/dependabot.yml` to open monthly version-update PRs for GitHub Actions against `main`
+- Added GCHP operational example environment file and run script for the Imperial College London (ICL) HX2 cluster in `run/GCHP/runScriptSamples/operational_examples/icl_hx2`
+- Added option to turn off pre-advection scaling of mixing ratios in GCHP that conserves mass in initial restart file
+- Added developer-only GCHP MAPL3 run directory option to `run/GCHP/createRunDir.sh`, offered only if `GCHP_MAPL3_DEV=y`
+
+### Changed
+- Updated the Hg0 soil emissions parameterization to improve the response of emissions to light availability
+- Disallowed the GC-Classic `SatDiagn` and `SatDiagnEdge` collections from being subset, or from being specified without `hrrange`
+- Improved error checks in GC-Classic History modules to mitigate side-effects caused by bad or missing input in `HISTORY.rc`
+- Standardized the format of error messages in GC-Classic History modules
+- Converted `GTMM/CMakeLists.txt` line endings from CRLF to LF, per `.gitattributes`
+- Changed `#MINVERSION` to 3.5.0 in `KPP/custom/custom.kpp`, to match the `fullchem`, `carbon`, and `Hg` mechanisms
+- Retitled `test/README.md` so it no longer names the GCClassic-only path `src/GEOS-Chem/test`
+- Added GitHub language-detection overrides to `.gitattributes` to avoid spurious CodeQL GitHub Action errors
+- Separated `CH4/CO2/CO/OCS_DATA` switches in `HEMCO_Config.rc.carbon` for GCHP to note they are not editable
+- Updated `keyValueUpdate` in `run/shared/singleCarbonSpecies.sh` to be tolerant of TABs and variable spacing; Added an error check as well.
+- Moved `FSOL` array from `GeosCore/convection_mod.F90` to `State_Chm%FSOL`, now dimensioned with `State_Chm%nWetDep`
+- Updated the Intel VTune scripts (for Harvard Cannon) to move profiling output to its own folder and to generate reports automatically
+- Updated `SET_SO2` in `KPP/fullchem/fullchem_SulfurChemFuncs.F90` to ensure `RC` and `size_res` are defined before exiting
+- Changed scheduling from `DYNAMIC` to `STATIC` in parallel loops with uniform work per grid box (`aerosol_mod`, `sulfate_mod`, `ucx_mod`, `diagnostics_mod`, `wetscav_mod`)
+- Changed scheduling to `SCHEDULE( STATIC, State_Grid%NX  )`, in parallel loops where most of the work is done near the top of the atmosphere
+- Updated MAPL3 code for compatibility with latest MAPL develop branch without breaking changes for MAPL2
+- Optimized parallel loops in `GeosUtil`, `History`, and `ObsPack` source code modules
+- Updated `GeosUtil/timers_mod.F90` to use `OMP_GET_MAX_THREADS` instead of `OMP_GET_NUM_THREADS`
+
+### Fixed
+- Fixed parallelization errors in `GeosCore/apm_driv_mod.F90`
+- Fixed several more parallelization issues in `GeosCore/*.F90` modules
+- Fixed date range in `HEMCO_Config.rc.gmao_metfields_0125`
+- Fixed minor issues with longer intervals in GC-Classic History diagnostics
+- Fixed vertical coordinate variables in `History/history_netcdf_mod.F90` for collections whose `levels` do not start at 1
+- Fixed `Set_Boundary_Conditions` so that the CH4 BC perturbation (carbon nested-grid simulations) is applied only once per BC update and is thread-safe
+- Fixed CodeQL security alert `py/incomplete-url-substring-sanitization` by using the `urlparse` in `run/shared/download_data.py`
+- Fixed bug preventing GC-Classic instantaneous diagnostics with frequency, duration, and heartbeat all equal
+- Fixed thread-unsafe error handling in the KPP parallel loops of `GeosCore/fullchem_mod.F90`, `GeosCore/mercury_mod.F90`, and `GeosCore/carbon_gases_mod.F90`
+- Fixed thread-unsafe error handling in several routines
+- Fixed race condition on longitude & latitude in routine `Ocean_Mercury_Flux` (in `GeosCore/ocean_mercury_mod.F90`)
+- Fixed nondeterministic APM results caused by the uninitialized counter `NCOAG4` in `APM_PHYS`; it is now stored in `NCOAG3D` between timesteps
+- Fixed copy-paste errors in `INIT_APM3D` and `APM_RADFDRIV` that prevented certain variables from being initialized before being used
+- Fixed incorrect POG1, POG2, and STYR entries in the `GFED4_CLIMATOLOGY` sections of the `HEMCO_Config.rc.fullchem` template files
+
+### Removed
+- Removed invalid OpenMP directives from the `MPI_LOAD_BALANCE` block of `GeosCore/fullchem_mod.F90`, which caused GCHP compilation to fail with `-DOMP=ON`
+- Removed confusing comments from `KPP/fullchem/fullchem_HetStateFuncs.F90`
+- Took out `(((METEOROLOGY` brackets in `HEMCO_Config.rc.carbon`, as GCHP uses ExtData instead. 
+- Removed TAB characters in `HEMCO_Config.rc.carbon` templates for GC-Classic and GCHP
+- Removed redundant zeroing of the `FSOL` array, which was a significant computational bottleneck
+- Removed unused variables `ISTATUS`, `RCNTRL`, and `RSTATE` from `GeosCore/carbon_gases_mod.F90`
+- Removed nested parallel loops in `GeosCore/vdiff_mod.F90` and `GeosCore/tpcore_fvdas_mod.F90`; they just add overhead
+- Removed `USE` statement importing `OCEAN_MERCURY_FLUX` from routine `EMISSMERCURY`; it's not called and is thus dead code
+- Removed nested `!$OMP PARALLEL` clauses from `ConvertBox*` routines in `GeosUtil/unitconv_mod.F90`
+
+## [14.8.0] - 2026-09-11
+### Added
+- Added PSO4AQ and PH2SO4 as a product to certain reactions; see `KPP/fullchem/CHANGELOG_fullchem.md`
+- Added methanediol (MDL) as a transported gas-phase species and to the KPP fullchem and custom mechanisms
+- Added routine `Cloud_CH2O_MDL` in `KPP/fullchem/fullchem_SulfurChemFuncs.F90`
+- Added multiphase sulfate chemistry, cloud Hplus diagnostic, and related prod/loss species per Travis et al. (2025), see `KPP/fullchem/CHANGELOG_fullchem.md`
+- Added `IONIC` output argument in calls to HETP driver routine `MACH_HETP_Main15Cases`
+- Added APM restart file paths to `run/shared/download_data.yml`
+- Added for TOMAS, organic and Dunne new particle formation, 3D GFAS capability, and updates for accomodation coefficients
+- Added code blocks for MAPL3 code in development
+- Added GCHP utility script extractPerformance.sh to scrape allPEs.log for timing summary in GCHP run directories
+- Added GCHP build scripts to GCHP runScriptSamples for Harvard
+- Added several additional run, build, and utility scripts to GCHP runScriptSamples for Harvard and AWS pcluster
+- Added calls to KPP `Initialize` routine from `INIT_FULLCHEM` and `INIT_MERCURY` to specify an absolute tolerance threshold for passive species
+
+### Changed
+- Renamed `State_Chm%Isorrop*` fields to `State_Chm%Ate*` (aerosol thermodynamical equilibrium), as ISORROPIA is no longer used
+- Updated routine `fullchem_SetStateHet` to accept `id_DSTbin{1..7}`, `id_pFe`, `id_SO2`, and `id_SO4` as arguments
+- Renamed `CRITRH` to `RH_35_PERCENT` and `CRITRH2` to `RH_50_PERCENT` in `KPP/fullchem/fullchem_RateLawFuncs.F90`
+- Added DSTbin{1..7}, SO2, SO4, and pFE species ID flags to the `SetStateHet` routine in `KPP/fullchem_HetStateFuncs.F90` and `KPP/stubs/stub_fullchem_HetStateFuncs.F90`
+- Updated `run/shared/download_data.py` and `run/shared/setupForRestarts.sh` to read APM restart file paths
+- Selected RODAS3.1 as the default integration method for the fullchem mechanism; Regenerated fullchem solver files with KPP 3.4.0
+- Updated the minimum version of KPP needed to build the fullchem mechanism from 3.2.0 to 3.4.0
+- Changed C-preprocessor switch `MODEL_` to `MODEL_EXTERNAL`, and `ESMF_` to `USE_ESMF`
+- Changed the order of DO loops in `GeosCore/tomas_mod.F90` from `I-J-L` to `L-J-I` and added `!$OMP COLLAPSE( 3 )` statements
+- Updated run directory configuration files for GFAS (extension number 112)
+- Changed time cycle for GFAS data in the `gc_4x5_merra2_carbon_CH4_straddle_00z` from `EFY` to `C` to avoid runtime error
+- Changed `#MINVERSION` to 3.5.0 in `Hg.kpp`, `fullchem.kpp` and `carbon.kpp` files
+- Gave all dummy species `KPP_AbsTol = 1.0e25` in `run/shared/species_database.yml` so that they would be not included in the Rosenbrock error norm
+- Updated Harvard Cannon environment files for GCHP & GCClassic to refer to new library location
+- Change `State_Met%T` and `State_Met%SPHU` in GCHP to be post-advection values rather than mid-point for consistency with State_Met%PEDGE
+- Changed `NK5` to `NK05` and `NK8` to `NK08` in `fullchem_mod.F90` to fix missing leading zero bug for TOMAS
+- Renamed GCHP history diagnostics for upwards mass flux to remove the `_R4` suffix
+- Updated utility script `run/shared/rtd_species_by_simulation.py` to read the `species_database.yml` for Hg simulations
+- Updated default GCHP resolution in createRunDir.sh from c24 for MERRA2/GEOS-FP and c30 for GEOS-IT to c90 in all cases.
+- Updated `download_data.yml` and GCHP `createRunDir.sh` to use restart files from the 14.8.0-rc.0 benchmarks (for some simulations)
+- Changed frequency of SpeciesConcVV and SpeciesConcMND diagnostic update to every chemistry timestep (previously dynamic timestep) to avoid value oscillation for certain species when dynamic timestep is less than chemistry timestep
+
+### Fixed
+- Fixed incorrect variable names and removed unused variables in `NcdfUtil/ncdf_mod.F90`
+- Fixed incorrect Arrhenius "A" coefficient (1.97d-12 --> 1.97d-11) in C3H8 + OH = A3O2 rxn
+- Fixed GCHP transport tracers extdata.yaml to include valid_range for CEDS
+- Fixed OpenMP parallelization error in `GeosCore/tomas_mod.F90`
+- Fixed typos (extra `:` characters) in `run/shared/kpp_standalone_interface.yml`
+- Fixed bug in creating GCHP run directories using raw GEOS-IT C180 meteorology
+- Fixed bugs in Jacobian tracers simulation
+- Fixed missing entries in `SpeciesConc`, `CloudConvFlux`, `WetLossConv`, and `WetLossLS` collections in the GCHP `HISTORY.rc.fullchem` template file
+- Fixed minor issues causing APM simulation failure when debug flags turned on
+- Fixed incorrect treatment of `e90_s/n` and `nh_5/50` tracer in TransportTracer simulation
+- Fixed bug where `KPP_AbsTol` and `KPP_RelTol` tags were not being read from `species_database.yml`
+- Fixed error where `State_Chm%phCloud` was always being reset to 4.5
+- Fixed floating surface pressures in GCHP to be post-advection rather than pre-advection
+- Restored missing line `CH4_BBN:` to `run/shared/species_database.yml`
+- Fixed a bug preventing GC-Classic HISTORY collection subsetting with `LON_RANGE` and `LAT_RANGE` from working properly
+- Fixed incorrect `InvAFCID` diagnostic entries `HEMCO_Diagn.rc.fullchem` and `HISTORY.rc.fullchem` template files
+- Fixed the species database entry of `DMS` to use `Is_Gas: true`, as DMS is a gas-phase species and not an aerosol
+
+### Removed
+- Removed obsolete code in dust_mod.F90
+- Removed unused subroutine `I_Am_UnOPENed` in inquireMod.F90
+- Removed duplicate Dynamical Heating entry in gchp fullchem ExtData.rc file.
+
+## [14.7.1] - 2026-04-08
+### Added
+- Added `HTAP_SHIP` toggle in `HEMCO_Config.rc.carbon` templates for GC-Classic and GCHP
+- Added routines `Lookup_Grid` and `Register_State_Grid` to `Headers/state_grid_mod.F90`
+- Added `State_Grid` as an argument to History routines `History_Init`, `History_AddItemToCollection`,`History_NetCdf_Define`, `History_Write`, and `IndexVarList_Create`
+- Added routine `History_InitCoordVars` to `history_mod.F90`
+- Added cloud fraction and cloud top pressure to the SatDiagn diagnostic collection
+- Added new field `Input_Opt%CloudJ_Verbose`
+- Added `cloud-j:verbose` YAML tag (with default setting `false`) to  `geoschem_config.yml` templates for GC-Classic, GCHP, GEOS, CESM, and WRF
+- Added routine `Print_Species_Global_Mass_From_VVDry` in `GeosUtil/print_mod.F90`
+- Added build setting `MPI_LOAD_BALANCE` to enable MPI load balancing in chemistry to speed up GCHP runs
+- Added carbon Jacobian tracer simulation using KPP as a build-time option for use with the Integrated Methane Inversion
+- Added script within new folder KPP/carbon/util to expand carbon.eqn to include any number of CH4 Jacobian tracers
+- Added error traps to prevent integration tests and parallel tests from running if a conda environment with netCDF is active
+- Added GCHP run option in setCommonRunSettings.sh to use ExtData2G
+- Added ExtData2G yaml configuration file for GCHP transport tracer simulation
+- Added `${RUNDIR_READ_RESTART_AS_REAL8}` to GEOS-Chem Classic  `geoschem_config.yml` template files
+- Added error trap to routine `Get_GC_Restart` to halt simulations that use `read_restart_as_real8: true` with a reduced vertical grid
+- Added `State_Met%MaxChemLev` and `State_Met%MaxStratLev` integer fields
+- Added `Init_MaxChemLev` routine in `GeosUtil/pressure_mod.F90`, called from routine `Init_Pressure`
+- Added `State_Met` argument to routines `Init_Photolysis`, `Set_Clim_Profiles`, `GC_Init_Extra`, `Init_Pressure`, `Init_Mercury`, `Init_Sulfate`
+
+### Changed
+- Update termite CH4 emissions to the CAMS-GLOB-TERM_v1.1 product
+- Updated routine `SAFETY` (in `GeosCore/wetscav_mod.F90`) to reset small or negative values to zero
+- Moved coordinate variables for GC-Classic History netCDF files from `GeosUtil/grid_registry_mod.F90` to the `State_Grid` object
+- Changed several `State_Grid` fields from `fp` to `f8` precision. (In practice both are `REAL*8` but this makes it more explicit.)
+- Moved the population of coordinate variables for History netCDF  output from `grid_registry_mod.F90` to `history_mod.F90` (in routine `History_InitCoordVars`)
+- Updated `run/GCHP/setCommonRunSettings.template` to disable the HEMCO PARANOx extension for C360 or C720 grids
+- Updated `createRunDir.sh` scripts for GC-Classic and GCHP to turn on offline bulk seasalt emissions and bulk dust emissions in TOMAS simulations
+- Updated `Interfaces/GCClassic/main.F90` to call`Print_Species_Global_Mass_from_VVDry` (instead of`Print_Species_Global_Mass`) in order to avoid numerical differences when verbose printout is on
+- Renamed `Carbon` collection to `ProdLoss` collection in GCClassic and GCHP `HISTORY.rc.carbon` templates
+- Updated GitHub Action `stale@v5` to `stale@v10` in order to avoid deprecation warnings
+- Moved logic to determine whether we read the restart file as `REAL*8` from `run/shared/setupConfigFiles.sh` to `run/GCClassic/createRunDir.sh`
+- Simplified the logic where `isGMAO` and `State_Grid%NativeNZ` are computed in `GeosUtil/gc_grid_mod.F90`
+- Changed definition of `State_Grid%MaxChemLev` and `State_Grid%MaxStratLev` to be the 1 hPa level
+- Moved `MaxChemLev` and `MaxStratLev` fields from `State_Grid` to `State_Met`
+- Removed `State_Grid%MaxTropLev` field
+
+### Fixed
+- Fixed incorrect unit conversion from v/v -> molec/cm3 in `planeflight_mod.F90`
+- Fixed typo in the call to `Finalize` for the `State_Diag%ProdOCPIfromOCPO` diagnostic array
+- Fixed a syntax error in mass flux scaling calculation
+- Fixed an I/O error that caused an infinite loop reading when extra newlines are present at the end of `HISTORY.rc` (GC-Classic only)
+- Fixed timestep mismatch between GCHP C180 and GCC 0.5x0.625
+- Fixed incorrect dust species names in `run/GCClassic/HEMCO_Diagn.rc.templates/HEMCO_Diagn.rc.fullchem.onlineE` 
+- Fixed incorrect extension number for `InvDustL23M` entries in `run/GCHP/HEMCO_Diagn.rc.templates/HEMCO_Diagn.rc.fullchem`
+
+### Removed
+- Removed `ARCTAS_SHIP`, `CORBETT_SHIP`, `ICOADS_SHIP` from `HEMCO_Config.rc` template files
+- Retired Fung termite and soil absorption emission options from carbon simulation
+- Removed `GeosUtil/grid_registry_mod.F90`.
+- Removed `OHconcAfterChem` from GCClassic and GCHP `HISTORY.rc.carbon` templates, as OH is fixed during the simulation
+- Removed `State_Grid` argument from `Set_Prof_FJX` routine
+
+## [14.7.0] - 2026-02-05
 ### Added
 - Added entries for FINNv25 biomass burning emissions to template HEMCO configuration files
 - Added comments to `HEMCO_Diagn.rc` template files instructing users on which ExtNr/Cat/Hier to use for online vs. offline biomass burning emissions
 - Added subroutine `Print_Species_Global_Mass` to print_mod for use by GC-Classic
 - Added log print of species global mass at start of each timestep if verbose is true
 - Added print of global mass computed from restart file values if delta pressure present in restart file
-- Added the capability for GCHP simulations to use CH4 restarts for Jacobian Tracers
 - Added operational run scripts for WashU Compute2
 - Added the option for LPJ_MERRA2 wetland CH4 emissions in CH4 and carbon simulations
 - Added GC-Classic config file option to read restart file as `REAL*8` via GEOS-Chem rather than HEMCO
@@ -57,6 +232,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Replace hardwired values with constant parameters in routine `Aerosol_Conc` (in `GeosCore/aerosol_mod.F90`
 - Updated species database so that dust species use the anchor `&DSTbin properties` and metals species use `&METALSproperties`
 - Updated call to `ExtData_Set` in `hco_gc_interface_mod.F90` to accept `ExtState%SNOMAS`
+- Upated sample carbon simulation restart file to output generated from 10-year simulation
 
 ### Fixed
 - Restored entries for TMB emissions in `HEMCO_Config.rc.fullchem` template files for GCClassic and GCHP
@@ -79,6 +255,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Fixed indexing error in routine `Grav_Settling` (in module `GeosCore/sulfate_mod.F90`), which caused incorrect dry deposition diagnostics for some species
 - Fixed incorrect met vertical flipping in GCHP for cases where advection and non-advection met are from different sources, e.g. raw versus processed
 - Fixed several inconsistencies in `species_database.yml`
+- Fixed typo in GEOS-FP settings file used in GCClassic run directory creation
 
 ### Removed
 - Removed entries for FINN v1.5 biomass burning emissions from template HEMCO configuration files
@@ -109,7 +286,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Changed OpenMP loop scheduling from `DYNAMIC` to `GUIDED` in routine `DO_CONVECTION`
 - Added `Diagn_APM` routine in `GeosCore/hcoi_gc_diagn_mod.F90` to restore HEMCO manual diagnostics for use w/ APM
 - Added hidden option to read GC-Classic restart file as real8 locally rather than real4 through HEMCO
-
+	
 ### Changed
 - Updated logic to include ObsPack observations that span UTC date boundaries
 - Assigned ObsPack averaging interval end times (instead of start times) to the `aveEnd` variable in routine `ObsPack_Write_Output`

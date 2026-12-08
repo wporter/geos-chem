@@ -71,6 +71,7 @@ CONTAINS
     USE State_Grid_Mod,   ONLY : GrdState
     USE PhysConstants,    ONLY : AIRMW,  AVO
     USE TIME_MOD,         ONLY : GET_LOCALTIME
+    USE Time_Mod,         ONLY : Its_Time_for_Chem
 !
 ! !INPUT PARAMETERS:
 !
@@ -125,14 +126,16 @@ CONTAINS
     ! Set species concentration for diagnostics in units of
     ! molec/cm3 (hplin, 11/21/21)
     !-----------------------------------------------------------------------
-    CALL Set_SpcConc_Diags_MND  ( Input_Opt,  State_Chm, State_Diag,         &
-                                  State_Grid, State_Met, RC                 )
+    IF ( Its_Time_for_Chem() ) THEN
+       CALL Set_SpcConc_Diags_MND  ( Input_Opt,  State_Chm, State_Diag,         &
+            State_Grid, State_Met, RC                 )
 
-    ! Trap potential errors
-    IF ( RC /= GC_SUCCESS ) THEN
-       ErrMsg = 'Error encountered setting SpeciesConcMND diagnostic'
-       CALL GC_ERROR( ErrMsg, RC, ThisLoc )
-       RETURN
+       ! Trap potential errors
+       IF ( RC /= GC_SUCCESS ) THEN
+          ErrMsg = 'Error encountered setting SpeciesConcMND diagnostic'
+          CALL GC_ERROR( ErrMsg, RC, ThisLoc )
+          RETURN
+       ENDIF
     ENDIF
 
 #ifdef ADJOINT
@@ -158,7 +161,8 @@ CONTAINS
        !$OMP PARALLEL DO                                                     &
        !$OMP DEFAULT( SHARED                                                )&
        !$OMP PRIVATE( I, J, S                                               )&
-       !$OMP COLLAPSE( 3                                                    )
+       !$OMP COLLAPSE( 3                                                    )&
+       !$OMP SCHEDULE( STATIC                                               )
        DO S = 1, State_Diag%Map_DryDep%nSlots
        DO J = 1, State_Grid%NY
        DO I = 1, State_Grid%NX
@@ -177,7 +181,8 @@ CONTAINS
        !$OMP PARALLEL DO                                                     &
        !$OMP DEFAULT( SHARED                                                )&
        !$OMP PRIVATE( I, J, S                                               )&
-       !$OMP COLLAPSE( 3                                                    )
+       !$OMP COLLAPSE( 3                                                    )&
+       !$OMP SCHEDULE( STATIC                                               )
        DO S = 1, State_Diag%Map_SatDiagnDryDep%nSlots
        DO J = 1, State_Grid%NY
        DO I = 1, State_Grid%NX
@@ -195,9 +200,9 @@ CONTAINS
     IF ( State_Diag%Archive_FracOfTimeInTrop ) THEN
        !$OMP PARALLEL DO                                                     &
        !$OMP DEFAULT( SHARED                                                )&
-       !$OMP SCHEDULE( DYNAMIC, 8                                           )&
        !$OMP PRIVATE( I, J, L                                               )&
-       !$OMP COLLAPSE( 3                                                    )
+       !$OMP COLLAPSE( 3                                                    )&
+       !$OMP SCHEDULE( STATIC                                               )
        DO L = 1, State_Grid%NZ
        DO J = 1, State_Grid%NY
        DO I = 1, State_Grid%NX
@@ -276,9 +281,11 @@ CONTAINS
        State_Diag%IsLand  = 0.0_fp
        State_Diag%IsIce   = 0.0_fp
        State_Diag%IsSnow  = 0.0_fp
-       !$OMP PARALLEL DO        &
-       !$OMP DEFAULT( SHARED  ) &
-       !$OMP PRIVATE( I, J    )
+
+       !$OMP PARALLEL DO                                                     &
+       !$OMP DEFAULT( SHARED                                                )&
+       !$OMP PRIVATE( I, J                                                  )&
+       !$OMP SCHEDULE( STATIC                                               )
        DO J = 1, State_Grid%NY
        DO I = 1, State_Grid%NX
           IF ( State_Met%IsWater(I,J) ) State_Diag%IsWater(I,J) = 1.0_fp
@@ -466,10 +473,9 @@ CONTAINS
     TYPE(DgnMap), POINTER :: mapData
 
 
-   ! Arrays 
-    REAL(fp)   :: TmpSpcArr(State_Grid%NX,State_Grid%NY, &
-                           State_Grid%NZ,State_Chm%nSpecies)
-
+    ! Arrays
+    !REAL(fp)   :: TmpSpcArr(State_Grid%NX,State_Grid%NY, &
+    !                        State_Grid%NZ,State_Chm%nSpecies)
 
     !====================================================================
     ! Set_SpcAdj_Diagnostic begins here!
@@ -494,9 +500,10 @@ CONTAINS
        ! Point to mapping obj specific to SpeciesAdj diagnostic collection
        mapData => State_Diag%Map_SpeciesAdj
 
-       !$OMP PARALLEL DO       &
-       !$OMP DEFAULT( SHARED ) &
-       !$OMP PRIVATE( N, S   )
+       !$OMP PARALLEL DO                                                     &
+       !$OMP DEFAULT( SHARED                                                )&
+       !$OMP PRIVATE( N, S                                                  )&
+       !$OMP SCHEDULE( STATIC                                               )
        DO S = 1, mapData%nSlots
           N = mapData%slot2id(S)
           State_Diag%SpeciesAdj(:,:,:,S) = State_Chm%SpeciesAdj(:,:,:,N)
@@ -537,15 +544,16 @@ CONTAINS
 
           ENDIF
 
-          !$OMP PARALLEL DO       &
-          !$OMP DEFAULT( SHARED ) &
-          !$OMP PRIVATE( N, S   )
-          DO S = 1, mapData%nSlots
-             N = mapData%slot2id(S)
-     ! TmpSpcArr is not defined    
-             State_Diag%SatDiagnConc(I,:,:,S) = TmpSpcArr(I,:,:,N) * GOOD
-          ENDDO
-          !$OMP END PARALLEL DO
+!     ! TmpSpcArr is not defined, so disable this loop
+!          !$OMP PARALLEL DO                                                  &
+!          !$OMP DEFAULT( SHARED                                             )&
+!          !$OMP PRIVATE( N, S                                               )&
+!          !$OMP SCHEDULE( STATIC                                            )
+!          DO S = 1, mapData%nSlots
+!             N = mapData%slot2id(S)
+!             State_Diag%SatDiagnConc(I,:,:,S) = TmpSpcArr(I,:,:,N) * GOOD
+!          ENDDO
+!          !$OMP END PARALLEL DO
 
        ENDDO
 
@@ -583,6 +591,7 @@ CONTAINS
     USE State_Diag_Mod, ONLY : DgnState
     USE State_Grid_Mod, ONLY : GrdState
     USE Time_Mod,       ONLY : Get_LocalTime
+    USE Time_Mod,       ONLY : Its_Time_for_Chem
     USE UnitConv_Mod,   ONLY : Check_Units, MOLES_SPECIES_PER_MOLES_DRY_AIR
 !
 ! !INPUT PARAMETERS:
@@ -638,14 +647,15 @@ CONTAINS
     !=======================================================================
     ! Copy species to SpeciesConc (concentrations diagnostic) [v/v dry]
     !=======================================================================
-    IF ( State_Diag%Archive_SpeciesConcVV ) THEN
+    IF ( State_Diag%Archive_SpeciesConcVV .AND. Its_Time_for_Chem() ) THEN
 
        ! Point to mapping obj specific to SpeciesConcVV diagnostic collection
        mapData => State_Diag%Map_SpeciesConcVV
 
-       !$OMP PARALLEL DO       &
-       !$OMP DEFAULT( SHARED ) &
-       !$OMP PRIVATE( N, S   )
+       !$OMP PARALLEL DO                                                     &
+       !$OMP DEFAULT( SHARED                                                )&
+       !$OMP PRIVATE( N, S                                                  )&
+       !$OMP SCHEDULE( STATIC                                               )
        DO S = 1, mapData%nSlots
           N = mapData%slot2id(S)
           State_Diag%SpeciesConcVV(:,:,:,S) = State_Chm%Species(N)%Conc(:,:,:)
@@ -660,12 +670,13 @@ CONTAINS
     !=======================================================================
     ! Copy species to SatDiagn (satellite diagnostic output) [v/v dry]
     !=======================================================================
-    IF ( State_Diag%Archive_SatDiagnConc ) THEN
+    IF ( State_Diag%Archive_SatDiagnConc .AND. Its_Time_for_Chem() ) THEN
 
        ! Loop over longitudes
-       !$OMP PARALLEL DO                                                    &
-       !$OMP DEFAULT( SHARED                                               )&
-       !$OMP PRIVATE( I, LT, GOOD, S, N                                    )
+       !$OMP PARALLEL DO                                                     &
+       !$OMP DEFAULT( SHARED                                                )&
+       !$OMP PRIVATE( I, LT, GOOD, S, N                                     )&
+       !$OMP SCHEDULE( STATIC                                               )
        DO I = 1, State_Grid%NX
 
           ! Get local time in hours
@@ -691,14 +702,15 @@ CONTAINS
     !=======================================================================
     ! Copy species to SpeciesBC (transport boundary conditions) [v/v dry]
     !=======================================================================
-    IF ( State_Diag%Archive_SpeciesBC ) THEN
+    IF ( State_Diag%Archive_SpeciesBC .AND. Its_Time_for_Chem() ) THEN
 
        ! Point to mapping obj specific to species boundary conditions
        mapData => State_Diag%Map_SpeciesBC
 
-       !$OMP PARALLEL DO       &
-       !$OMP DEFAULT( SHARED ) &
-       !$OMP PRIVATE( N, S   )
+       !$OMP PARALLEL DO                                                     &
+       !$OMP DEFAULT( SHARED                                                )&
+       !$OMP PRIVATE( N, S                                                  )&
+       !$OMP SCHEDULE( STATIC                                               )
        DO S = 1, mapData%nSlots
           N = mapData%slot2id(S)
           State_Diag%SpeciesBC(:,:,:,S) = State_Chm%Species(N)%Conc(:,:,:)
@@ -714,9 +726,10 @@ CONTAINS
     ! Copy species to SpeciesRst (restart file output) [v/v dry]
     !=======================================================================
     IF ( State_Diag%Archive_SpeciesRst ) THEN
-       !$OMP PARALLEL DO       &
-       !$OMP DEFAULT( SHARED ) &
-       !$OMP PRIVATE( N      )
+       !$OMP PARALLEL DO                                                     &
+       !$OMP DEFAULT( SHARED                                                )&
+       !$OMP PRIVATE( N                                                     )&
+       !$OMP SCHEDULE( STATIC                                               )
        DO N = 1, State_Chm%nSpecies
           State_Diag%SpeciesRst(:,:,:,N) = State_Chm%Species(N)%Conc(:,:,:)
        ENDDO
@@ -752,27 +765,31 @@ CONTAINS
     !      distribution, sources, and processes" Atmos. Chem. Phys.,
     !      12, 4,539-4,4554, 2012.
     !=======================================================================
-    IF ( State_Diag%Archive_ConcAboveSfc ) THEN
+    IF ( State_Diag%Archive_ConcAboveSfc .AND. Its_Time_for_Chem() ) THEN
 
        ! Loop over the number of drydep species that we wish
        ! to save at a user-specified altitude above the surface
-       !$OMP PARALLEL DO                 &
-       !$OMP DEFAULT( SHARED           ) &
-       !$OMP PRIVATE( D, N, I, J, Conv )
        DO D = 1, State_Chm%nDryAlt
 
           ! Get the corresponding species index and drydep index
           N = State_Chm%Map_DryAlt(D)
 
-          ! Loop over surface locations
+          ! Parallelize over (I,J) grid boxes, which ensures that more work
+          ! will get done in parallel.  The loop over D usually has only a
+          ! few species, so it doesn't make sense to parallelize there.
+          !$OMP PARALLEL DO                                                  &
+          !$OMP DEFAULT( SHARED                                             )&
+          !$OMP PRIVATE( I, J, Conv                                         )&
+          !$OMP COLLAPSE( 2                                                 )&
+          !$OMP SCHEDULE( STATIC                                            )
           DO J = 1, State_Grid%NY
           DO I = 1, State_Grid%NX
 
              ! Conversion factor used to translate from
              ! lowest model layer (~60m) to the surface
-             Conv = ( 1.0_fp                                              &
-                  -   ( State_Diag%DryDepRaALT1(I,J) / 100.0_fp )         &
-                  *   State_Diag%DryDepVelForALT1(I,J,D)                 )
+             Conv = ( 1.0_fp                                                 &
+                  -   ( State_Diag%DryDepRaALT1(I,J) / 100.0_fp )            &
+                  *   State_Diag%DryDepVelForALT1(I,J,D)                    )
 
              ! Do not let CONV go negative
              IF ( Conv < 0.0_fp ) Conv = 1.0_fp
@@ -784,8 +801,8 @@ CONTAINS
 
           ENDDO
           ENDDO
+          !$OMP END PARALLEL DO
        ENDDO
-       !$OMP END PARALLEL DO
 
     ENDIF
 
@@ -877,9 +894,10 @@ CONTAINS
        ! Point to mapping obj specific to SpeciesConcMND diagnostic collection
        mapData => State_Diag%Map_SpeciesConcMND
 
-       !$OMP PARALLEL DO            &
-       !$OMP DEFAULT( SHARED      ) &
-       !$OMP PRIVATE( N, S, MW_kg )
+       !$OMP PARALLEL DO                                                     &
+       !$OMP DEFAULT( SHARED                                                )&
+       !$OMP PRIVATE( N, S, MW_kg                                           )&
+       !$OMP SCHEDULE( STATIC                                               )
        DO S = 1, mapData%nSlots
           N = mapData%slot2id(S)
 
@@ -1105,10 +1123,11 @@ CONTAINS
     ENDIF
 
     ! Loop over NX and NY dimensions
-    !$OMP PARALLEL DO                               &
-    !$OMP DEFAULT( SHARED                          )&
-    !$OMP PRIVATE( I, J, S, N, L                   )&
-    !$OMP PRIVATE( colSum, spcMass, topLev, botLev )
+    !$OMP PARALLEL DO                                                        &
+    !$OMP DEFAULT( SHARED                                                   )&
+    !$OMP PRIVATE( I, J, S, N, L                                            )&
+    !$OMP PRIVATE( colSum, spcMass, topLev, botLev                          )&
+    !$OMP SCHEDULE( STATIC                                                  )
     DO J = 1, State_Grid%NY
     DO I = 1, State_Grid%NX
 
@@ -1366,7 +1385,7 @@ CONTAINS
     INTEGER, SAVE          :: id_OH = -1
 
     ! Scalars
-    INTEGER                :: I,    N,      S
+    INTEGER                :: I,    N,      S,   J
     REAL(fp)               :: good, locTime
 
     ! Strings
@@ -1413,7 +1432,8 @@ CONTAINS
     ! Loop over longitudes
     !$OMP PARALLEL DO                                                        &
     !$OMP DEFAULT( SHARED                                                   )&
-    !$OMP PRIVATE( I, locTime, good, S, N                                   )
+    !$OMP PRIVATE( I, J, locTime, good, S, N                                )&
+    !$OMP SCHEDULE( STATIC                                                  )
     DO I = 1, State_Grid%NX
 
        !---------------------------------------------------------------------
@@ -1452,9 +1472,9 @@ CONTAINS
        ! SatDiagnOH: OH concentration [molec/cm3]:
        !---------------------------------------------------------------------
        IF ( State_Diag%Archive_SatDiagnOH ) THEN
-          State_Diag%SatDiagnOH(I,:,1:State_Grid%MaxChemLev) =               &
-               ( Spc(id_OH)%Conc(I,:,1:State_Grid%MaxChemLev) * good  *      &
-               State_Met%AIRDEN(I,:,1:State_Grid%MaxChemLev)  * AVO ) /      &
+          State_Diag%SatDiagnOH(I,:,1:State_Met%MaxChemLev) =               &
+               ( Spc(id_OH)%Conc(I,:,1:State_Met%MaxChemLev) * good  *      &
+               State_Met%AIRDEN(I,:,1:State_Met%MaxChemLev)  * AVO ) /      &
                ( State_Chm%SpcData(id_OH)%Info%MW_g ) / 1.0e+3_fp
        ENDIF
 
@@ -1529,6 +1549,26 @@ CONTAINS
        !---------------------------------------------------------------------
        IF ( State_Diag%Archive_SatDiagnTAir ) THEN
           State_Diag%SatDiagnTAir(I,:,:) = State_Met%T(I,:,:) * good
+       ENDIF
+
+       ! --------------------------------------------
+       ! 3D cloud fractions [unitless]
+       ! --------------------------------------------
+       IF ( State_Diag%Archive_SatDiagnCldFrac ) THEN          
+          State_Diag%SatDiagnCldFrac(I,:,:) = State_Met%CLDF(I,:,:) * GOOD      
+       ENDIF
+
+       ! --------------------------------------------
+       ! Cloud top height pressure [hPa]
+       ! --------------------------------------------
+       IF ( State_Diag%Archive_SatDiagnCldTopP ) THEN
+
+          ! Loop over latitudes:
+          DO J = 1, State_Grid%NY
+             State_Diag%SatDiagnCldTopP(I,J) = &
+                  State_Met%PEDGE(I,J,State_MET%CLDTOPS(I,J)) * GOOD
+          ENDDO
+          
        ENDIF
 
        !---------------------------------------------------------------------
@@ -2014,9 +2054,10 @@ CONTAINS
        State_Diag%TotalOC = 0.0_fp
     ENDIF
 
-    !$OMP PARALLEL DO         &
-    !$OMP DEFAULT( SHARED   ) &
-    !$OMP PRIVATE( I, J, L  )
+    !$OMP PARALLEL DO                                                        &
+    !$OMP DEFAULT( SHARED                                                   )&
+    !$OMP PRIVATE( I, J, L                                                  )&
+    !$OMP SCHEDULE( STATIC                                                  )
     DO L = 1, State_Grid%NZ
     DO J = 1, State_Grid%NY
     DO I = 1, State_Grid%NX

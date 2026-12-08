@@ -373,7 +373,7 @@ CONTAINS
     LOGICAL                      :: v_bool
     INTEGER                      :: N,                C
     REAL(fp)                     :: JulianDateStart,  JulianDateEnd
-#if defined( ESMF_ ) || defined( MODEL_ )
+#if defined( MODEL_GCHP ) || defined( MODEL_GEOS )
     INTEGER                      :: H,       M,       S
     REAL(f4)                     :: init_UTC
 #endif
@@ -597,10 +597,10 @@ CONTAINS
     ENDIF
     Input_Opt%CHEM_INPUTS_DIR = TRIM( v_str )
 
-#if defined( MODEL_GCHP )
     !------------------------------------------------------------------------
     ! Meteorology field
     !------------------------------------------------------------------------
+#ifdef MODEL_GCHP
     key   = "simulation%met_field"
     v_str = MISSING_STR
     CALL QFYAML_Add_Get( Config, TRIM( key ), v_str, "", RC )
@@ -612,7 +612,7 @@ CONTAINS
     Input_Opt%MetField = TRIM( v_str )
 #endif
 
-#if defined( MODEL_GEOS )
+#ifdef MODEL_GEOS
     Input_Opt%MetField        = 'See ExtData.rc'
 #endif
 
@@ -2702,7 +2702,7 @@ CONTAINS
        ENDIF
     ENDIF
 
-#ifndef MODEL_GCHPCTM
+#ifndef MODEL_GCHP
     If (Input_Opt%RRTMG_FDH) Then
        errMsg = 'Fixed dynamical heating in RRTMG is currently only available in GCHP'
        CALL GC_Error( errMsg, RC, thisLoc )
@@ -2844,6 +2844,29 @@ CONTAINS
        RETURN
     ENDIF
     Input_Opt%CloudJ_DIR = TRIM( v_str )
+
+    ! Turn on verbose output
+    key   = "operations%photolysis%cloud-j%verbose"
+    v_bool = MISSING_BOOL
+    CALL QFYAML_Add_Get( Config, TRIM( key ), v_bool, "", RC )
+    IF ( RC /= GC_SUCCESS ) THEN
+       errMsg = 'Error parsing ' // TRIM( key ) // '!'
+       CALL GC_Error( errMsg, RC, thisLoc )
+       RETURN
+    ENDIF
+
+    ! Should Cloud-J verbose output be printed only on root or on all cores?
+    SELECT CASE ( TRIM( Input_Opt%VerboseOnCores ) )
+       CASE( 'ROOT' )
+          Input_Opt%CloudJ_Verbose = ( v_bool .and. Input_Opt%amIRoot )
+       CASE( 'ALL' )
+          Input_Opt%CloudJ_Verbose = v_bool
+       CASE DEFAULT
+          errMsg = 'Invalid selection!' // NEW_LINE( 'a' ) //                &
+               'simulation:verbose:on_cores must be either "root" or "all"'
+          CALL GC_Error( errMsg, RC, thisLoc )
+          RETURN
+    END SELECT
 
     ! Number levels with clouds to use in photolysis (Cloud-J var LWEPAR)
     key   = "operations%photolysis%cloud-j%num_levs_with_cloud"
@@ -3134,6 +3157,7 @@ CONTAINS
        WRITE( 6,90  ) 'PHOTOLYSIS SETTINGS'
        WRITE( 6,95  ) '-------------------'
        WRITE( 6,100 ) 'Turn on photolysis?         : ', Input_Opt%Do_Photolysis
+       WRITE( 6,100 ) 'Print Cloud-J debug output? : ', Input_Opt%CloudJ_Verbose
        WRITE( 6,120 ) 'FAST-JX input directory     : ',                      &
                        TRIM( Input_Opt%FAST_JX_DIR )
        WRITE( 6,120 ) 'Cloud-J input directory     : ',                      &
@@ -3908,6 +3932,19 @@ CONTAINS
     Input_Opt%LARCTICRIV = v_bool
 
     !------------------------------------------------------------------------
+    ! Use larger Hg0 soil emissions (~1800 Mg yr-1 globally vs. ~900 Mg yr-1 in the default case)
+    !------------------------------------------------------------------------
+    key    = "Hg_simulation_options%sources%use_larger_Hg0_soil_emissions"
+    v_bool = MISSING_BOOL
+    CALL QFYAML_Add_Get( Config, key, v_bool, "", RC )
+    IF ( RC /= GC_SUCCESS ) THEN
+       errMsg = 'Error parsing ' // TRIM( key ) // '!'
+       CALL GC_Error( errMsg, RC, thisLoc )
+       RETURN
+    ENDIF
+    Input_Opt%LHighSoil = v_bool
+
+    !------------------------------------------------------------------------
     ! Tie Hg2(aq) reduction to UV-B radiation?
     !------------------------------------------------------------------------
     key    = "Hg_simulation_options%chemistry%tie_HgIIaq_reduction_to_UVB"
@@ -3961,6 +3998,7 @@ CONTAINS
        Input_Opt%LGTMM      = .FALSE.
        Input_Opt%LDYNOCEAN  = .FALSE.
        Input_Opt%LARCTICRIV = .FALSE.
+       Input_Opt%LHighSoil  = .FALSE.
        Input_Opt%LKRedUV    = .FALSE.
     ENDIF
 
@@ -3973,6 +4011,7 @@ CONTAINS
        WRITE( 6, 110 ) 'Use dynamic ocean Hg model? : ', Input_Opt%LDYNOCEAN
        WRITE( 6, 110 ) 'Preindustrial simulation?   : ', Input_Opt%LPREINDHG
        WRITE( 6, 110 ) 'Use Arctic river Hg ?       : ', Input_Opt%LARCTICRIV
+       WRITE( 6, 110 ) 'Increase Hg0 soil emissions? : ', Input_Opt%LHighSoil
        WRITE( 6, 110 ) 'Tie HgII(aq) red. to UV-B?  : ', Input_Opt%LKRedUV
        WRITE( 6, 110 ) 'Use GTMM ?                  : ', Input_Opt%LGTMM
        WRITE( 6, 120 ) '=> GTMM restart file        : ',                      &

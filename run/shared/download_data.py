@@ -32,6 +32,7 @@ Remarks:
 import os
 import sys
 import subprocess
+from urllib.parse import urlparse
 import yaml
 
 # Exit with error if we are not using Python3
@@ -154,7 +155,8 @@ def extract_pathnames_from_log(args):
                 # - https://geos-chem.s3-us-west-2.amazonaws.com
                 # - https://gcgrid.s3.amazonaws.com/
                 if "ExtData" not in local_prefix:
-                    if ".amazonaws.com" in remote:
+                    hostname = urlparse(remote).hostname or ""
+                    if hostname.endswith(".amazonaws.com"):
                         local_prefix = \
                             f"{local_prefix}/ExtData".replace('//', '/')
                 break
@@ -201,6 +203,7 @@ def get_run_info():
     # NOTE: Numbers are returned as strings, and need to be converted
     run_info = {}
     run_info["nest"] = ""
+    run_info["apm"] = False
     run_info["tomas15"] = False
     run_info["tomas40"] = False
     run_info["start_date"] = int(
@@ -224,6 +227,8 @@ def get_run_info():
     run_info["nest"] = get_nest_suffix(
         config["grid"]["longitude"]["range"]
     )
+    run_info["apm"] = \
+        "APMBCBIN01" in config["operations"]["transport"]["transported_species"]
     run_info["tomas15"] = \
         "NK15" in config["operations"]["transport"]["transported_species"]
     run_info["tomas40"] = \
@@ -308,6 +313,8 @@ def get_remote_restart_filename(local_prefix, run_info, rst_info):
 
     # Special handling for fullchem
     if "fullchem" in simulation:
+        if run_info["apm"] is True:
+            return os.path.join(root, rst_info["apm"]["remote"])
         if run_info["tomas15"] is True:
             return os.path.join(root, rst_info["tomas15"]["remote"])
         if run_info["tomas40"] is True:

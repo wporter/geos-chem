@@ -121,11 +121,11 @@ CONTAINS
 !
     TYPE(OptInput),   INTENT(IN)    :: Input_Opt    ! Input Option object
     TYPE(ChmState),   INTENT(IN)    :: State_Chm    ! Chemistry State object
-    TYPE(GrdState),   INTENT(IN)    :: State_Grid   ! Grid State object
     TYPE(MetState),   INTENT(IN)    :: State_Met    ! Meteorology State object
 !
 ! !INPUT/OUTPUT PARAMETERS:
 !
+    TYPE(GrdState),   INTENT(INOUT) :: State_Grid   ! Grid State object
     TYPE(DgnState),   INTENT(INOUT) :: State_Diag   ! Diagnostics State object
 !
 ! !OUTPUT PARAMETERS:
@@ -133,8 +133,8 @@ CONTAINS
     INTEGER,          INTENT(OUT)   :: RC           ! Success or failure
 !
 ! !REMARKS:
-!  Calls internal routines History_ReadCollectionNames and
-!  History_ReadCollectionData
+!  Calls internal routines History_ReadCollectionNames,
+!  History_ReadCollectionData, and History_InitCoordVars
 !
 ! !REVISION HISTORY:
 !  06 Jan 2015 - R. Yantosca - Initial version
@@ -173,7 +173,13 @@ CONTAINS
     ENDIF
 
     !=======================================================================
-    ! Then determine the fields that will be saved to each collection
+    ! Then, initialize the netCDF coordinate variables,
+    ! which are stored as fields of the State_Grid object.
+    !=======================================================================
+    CALL History_InitCoordVars( State_Grid )
+
+    !=======================================================================
+    ! Finally, determine the fields that will be saved to each collection
     ! NOTE: For dry-run, enter to print out file name & status
     !=======================================================================
     CALL History_ReadCollectionData( Input_Opt,  State_Chm, State_Diag,      &
@@ -187,6 +193,96 @@ CONTAINS
     ENDIF
 
   END SUBROUTINE History_Init
+!EOC
+!------------------------------------------------------------------------------
+!                  GEOS-Chem Global Chemical Transport Model                  !
+!------------------------------------------------------------------------------
+!BOP
+!
+! !IROUTINE: History_InitCoordVars
+!
+! !DESCRIPTION: Initializes coordinate variables that will be written to
+!  netCDF files.  These are contained as fields in the State_Grid object.
+!\\
+!\\
+! !INTERFACE:
+!
+  SUBROUTINE History_InitCoordVars( State_Grid )
+!
+! !USES:
+!
+    USE ErrCode_Mod
+    USE Pressure_Mod,   ONLY : Get_Ap, Get_Bp
+    USE State_Grid_Mod, ONLY : GrdState
+!
+! !INPUT/OUTPUT PARAMETERS:
+!
+    TYPE(GrdState),  INTENT(INOUT) :: State_Grid   ! Grid State object
+!
+! !REMARKS:
+!  These fields are allocated, registered, and deallocated in
+!  Headers/state_grid_mod.F90, but need to be populated with values here.
+!  This is because these fields rely on the Ap and Bp hybrid grid
+!  parameters (from GeosUtil/pressure_mod.F90), which aren't allocated
+!  until after state_grid_mod.F90 is initialized.
+!EOP
+!------------------------------------------------------------------------------
+!BOC
+!
+! !LOCAL VARIABLES:
+!
+    ! Scalars
+    INTEGER            :: I, J, L
+
+    ! Strings
+    CHARACTER(LEN=255) :: errMsg
+    CHARACTER(LEN=255) :: thisLoc
+
+    !======================================================================
+    ! Compute the coordinate arrays for GC-Classic History diagnostics
+    ! (These are also used for WRF-GC)
+    !======================================================================
+
+    ! Area, reference pressure, time
+    State_Grid%Area           = State_Grid%Area_M2  ! m2
+    State_Grid%P0             = 1000.0_f8           ! hPa
+    State_Grid%Time           = 0.0
+
+    ! Latitude coordinates
+    DO J = 1, State_Grid%NY+1
+       State_Grid%LatE(J)     = State_Grid%YEdge(1,J)
+    ENDDO
+    DO J = 1, State_Grid%NY
+       State_Grid%Lat(J)      = State_Grid%YMid(1,J)
+       State_Grid%LatBnd(1,J) = State_Grid%LatE(J)
+       State_Grid%LatBnd(2,J) = State_Grid%LatE(J+1)
+    ENDDO
+
+    ! Longitude coordinates
+    DO I = 1, State_Grid%NX+1
+       State_Grid%LonE(I)     = State_Grid%XEdge(I,1)
+    ENDDO
+    DO I = 1, State_Grid%NX
+       State_Grid%Lon(I)      = State_Grid%XMid(I,1)
+       State_Grid%LonBnd(1,I) = State_Grid%LonE(I)
+       State_Grid%LonBnd(2,I) = State_Grid%LonE(I+1)
+    ENDDO
+
+    ! Level coordinates
+    DO L = 1, State_Grid%NZ+1
+       State_Grid%HyAi(L)     = Get_Ap(L)
+       State_Grid%HyBi(L)     = Get_Bp(L)
+       State_Grid%ILev(L)     = ( State_Grid%HyAi(L) / State_Grid%P0 )       &
+                              + State_Grid%HyBi(L)
+    ENDDO
+    DO L = 1, State_Grid%NZ
+       State_Grid%HyAm(L)     = ( Get_Ap( L ) + Get_Ap( L+1 ) ) * 0.5_f8
+       State_Grid%HyBm(L)     = ( Get_Bp( L ) + Get_Bp( L+1 ) ) * 0.5_f8
+       State_Grid%Lev(L)      = ( State_Grid%HyAm(L) / State_Grid%P0 )       &
+                              + State_Grid%HyBm(L)
+    ENDDO
+
+  END SUBROUTINE History_InitCoordVars
 !EOC
 !------------------------------------------------------------------------------
 !                  GEOS-Chem Global Chemical Transport Model                  !
@@ -483,7 +579,6 @@ CONTAINS
     USE Charpak_Mod
     USE DiagList_Mod,          ONLY : CollList, Search_CollList
     USE ErrCode_Mod
-    USE Grid_Registry_Mod,     ONLY : Lookup_Grid
     USE HistContainer_Mod
     USE HistItem_Mod
     USE History_Util_Mod
@@ -521,9 +616,10 @@ CONTAINS
 !
 ! !LOCAL VARIABLES:
 !
-     ! Scalars
+    ! Scalars
+    LOGICAL                      :: isSatDiagn,     isSatDiagnEdge
     LOGICAL                      :: EOF,            Found
-    LOGICAL                      :: FileExists
+    LOGICAL                      :: hrRangeSet,     FileExists
     INTEGER                      :: yyyymmdd,       hhmmss
     INTEGER                      :: yyyymmdd_end,   hhmmss_end
     INTEGER                      :: DeltaYMD,       DeltaHMS
@@ -543,6 +639,7 @@ CONTAINS
     INTEGER                      :: Ind_Var,        Ind_Wet,       Ind
     INTEGER                      :: HbHrs,          HbMin,         HbSec
     INTEGER                      :: HeartBeatHms,   nTags
+    INTEGER                      :: iDot,           iColon
     REAL(f8)                     :: UpdateAlarm,    HeartBeatDtSec
     REAL(f8)                     :: FileWriteAlarm, FileCloseAlarm
     REAL(f8)                     :: JulianDate,     JulianDateEnd
@@ -566,6 +663,7 @@ CONTAINS
     CHARACTER(LEN=255)           :: Pattern,        ItemPrefix
     CHARACTER(LEN=255)           :: tagId,          tagName
     CHARACTER(LEN=512)           :: ErrMsg,         FileMsg
+    CHARACTER(LEN=255)           :: BlockName,      LinePrefix
 
     ! Arrays
     REAL(f8)                     :: Subset(2)
@@ -580,12 +678,8 @@ CONTAINS
     TYPE(Species),       POINTER :: ThisSpc
 
     ! Pointer arrays
-    REAL(f8),            POINTER :: Grid_Lat (:    )
-    REAL(f8),            POINTER :: Grid_LatE(:    )
-    REAL(f8),            POINTER :: Grid_Lon (:    )
-    REAL(f8),            POINTER :: Grid_LonE(:    )
-    REAL(fp),            POINTER :: Ptr3d    (:,:,:)
-    REAL(f4),            POINTER :: Ptr3d_4  (:,:,:)
+    REAL(fp),            POINTER :: Ptr3d  (:,:,:)
+    REAL(f4),            POINTER :: Ptr3d_4(:,:,:)
 
     !=======================================================================
     ! Initialize
@@ -599,6 +693,7 @@ CONTAINS
 
        ! Initialize variables
        EOF            =  .FALSE.
+       hrRangeSet     =  .FALSE.
        IOS            =  0
        UpdateYmd      =  0
        UpdateHms      =  0
@@ -615,6 +710,7 @@ CONTAINS
        hhmmss_end     =  Input_Opt%NhmsE
        Subset         =  UNDEFINED_DBL
        Levels         =  UNDEFINED_INT
+       BlockName      = ''
 
        ! Compute the YMD and HMS intervals for collections specified with "End",
        ! such as for restart files.  NOTE: This algorithm should work with most
@@ -637,10 +733,6 @@ CONTAINS
        Ptr3d          => NULL()
        Ptr3d_4        => NULL()
        ThisSpc        => NULL()
-       Grid_Lat       => NULL()
-       Grid_LatE      => NULL()
-       Grid_Lon       => NULL()
-       Grid_LonE      => NULL()
 
        ! Initialize Strings
        Description    =  ''
@@ -676,54 +768,6 @@ CONTAINS
 
        ! Compute the length of the simulation, in elapsed seconds
        SimLengthSec   = NINT( ( JulianDateEnd - JulianDate ) * SECONDS_PER_DAY )
-
-       !====================================================================
-       ! Get pointers to the grid longitudes and latitudes
-       !====================================================================
-
-       ! Lookup latitude centers
-       CALL Lookup_Grid( Input_Opt = Input_Opt,  &
-                         Variable  = 'GRID_LAT', &
-                         Ptr1d_8   = Grid_Lat,   &
-                         RC        = RC )
-       IF ( RC /= GC_SUCCESS ) THEN
-          ErrMsg = 'Could not get pointer to latitudes (aka GRID_LAT)!'
-          CALL GC_Error( ErrMsg, RC, ThisLoc )
-          RETURN
-       ENDIF
-
-       ! Lookup latitude edges
-       CALL Lookup_Grid( Input_Opt = Input_Opt,   &
-                         Variable  = 'GRID_LATE', &
-                         Ptr1d_8   = Grid_LatE,   &
-                         RC        = RC )
-       IF ( RC /= GC_SUCCESS ) THEN
-          ErrMsg = 'Could not get pointer to latitude edges (aka GRID_LATE)!'
-          CALL GC_Error( ErrMsg, RC, ThisLoc )
-          RETURN
-       ENDIF
-
-       ! Lookup longitude centers
-       CALL Lookup_Grid( Input_Opt = Input_Opt,  &
-                         Variable  = 'GRID_LON', &
-                         Ptr1d_8   = Grid_Lon,   &
-                         RC        = RC )
-       IF ( RC /= GC_SUCCESS ) THEN
-          ErrMsg = 'Could not get pointer to longitudes (aka GRID_LON)!'
-          CALL GC_Error( ErrMsg, RC, ThisLoc)
-          RETURN
-       ENDIF
-
-       ! Lookup longitude edges
-       CALL Lookup_Grid( Input_Opt = Input_Opt,   &
-                         Variable  = 'GRID_LONE', &
-                         Ptr1d_8   = Grid_LonE,   &
-                         RC        = RC )
-       IF ( RC /= GC_SUCCESS ) THEN
-          ErrMsg = 'Could not get pointer to longitude edges (aka GRID_LONE)!'
-          CALL GC_Error( ErrMsg, RC, ThisLoc)
-          RETURN
-       ENDIF
     ENDIF
 
     !=======================================================================
@@ -775,14 +819,14 @@ CONTAINS
     !=======================================================================
     DO
 
-       ! Read a single line, and strip leading/trailing spaces
+       ! Read a single line, strip leading/trailing spaces,
        ! and keep track of the line number for error output
  500   CONTINUE
        Line    = ReadOneLine( fId, EOF, IOS, Squeeze=.TRUE. )
        LineNum = LineNum + 1
 
        ! Exit the loop if it's the end of the file
-       IF ( EOF ) EXIT
+       IF ( EOF ) GOTO 999
 
        ! If it's a real I/O error, quit w/ error message
        IF ( IOS > 0 ) THEN
@@ -798,7 +842,59 @@ CONTAINS
        ! Skip if the line is commented out
        IF ( Line(1:1) == "#" ) CYCLE
 
+       !--------------------------------------------------------------------
+       ! Sanity check: raise an error if mistyped collection prefixes (e.g.
+       ! "SpeciesConcVVV" among "SpeciesConcVV" entries) are encountered.
+       !--------------------------------------------------------------------
+       iDot   = INDEX( Line, '.' )
+       iColon = INDEX( Line, ':' )
+
+       ! A "::" line terminates the current collection's attribute block
+       IF ( TRIM( Line ) == '::' ) BlockName = ''
+
+       ! If the line contains a collection attribute...
+       IF ( iDot > 1 .and. iColon > iDot ) THEN
+
+          ! ... get the collection name prefix
+          ! (i.e. the "SpeciesConc" in "SpeciesConc.fields", etc.)
+          LinePrefix = Line(1:iDot-1)
+
+          ! If we are entering a new collection block...
+          IF ( LEN_TRIM( BlockName ) == 0 ) THEN
+
+             ! ... test if the collection is turned on before assigning
+             ! the collection prefix to "LinePrefix".  This will prevent
+             ! errors in collections that are turned off in the COLLECTIONS
+             ! list of HISTORY.rc from halting the run unexpectedly.
+             CALL Search_CollList( Input_Opt%amIRoot, CollList,              &
+                                   TRIM( LinePrefix ), Found,  RC           )
+             RC = GC_SUCCESS
+             IF ( Found ) BlockName = LinePrefix
+
+          ELSE IF ( TRIM( LinePrefix ) /= TRIM( BlockName ) ) THEN
+
+             ! ... or throw an error if the collection prefix
+             ! does not match that of the entries surrounding it.
+             ErrMsg = 'Found attribute "' // TRIM( Line(1:iColon-1) )     // &
+                      '" while reading the attribute block for collection "' &
+                      // TRIM( BlockName ) // '".  Either "'               // &
+                      TRIM( LinePrefix ) // '" is a mistyped collection '  // &
+                      'name, or the "' // TRIM( BlockName )               // &
+                      '" block is missing its "::" terminator.'
+             WRITE( ErrorLine, 250 ) LineNum
+             CALL GC_Error( ErrMsg, RC, ThisLoc, ErrorLine )
+             RETURN
+
+          ENDIF
+
+          ! For safety's sake, reset the BlockName when we get to the
+          ! ".fields" attribute, which is the last listed attribute.
+          IF ( Line(iDot:iDot+6) == '.fields' ) BlockName = ''
+       ENDIF
+
+       !---------------------------------------------------------------------
        ! Zero variables
+       !---------------------------------------------------------------------
        FileCloseYmd   = 0
        FileCloseHms   = 0
        FileWriteYmd   = 0
@@ -827,6 +923,7 @@ CONTAINS
                       'check the HISTORY.rc file for typos.'
              WRITE( ErrorLine, 250 ) LineNum
              CALL GC_Error( ErrMsg, RC, ThisLoc, ErrorLine )
+             RETURN
           ENDIF
 
           ! Save the EXPID parameter
@@ -975,6 +1072,7 @@ CONTAINS
        Pattern = 'LON_RANGE'
        Subset  =  UNDEFINED_DBL
        IF ( INDEX( TRIM( Line ), TRIM( Pattern ) ) > 0 ) THEN
+          CALL GetCollectionMetaData( Input_Opt, Line, Pattern, MetaData, C )
 
           ! First split the line by colon
           CALL StrSplit( Line, ":", Subs1, nSubs1 )
@@ -988,7 +1086,7 @@ CONTAINS
              CALL StrSplit( CollectionLonRange(C), " ", Subs2, nSubs2 )
              IF ( nSubs2 == 2 ) THEN
                 DO N = 1, nSubs2
-                   READ( Subs2(N), '(f13.6)' ) Subset(N)
+                   READ( Subs2(N), * ) Subset(N)
                 ENDDO
              ELSE
                 ErrMsg = 'Subsets must be specified as: lonmin, lonmax!'
@@ -998,16 +1096,26 @@ CONTAINS
              ENDIF
 
              ! Find the longitude indices for lonMin and lonMax values
-             DO X = 1, SIZE( Grid_LonE )-1
-                IF ( Grid_LonE(X  ) <= Subset(1)  .and.                      &
-                     Grid_LonE(X+1) >  Subset(1) ) THEN
+             DO X = 1, SIZE( State_Grid%LonE )-1
+                IF ( State_Grid%LonE(X  ) <= Subset(1)  .and.                &
+                     State_Grid%LonE(X+1) >  Subset(1) ) THEN
                    CollectionSubsetInd(1,C) = X
                 ENDIF
-                IF ( Grid_LonE(X  ) <= Subset(2)  .and.                      &
-                     Grid_LonE(X+1) >  Subset(2) ) THEN
+                IF ( State_Grid%LonE(X  ) <= Subset(2)  .and.                &
+                     State_Grid%LonE(X+1) >  Subset(2) ) THEN
                    CollectionSubsetInd(2,C) = X
                 ENDIF
              ENDDO
+
+             ! On a global grid the last longitude edge is 180 - dx/2
+             ! (e.g. 177.5 for 4x5), so a lonMax between that edge and
+             ! 180 matches no box.  Treat it as the last box.
+             IF ( CollectionSubsetInd(2,C) == UNDEFINED_INT        .and.     &
+                  .not. State_Grid%NestedGrid                      .and.     &
+                  Subset(2) >= State_Grid%LonE(State_Grid%NX+1)    .and.     &
+                  Subset(2) <= 180.0_f8                          ) THEN
+                CollectionSubsetInd(2,C) = State_Grid%NX
+             ENDIF
 
              ! Error check longitudes
              DO N = 1, 2
@@ -1020,14 +1128,27 @@ CONTAINS
                    RETURN
                 ENDIF
              ENDDO
+
+             ! Ranges must run west to east; crossing the dateline
+             ! (e.g. 170, -170) is not supported
+             IF ( CollectionSubsetInd(1,C) > CollectionSubsetInd(2,C) ) THEN
+                ErrMsg = 'lonMin must not be east of lonMax for '         // &
+                         'collection "' // TRIM(CollectionName(C))        // &
+                         '"!  Ranges that cross the dateline are not '    // &
+                         'supported.'
+                WRITE( ErrorLine, 250 ) LineNum
+                CALL GC_Error( ErrMsg, RC, ThisLoc, ErrorLine )
+                RETURN
+             ENDIF
           ENDIF
        ENDIF
 
-       ! "LON_RANGE": Specifies a latitude range for subsetting
+       ! "LAT_RANGE": Specifies a latitude range for subsetting
        ! the data grid. The required order is: latMin, latMax
        Pattern = 'LAT_RANGE'
        Subset  =  UNDEFINED_DBL
        IF ( INDEX( TRIM( Line ), TRIM( Pattern ) ) > 0 ) THEN
+          CALL GetCollectionMetaData( Input_Opt, Line, Pattern, MetaData, C )
 
           ! First split the line by colon
           CALL StrSplit( Line, ":", Subs1, nSubs1 )
@@ -1041,7 +1162,7 @@ CONTAINS
              CALL StrSplit( CollectionLatRange(C), " ", Subs2, nSubs2 )
              IF ( nSubs2 == 2 ) THEN
                 DO N = 1, nSubs2
-                   READ( Subs2(N), '(f13.6)' ) Subset(N)
+                   READ( Subs2(N), * ) Subset(N)
                 ENDDO
              ELSE
                 ErrMsg = 'Subsets must be specified as: latMin, latMax!'
@@ -1051,16 +1172,25 @@ CONTAINS
              ENDIF
 
              ! Find the latitude indices for latMin and latMax values
-             DO Y = 1, SIZE( Grid_LatE )-1
-                IF ( Grid_LatE(Y  ) <= Subset(1)  .and.                      &
-                     Grid_LatE(Y+1) >  Subset(1) ) THEN
+             DO Y = 1, SIZE( State_Grid%LatE )-1
+                IF ( State_Grid%LatE(Y  ) <= Subset(1)  .and.                &
+                     State_Grid%LatE(Y+1) >  Subset(1) ) THEN
                    CollectionSubsetInd(3,C) = Y
                 ENDIF
-                IF ( Grid_LatE(Y  ) <= Subset(2)  .and.                      &
-                     Grid_LatE(Y+1) >  Subset(2) ) THEN
+                IF ( State_Grid%LatE(Y  ) <= Subset(2)  .and.                &
+                     State_Grid%LatE(Y+1) >  Subset(2) ) THEN
                    CollectionSubsetInd(4,C) = Y
                 ENDIF
              ENDDO
+
+             ! LatE(NY+1) is the top edge (90 on a global grid), which the
+             ! half-open search above never matches.  Treat a latMax equal
+             ! to it as the last box.
+             IF ( CollectionSubsetInd(4,C) == UNDEFINED_INT            .and. &
+                  ABS( Subset(2) - State_Grid%LatE(State_Grid%NY+1) )        &
+                       < 1.0e-6_f8                                    ) THEN
+                CollectionSubsetInd(4,C) = State_Grid%NY
+             ENDIF
 
              ! Error check latitudes
              DO N = 3, 4
@@ -1073,12 +1203,22 @@ CONTAINS
                    RETURN
                 ENDIF
              ENDDO
+
+             ! Error check: Make sure latMin doesn't exceed latMax
+             IF ( CollectionSubsetInd(3,C) > CollectionSubsetInd(4,C) ) THEN
+                ErrMsg = 'latMin must not be north of latMax for '        // &
+                         'collection "' // TRIM(CollectionName(C)) // '"!'
+                WRITE( ErrorLine, 250 ) LineNum
+                CALL GC_Error( ErrMsg, RC, ThisLoc, ErrorLine )
+                RETURN
+             ENDIF
           ENDIF
        ENDIF
 
        ! "levels: Specifies a vertical subset of the data grid
        Pattern  = 'levels'
        IF ( INDEX( TRIM( Line ), TRIM( Pattern ) ) > 0 ) THEN
+          CALL GetCollectionMetaData( Input_Opt, Line, Pattern, MetaData, C )
 
           ! First split the line by colon
           CALL StrSplit( Line, ":", Subs1, nSubs1 )
@@ -1093,10 +1233,12 @@ CONTAINS
              CALL StrSplit( CollectionLevels(C), " ", Subs2, nSubs2 )
              IF ( nSubs2 <= SIZE( Levels ) ) THEN
                 DO N = 1, nSubs2
-                   READ( Subs2(N), '(i10)' ) Levels(N)
-                   IF ( Levels(N) < 0 ) THEN
-                      ErrMsg = TRIM( CollectionName(C) ) // '.levels '    // &
-                               'must not have any negative values!'
+                   READ( Subs2(N), * ) Levels(N)
+                    IF ( Levels(N) < 1 .or. Levels(N) > State_Grid%NZ+1 ) THEN
+                        WRITE( ErrMsg, '(a,i0,a,i0,a)' )                     &
+                           TRIM( CollectionName(C) ) // '.levels values ' // &
+                           'must be between 1 and ', State_Grid%NZ+1,        &
+                           ' (got ', Levels(N), ')!'
                       WRITE( ErrorLine, 250 ) LineNum
                       CALL GC_Error( ErrMsg, RC, ThisLoc, ErrorLine )
                       RETURN
@@ -1113,8 +1255,8 @@ CONTAINS
              ! Of all the levels that are specified, store the min and max
              ! in the CollectionLevelInd array.  We will save out all of
              ! the levels between the min and max.
-             ! NOTE: GCHP HISTORY can archive out individual levels, but
-             ! this is trickier to implement in GC "Classic".  It is easier
+             ! NOTE: GCHP HISTORY can archive individual levels, but
+             ! this is trickier to implement in GC-Classic.  It is easier
              ! to point to a contiguous array subslice, so we will just
              ! archive everything between the min and max level for the
              ! time being. (bmy, 7/18/19)
@@ -1123,33 +1265,88 @@ CONTAINS
           ENDIF
        ENDIF
 
-       ! "hrrange": Specifies an hour range for the satellite
-       ! diagnostic. The required order is: hrMin, hrMax
+       ! "hrrange": Specifies the local-time window (hours) sampled by the
+       ! SatDiagn and SatDiagnEdge collections.  Order: hrMin, hrMax
        Pattern = 'hrrange'
        Subset  =  UNDEFINED_DBL
        IF ( INDEX( TRIM( Line ), TRIM( Pattern ) ) > 0 ) THEN
+          CALL GetCollectionMetaData( Input_Opt, Line, Pattern, MetaData, C )
 
-          ! First split the line by colon
-          CALL StrSplit( Line, ":", Subs1, nSubs1 )
+          ! Skip collections that are not active
+          IF ( C > 0 ) THEN
 
-          ! Split by spaces and convert to FLOAT:
-          CALL StrSplit( Subs1(2), " ", Subs2, nSubs2 )
-          IF ( nSubs2 == 2 ) THEN
-             DO N = 1, nSubs2
-                READ( Subs2(N), '(f6.0)' ) Subset(N)
-             ENDDO
-          ELSE
-             ErrMsg = 'Subsets must be specified as: hrmin, hrmax!'
-             WRITE( ErrorLine, 250 ) LineNum
-             CALL GC_Error( ErrMsg, RC, ThisLoc, ErrorLine )
-             RETURN
+             ! Only the satellite diagnostic collections use hrrange
+             CALL SatDiagn_or_SatDiagnEdge( CollectionName(C),               &
+                                            isSatDiagn, isSatDiagnEdge      )
+             IF ( .not. ( isSatDiagn .or. isSatDiagnEdge ) ) THEN
+                ErrMsg = '"hrrange" is only valid for the SatDiagn and '  // &
+                         'SatDiagnEdge collections, not "'                // &
+                         TRIM( CollectionName(C) ) // '"!'
+                WRITE( ErrorLine, 250 ) LineNum
+                CALL GC_Error( ErrMsg, RC, ThisLoc, ErrorLine )
+                RETURN
+             ENDIF
+
+             ! Split the line by colon, replace commas with spaces,
+             ! then split by spaces and convert to REAL
+             CALL StrSplit( Line, ":", Subs1, nSubs1 )
+             CALL StrRepl( Subs1(2), ",", " " )
+             CALL StrSplit( Subs1(2), " ", Subs2, nSubs2 )
+             IF ( nSubs2 == 2 ) THEN
+                DO N = 1, nSubs2
+                   READ( Subs2(N), *, IOSTAT=IOS ) Subset(N)
+                   IF ( IOS /= 0 ) THEN
+                      ErrMsg = 'Could not read "hrrange" value "'         // &
+                               TRIM( Subs2(N) ) // '"!'
+                      WRITE( ErrorLine, 250 ) LineNum
+                      CALL GC_Error( ErrMsg, RC, ThisLoc, ErrorLine )
+                      RETURN
+                   ENDIF
+                ENDDO
+             ELSE
+                ErrMsg = 'Subsets must be specified as: hrmin, hrmax!'
+                WRITE( ErrorLine, 250 ) LineNum
+                CALL GC_Error( ErrMsg, RC, ThisLoc, ErrorLine )
+                RETURN
+             ENDIF
+
+             ! The sampling test is LT >= hrMin .and. LT <= hrMax, so the
+             ! window must lie within one day (no wrapping past midnight)
+             IF ( Subset(1) < 0.0_f8                               .or.      &
+                  Subset(2) > 24.0_f8                              .or.      &
+                  Subset(1) > Subset(2)                          ) THEN
+                ErrMsg = '"hrrange" must satisfy 0 <= hrMin <= hrMax '    // &
+                         '<= 24 for collection "'                         // &
+                         TRIM( CollectionName(C) )                        // &
+                         '"!  Windows that wrap past midnight are not '   // &
+                         'supported.'
+                WRITE( ErrorLine, 250 ) LineNum
+                CALL GC_Error( ErrMsg, RC, ThisLoc, ErrorLine )
+                RETURN
+             ENDIF
+
+             ! SatDiagn and SatDiagnEdge share one window in State_Diag,
+             ! so a second hrrange must agree with the first
+             IF ( hrRangeSet ) THEN
+                IF ( ABS( Subset(1) - State_Diag%SatDiagn_StartHr ) >        &
+                     1.0e-6_f8                                          .or. &
+                     ABS( Subset(2) - State_Diag%SatDiagn_EndHr   ) >        &
+                     1.0e-6_f8                                        ) THEN
+                   ErrMsg = 'SatDiagn and SatDiagnEdge share one '        // &
+                        'local-time window, but their "hrrange" '         // &
+                        'values differ!'
+                   WRITE( ErrorLine, 250 ) LineNum
+                   CALL GC_Error( ErrMsg, RC, ThisLoc, ErrorLine )
+                   RETURN
+                ENDIF
+             ENDIF
+
+             ! Assign hour range to State_Diag
+             State_Diag%SatDiagn_StartHr = Subset(1)
+             State_Diag%SatDiagn_EndHr   = Subset(2)
+             hrRangeSet                  = .TRUE.
           ENDIF
-
-          ! Assign hour range to State_Diag:
-          State_Diag%SatDiagn_StartHr = Subset(1)
-          State_Diag%SatDiagn_EndHr   = Subset(2)
-             
-       ENDIF       
+       ENDIF
 
        !====================================================================
        ! NOTE: We assume FIELDS is the last metadata tag for the
@@ -1179,14 +1376,31 @@ CONTAINS
 
              ! This means skipping over all of the fields listed under
              ! this collection until we get to the :: separator
-             CALL Search_CollList( Input_Opt%amIRoot, CollList, CName, Found, RC )
+             CALL Search_CollList( Input_Opt%amIRoot, CollList,              &
+                                   CName,             Found,    RC          )
              IF ( .not. Found ) THEN
                 DO
+                   ! Read a single line, strip leading/trailing spaces,
+                   ! and keep track of the line number for error output
                    Line    = ReadOneLine( fId, EOF, IOS, Squeeze=.TRUE. )
                    LineNum = LineNum + 1
-                   CALL StrSqueeze( Line )
+
+                   ! Exit the loop if it's the end of the file
+                   IF ( EOF ) GOTO 999
+
+                   ! If it's a real I/O error, quit w/ error message
+                   IF ( IOS > 0 ) THEN
+                      ErrMsg = 'Unexpected end-of-file in "'              // &
+                           TRIM( Input_Opt%HistoryInputFile )
+                      WRITE( ErrorLine, 250 ) LineNum
+                      CALL GC_Error( ErrMsg, RC, ThisLoc, ErrorLine )
+                      RETURN
+                   ENDIF
+
+                   ! If it's the end of the collection, cycle to next line
                    IF ( TRIM( Line ) == '::' ) GOTO 500
                 ENDDO
+
              ENDIF
 
              !--------------------------------------------------------------
@@ -1299,10 +1513,10 @@ CONTAINS
           ! set FileWriteYmd and FileWriteHms from CollectionFrequency.
           !
           ! NOTE: If CollectionFrequency is 6 digits long, then assume
-          ! that to be FileWriteHms.  If longer, then assume that it is
-          ! both FileWriteYmd and FileWriteHms.  This is a hack that we
-          ! introduced for GEOS-Chem "Classic" only, as this feature is
-          ! not yet supported in MAPL.  (sde, bmy, 8/4/17, 10/26/17)
+          ! that to be FileWriteHms. If longer, then assume that it is
+          ! both FileWriteYmd and FileWriteHms. Note that this is different
+          ! than for GCHP which allows hours to be greater than two digits,
+          ! and requires a different 'monthly' entry for monthly frequenty.
           !
           ! Add capability to set frequency to 'End'. In that case, the
           ! data will be written to the netCDF file at the end of the
@@ -1345,9 +1559,10 @@ CONTAINS
           !
           ! NOTE: If CollectionDuration is 6 digits long, then assume
           ! that to be FileCloseHms.  If longer, then assume that it is
-          ! both FileCloseYmd and FileCloseHms.  This is a hack that we
-          ! introduced for GEOS-Chem "Classic" only, as this feature is
-          ! not yet supported in MAPL.  (sde, bmy, 8/4/17, 10/26/17)
+          ! both FileCloseYmd and FileCloseHms. Note that, like frequency,
+          ! this is different than for GCHP which allows hours to be
+          ! greater than two digits, and requires a different 'monthly'
+          ! entry for monthly duration.
           !
           ! Add capability to set duration to 'End'. In that case, the
           ! netCDF file will be closed at the end of the simulation.
@@ -1411,9 +1626,8 @@ CONTAINS
              !
              ! NOTE: If CollectionAccInterval is 6 digits long, then assume
              ! that to be UpdateHms.  If longer, then assume that it is
-             ! both UpdateYmd and UpdateHms.  This is a hack that we
-             ! introduced for GEOS-Chem "Classic" only, as this feature is
-             ! not supported in MAPL.  (sde, bmy, 8/4/17, 10/26/17)
+             ! both UpdateYmd and UpdateHms. Note that this is different than
+             ! GCHP in which History always updates every model heartbeat.
              !--------------------------------------------------------------
              IF ( TRIM( CollectionAccInterval(C) ) == UNDEFINED_STR ) THEN
 
@@ -1487,6 +1701,35 @@ CONTAINS
           ENDIF
 
           !=================================================================
+          ! Sanity check for the SatDiagn and SatDiagnEdge collections
+          !=================================================================
+          CALL SatDiagn_or_SatDiagnEdge( CollectionName(C),                  &
+                                         isSatDiagn, isSatDiagnEdge         )
+
+          IF ( isSatDiagn .or. isSatDiagnEdge ) THEN
+
+             ! Exit with error if either collection is subsetted with
+             ! LON_RANGE, LAT_RANGE, or levels, which aren't supported.
+             IF ( ANY( CollectionSubsetInd(:,C) /= UNDEFINED_INT )   .or.    &
+                  ANY( CollectionLevelInd(:,C)  /= UNDEFINED_INT ) ) THEN
+                ErrMsg = 'LON_RANGE, LAT_RANGE, and levels are not '      // &
+                         'supported for collection "'                     // &
+                         TRIM( CollectionName(C) )                        // &
+                         '".  Remove them from HISTORY.rc.'
+                CALL GC_Error( ErrMsg, RC, ThisLoc )
+                RETURN
+             ENDIF
+
+             ! Exit with error if hrrange isn't set
+             IF ( .not. hrRangeSet ) THEN
+                ErrMsg = 'Collection "' // TRIM( CollectionName(C) )      // &
+                         '" requires an "hrrange" setting in HISTORY.rc.'
+                CALL GC_Error( ErrMsg, RC, ThisLoc )
+                RETURN
+             ENDIF
+          ENDIF
+
+          !=================================================================
           ! Create a HISTORY CONTAINER object for this collection
           !=================================================================
 
@@ -1520,6 +1763,15 @@ CONTAINS
                                      EndTimeStamp   = EndTimeStamp,          &
                                      RC             = RC                    )
 
+          ! Trap errors
+          IF ( RC /= GC_SUCCESS ) THEN
+             ErrMsg = 'Error encountered in "HistContainer_Create" '      // &
+                      'for collection "'// TRIM( CollectionName(C) )      // &
+                      '"!'
+             CALL GC_Error( ErrMsg, RC, ThisLoc )
+             RETURN
+          ENDIF
+
           ! Update CollectionFileName
           CollectionFileName(C) = TRIM( Container%FileName )
 
@@ -1538,11 +1790,11 @@ CONTAINS
                                       HeartBeatDt = 0.0_f8,                  &
                                       RC          = RC                      )
 
-
           ! Trap potential error
           IF ( RC /= GC_SUCCESS ) THEN
-             ErrMsg = 'Error encountered in "HistContainer_SetTime"'      // &
-                      ' for collection: ' // TRIM( CollectionName(C) )
+             ErrMsg = 'Error encountered in "HistContainer_SetTime" '     // &
+                      'for collection "'// TRIM( CollectionName(C) )      // &
+                      '"!'
              WRITE( ErrorLine, 250 ) LineNum
              CALL GC_Error( ErrMsg, RC, ThisLoc, ErrorLine )
              RETURN
@@ -1598,11 +1850,12 @@ CONTAINS
                 ! first substring of the line.
                 !----------------------------------------------------------
 
-                ! Read a single line, and strip leading/trailing spaces
+                ! Read a single line, strip leading/trailing spaces,
+                ! and keep track of the line number for error output
                 Line    = ReadOneLine( fId, EOF, IOS, Squeeze=.TRUE. )
                 LineNum = LineNum + 1
 
-                ! IF we have hit the end of file then
+                ! Exit the loop if it's the end of the file
                 iF ( EOF ) GOTO 999
 
                 ! If it's a real I/O error, quit w/ error message
@@ -1648,7 +1901,7 @@ CONTAINS
                 ItemPrefix = SubStrs(1)
 
                 ! Get number of tags for this wildcard
-                CALL Get_TagInfo( Input_Opt, tagId, State_Chm, Found, RC, &
+                CALL Get_TagInfo( Input_Opt, tagId, State_Chm, Found, RC,    &
                                   nTags=nTags )
                 IF ( RC /= GC_SUCCESS ) THEN
                    ErrMsg = 'Error retrieving # of tags for' //              &
@@ -1678,6 +1931,13 @@ CONTAINS
 
                    ! Update the ItemName if dependent on input parameters
                    CALL Get_NameInfo( Input_Opt, ItemName, OutputName, RC )
+                   IF ( RC /= GC_SUCCESS ) THEN
+                      ErrMsg = 'Error encountered in "Get_NameInfo" '      // &
+                               'for collection "'                          // &
+                               TRIM( CollectionName(C) ) // '"!'
+                      CALL GC_Error( ErrMsg, RC, ThisLoc )
+                      RETURN
+                   ENDIF
 
                    ! Increment the item count
                    ItemCount   = ItemCount + 1
@@ -1688,6 +1948,7 @@ CONTAINS
                             Input_Opt    = Input_Opt,                        &
                             State_Chm    = State_Chm,                        &
                             State_Diag   = State_Diag,                       &
+                            State_Grid   = State_Grid,                       &
                             State_Met    = State_Met,                        &
                             Collection   = Container,                        &
                             CollectionId = C,                                &
@@ -1716,6 +1977,13 @@ CONTAINS
 
                 ! Update the ItemName if dependent on input parameters
                 CALL Get_NameInfo( Input_Opt, ItemName, OutputName, RC )
+                IF ( RC /= GC_SUCCESS ) THEN
+                   ErrMsg = 'Error encountered in "Get_NameInfo" '        // &
+                            'for collection "'                            // &
+                            TRIM( CollectionName(C) ) // '"!'
+                   CALL GC_Error( ErrMsg, RC, ThisLoc )
+                   RETURN
+                ENDIF
 
                 ! Increment the number of HISTORY items
                 ItemCount = ItemCount + 1
@@ -1725,6 +1993,7 @@ CONTAINS
                 CALL History_AddItemToCollection(                            &
                          Input_Opt    = Input_Opt,                           &
                          State_Chm    = State_Chm,                           &
+                         State_Grid   = State_Grid,                          &
                          State_Diag   = State_Diag,                          &
                          State_Met    = State_Met,                           &
                          Collection   = Container,                           &
@@ -1788,12 +2057,28 @@ CONTAINS
 
              ! Search for this collection in the list of active collections
              ! and skip to the next collection if not found
-             CALL Search_CollList( Input_Opt%amIRoot, CollList, CName, Found, RC )
+             CALL Search_CollList( Input_Opt%amIRoot, CollList,              &
+                                   CName,             Found,    RC          )
              IF ( .not. Found ) THEN
                 DO
+                   ! Read a single line, strip leading/trailing spaces,
+                   ! and keep track of the line number for error output
                    Line    = ReadOneLine( fId, EOF, IOS, Squeeze=.TRUE. )
                    LineNum = LineNum + 1
-                   CALL StrSqueeze( Line )
+
+                   ! Exit the loop if it's the end of the file
+                   IF ( EOF ) GOTO 999
+
+                   ! If it's a real I/O error, quit w/ error message
+                   IF ( IOS > 0 ) THEN
+                      ErrMsg = 'Unexpected end-of-file in "'              // &
+                           TRIM( Input_Opt%HistoryInputFile )
+                      WRITE( ErrorLine, 250 ) LineNum
+                      CALL GC_Error( ErrMsg, RC, ThisLoc, ErrorLine )
+                      RETURN
+                   ENDIF
+
+                   ! If it's the end of the collection, cycle to next line
                    IF ( TRIM( Line ) == '::' ) GOTO 500
                 ENDDO
              ENDIF
@@ -1827,12 +2112,6 @@ CONTAINS
     ! Cleanup and quit
     !=======================================================================
 999 CONTINUE
-
-    ! Free pointers
-    Grid_Lat  => NULL()
-    Grid_LatE => NULL()
-    Grid_Lon  => NULL()
-    Grid_LonE => NULL()
 
     ! Close the file
     CLOSE( fId )
@@ -1909,8 +2188,8 @@ CONTAINS
 !\\
 ! !INTERFACE:
 !
-  SUBROUTINE History_AddItemToCollection( Input_Opt,                         &
-                                          State_Chm,    State_Diag,          &
+  SUBROUTINE History_AddItemToCollection( Input_Opt,    State_Chm,           &
+                                          State_Diag,   State_Grid,          &
                                           State_Met,    Collection,          &
                                           CollectionId, ItemName,            &
                                           ItemCount,    SubsetInd,           &
@@ -1929,7 +2208,9 @@ CONTAINS
     USE Registry_Mod,          ONLY : Registry_Lookup
     USE State_Chm_Mod
     USE State_Diag_Mod
+    USE State_Grid_Mod
     USE State_Met_Mod
+
 !
 ! !INPUT PARAMETERS:
 !
@@ -1937,6 +2218,7 @@ CONTAINS
     TYPE(OptInput),      INTENT(IN)  :: Input_Opt      ! Input Options State
     TYPE(ChmState),      INTENT(IN)  :: State_Chm      ! Chemistry State
     TYPE(DgnState),      INTENT(IN)  :: State_Diag     ! Diagnostic State
+    TYPE(GrdState),      INTENT(IN)  :: State_Grid     ! Diagnostic State
     TYPE(MetState),      INTENT(IN)  :: State_Met      ! Meteorology State
     INTEGER,             INTENT(IN)  :: CollectionID   ! Collection ID number
     CHARACTER(LEN=255),  INTENT(IN)  :: ItemName       ! Name of HISTORY ITEM
@@ -1985,6 +2267,7 @@ CONTAINS
     ! Strings
     CHARACTER(LEN=4  )           :: StateMetUC
     CHARACTER(LEN=5  )           :: StateChmUC
+    CHARACTER(LEN=5  )           :: StateGrdUC
     CHARACTER(LEN=255)           :: ItemNameUC
     CHARACTER(LEN=255)           :: Description
     CHARACTER(LEN=255)           :: ThisLoc
@@ -2026,8 +2309,9 @@ CONTAINS
     ThisLoc        =  &
          ' -> History_AddItemToCollection (in History/history_mod.F90)'
     ItemNameUC     = To_UpperCase( ItemName )
-    StateMetUC     = State_Met%State // '_'   ! State_Met%State is uppercase
-    StateChmUC     = State_Chm%State // '_'   ! State_Chm%State is uppercase
+    StateChmUC     = State_Chm%State  // '_'   ! State_Chm%State is uppercase
+    StateGrdUC     = State_Grid%State // '_'   ! State_Grd%State is uppercase
+    StateMetUC     = State_Met%State  // '_'   ! State_Met%State is uppercase
 
     ! Free pointers
     Ptr0d    => NULL()
@@ -2087,6 +2371,37 @@ CONTAINS
        IF ( RC /= GC_SUCCESS ) THEN
           ErrMsg = 'Could not locate ' // TRIM( ItemName )  // &
                    ' chemistry state registry.'
+          CALL GC_Error( ErrMsg, RC, ThisLoc )
+          RETURN
+       ENDIF
+
+    ELSE IF ( ItemNameUC(1:5) == StateGrdUC ) THEN
+
+       !--------------------------------------------------------------------
+       ! Grid State
+       !--------------------------------------------------------------------
+       CALL Registry_Lookup( am_I_Root      = Input_Opt%amIRoot,             &
+                             Registry       = State_Grid%Registry,           &
+                             RegDict        = State_Grid%RegDict,            &
+                             State          = State_Grid%State,              &
+                             Variable       = ItemName,                      &
+                             Description    = Description,                   &
+                             Dimensions     = Dimensions,                    &
+                             Source_KindVal = Source_KindVal,                &
+                             Output_KindVal = Output_KindVal,                &
+                             Rank           = Rank,                          &
+                             Units          = Units,                         &
+                             OnLevelEdges   = OnLevelEdges,                  &
+                             Ptr0d_8        = Ptr0d_8,                       &
+                             Ptr1d_8        = Ptr1d_8,                       &
+                             Ptr2d_8        = Ptr2d_8,                       &
+                             Ptr2d_4        = Ptr2d_4,                       &
+                             RC             = RC                            )
+
+       ! Trap potential not found error
+       IF ( RC /= GC_SUCCESS ) THEN
+          ErrMsg = 'Could not locate ' // TRIM( ItemName )  // &
+                   ' meteorology state registry.'
           CALL GC_Error( ErrMsg, RC, ThisLoc )
           RETURN
        ENDIF
@@ -2228,10 +2543,21 @@ CONTAINS
        RETURN
     ENDIF
 
-    ! Error-check Z-dimension indices
+    ! Error-check Z-dimension indices.  For 3-D fields the requested
+    ! levels must lie within the field's own vertical extent, which is
+    ! NZ for level centers and NZ+1 for level edges.
     IF ( Z1 < Z0 ) THEN
        WRITE( ErrMsg, 120 ) Z0, Z1, TRIM( Collection%Name )
- 120   FORMAT(  'Invalid Y-dimension indices: ', 2i6, ' for collection', a )
+ 120   FORMAT(  'Invalid Z-dimension indices: ', 2i6, ' for collection ', a )
+       CALL GC_Error( ErrMsg, RC, ThisLoc )
+       RETURN
+    ENDIF
+
+    IF ( Rank == 3 .and. ( Z0 < 1 .or. Z1 > Dimensions(3) ) ) THEN
+       WRITE( ErrMsg, 125 ) Z0, Z1, TRIM( ItemName ), Dimensions(3),         &
+                            TRIM( Collection%Name )
+ 125   FORMAT( 'Levels ', i0, '-', i0, ' are outside field "', a,            &
+            '" (1-', i0, ') in collection ', a )
        CALL GC_Error( ErrMsg, RC, ThisLoc )
        RETURN
     ENDIF
@@ -2500,7 +2826,8 @@ CONTAINS
        ! Trap error
        IF ( RC /= GC_SUCCESS ) THEN
           ErrMsg = 'Error encountered in "HistContainer_SetTime" ' //        &
-                   ' for container : ' // TRIM( Collection%Container%Name )
+                   'for collection "'                              //        &
+                   TRIM( Collection%Container%Name )               // '"!'
           CALL GC_Error( ErrMsg, RC, ThisLoc )
           RETURN
        ENDIF
@@ -2573,8 +2900,8 @@ CONTAINS
     LOGICAL                          :: DoUpdate
 
     ! Strings
-    CHARACTER(LEN=255)               :: ErrMsg
     CHARACTER(LEN=255)               :: ThisLoc
+    CHARACTER(LEN=512)               :: ErrMsg
 
     ! Objects
     TYPE(MetaHistContainer), POINTER :: Collection
@@ -2819,10 +3146,18 @@ CONTAINS
        ! as we will have to take into account leap years, etc.
        IF ( Container%UpdateYmd >= 000100 ) THEN
           CALL HistContainer_UpdateIvalSet( Input_Opt, Container, RC )
+          IF ( RC /= GC_SUCCESS ) THEN
+             ErrMsg =                                                         &
+                'Error encountered in "HistContainer_UpdateIvalSet" '      // &
+                'for collection "' // TRIM( Collection%Container%Name )    // &
+                '"!'
+             CALL GC_Error( ErrMsg, RC, ThisLoc )
+             RETURN
+          ENDIF
        ENDIF
 
        ! Update the "UpdateAlarm" time for the next updating interval.
-       Container%UpdateAlarm = Container%UpdateAlarm +                    &
+       Container%UpdateAlarm = Container%UpdateAlarm +                       &
                                Container%UpdateIvalSec
 
        ! Free pointers
@@ -2859,7 +3194,7 @@ CONTAINS
 !\\
 ! !INTERFACE:
 !
-  SUBROUTINE History_Write( Input_Opt, State_Chm, State_Diag, RC )
+  SUBROUTINE History_Write( Input_Opt, State_Chm, State_Diag, State_Grid, RC )
 !
 ! !USES:
 !
@@ -2877,6 +3212,7 @@ CONTAINS
     USE Registry_Params_Mod
     USE State_Chm_Mod,         ONLY : ChmState
     USE State_Diag_Mod,        ONLY : DgnMap, DgnState
+    USE State_Grid_Mod,        ONLY : GrdState
     USE UnitConv_Mod,          ONLY : UNIT_STR, Check_Units
     USE UnitConv_Mod,          ONLY : MOLES_SPECIES_PER_MOLES_DRY_AIR
 !
@@ -2884,7 +3220,8 @@ CONTAINS
 !
     TYPE(OptInput),   INTENT(IN)  :: Input_Opt   ! Input Options object
     TYPE(ChmState),   INTENT(IN)  :: State_Chm   ! Chemistry State object
-    TYPE(DgnState),   INTENT(IN)  :: State_Diag  ! Diagnsotics State object
+    TYPE(DgnState),   INTENT(IN)  :: State_Diag  ! Diagnostics State object
+    TYPE(GrdState),   INTENT(IN)  :: State_Grid  ! Grid State object
 !
 ! !OUTPUT PARAMETERS:
 !
@@ -2914,9 +3251,9 @@ CONTAINS
 
     ! Strings
     CHARACTER(LEN=20 )               :: TmpUnits
-    CHARACTER(LEN=255)               :: ErrMsg
     CHARACTER(LEN=255)               :: ThisLoc
     CHARACTER(LEN=255)               :: cName
+    CHARACTER(LEN=512)               :: ErrMsg
 
     ! Objects
     TYPE(MetaHistContainer), POINTER :: Collection
@@ -2954,16 +3291,22 @@ CONTAINS
        isBndCond = ( TRIM( cName ) == 'BOUNDARYCONDITIONS' )
        isRestart = ( TRIM( cName ) == 'RESTART'            )
 
-       ! Force define write alarm for creating and saving boundary
-       ! conditions to ensure first file of the simulation has the
-       ! correct file name and number of entries.
+       ! At the first timestep (t=0):
+       !
+       ! (1) Make sure that a BoundaryConditions collection file will be
+       !     written at t=0 (i.e. set its write alarm to 0 elapsed sec).
+       !
+       ! (2) Skip every other collection.  Previously we had exited
+       !     this routine instead of skipping to the end of the list.
        IF ( Container%ElapsedSec < EPS ) THEN
           IF ( isBndCond ) THEN
              Container%FileWriteAlarm = 0.0_fp
           ELSE
-             RETURN
+             Container  => NULL()
+             Collection => Collection%Next
+             CYCLE
           ENDIF
-       ENDIF             
+       ENDIF
 
        !====================================================================
        ! Test if it is time to close/repopen the file or to write data
@@ -2991,9 +3334,10 @@ CONTAINS
           ! Point to mapping obj specific to species boundary conditions
           mapData => State_Diag%Map_SpeciesBC
 
-          !$OMP PARALLEL DO       &
-          !$OMP DEFAULT( SHARED ) &
-          !$OMP PRIVATE( N, S   )
+          !$OMP PARALLEL DO                                                  &
+          !$OMP DEFAULT( SHARED                                             )&
+          !$OMP PRIVATE( N, S                                               )&
+          !$OMP SCHEDULE( STATIC                                            ) 
           DO S = 1, mapData%nSlots
              N = mapData%slot2id(S)
              State_Diag%SpeciesBC(:,:,:,S) = State_Chm%Species(N)%Conc(:,:,:)
@@ -3005,6 +3349,13 @@ CONTAINS
 
           ! Update each HISTORY ITEM from its data source
           CALL History_Update( Input_Opt, State_Diag, RC )
+          IF ( RC /= GC_SUCCESS ) THEN
+             ErrMsg = 'Error encountered in "History_Update" '            // &
+                      'for collection "'                                  // &
+                      TRIM( Container%Name ) // '"!'
+             CALL GC_Error( ErrMsg, RC, ThisLoc )
+             RETURN
+          ENDIF
 
        ENDIF
           
@@ -3027,10 +3378,10 @@ CONTAINS
           !-----------------------------------------------------------------
           CALL History_Netcdf_Close( Container = Container,                  &
                                      RC        = RC                         )
-
-          ! Trap error
           IF ( RC /= GC_SUCCESS ) THEN
-             ErrMsg = 'Error returned from "History_Netcdf_Close"!'
+             ErrMsg = 'Error encountered in "History_Netcdf_Close" '      // &
+                      'for collection "'                                  // &
+                      TRIM( Container%Name ) // '"!'
              CALL GC_Error( ErrMsg, RC, ThisLoc )
              RETURN
           ENDIF
@@ -3041,12 +3392,13 @@ CONTAINS
           ! the index variable data to the file.
           !-----------------------------------------------------------------
           CALL History_Netcdf_Define( Input_Opt  = Input_Opt,                &
+                                      State_Grid = State_Grid,               &
                                       Container  = Container,                &
                                       RC         = RC                       )
-
-          ! Trap error
           IF ( RC /= GC_SUCCESS ) THEN
-             ErrMsg = 'Error returend from "History_Netcdf_Define"!'
+             ErrMsg = 'Error encountered in "History_Netcdf_Define" '     // &
+                      'for collection "'                                  // &
+                      TRIM( Container%Name ) // '"!'
              CALL GC_Error( ErrMsg, RC, ThisLoc )
              RETURN
           ENDIF
@@ -3059,6 +3411,14 @@ CONTAINS
           ! as we will have to take into account leap years, etc.
           IF ( Container%FileCloseYmd >= 000100 ) THEN
              CALL HistContainer_FileCloseIvalSet( Input_Opt, Container, RC )
+             IF ( RC /= GC_SUCCESS ) THEN
+                ErrMsg =                                                      &
+                  'Error encountered in "HistContainer_FileCloseIvalSet" ' // &
+                  'for collection "'                                       // &
+                  TRIM( Container%Name ) // '"!'
+                CALL GC_Error( ErrMsg, RC, ThisLoc )
+                RETURN
+             ENDIF
           ENDIF
 
           ! Update the alarm
@@ -3081,10 +3441,10 @@ CONTAINS
                                      State_Diag = State_Diag,                &
                                      Container  = Container,                 &
                                      RC         = RC                         )
-
-          ! Trap error
           IF ( RC /= GC_SUCCESS ) THEN
-             ErrMsg = 'Error returned from "History_Netcdf_Write"!'
+             ErrMsg = 'Error encountered in "History_Netcdf_Write" '      // &
+                      'for collection "'                                  // &
+                      TRIM( Container%Name ) // '"!'
              CALL GC_Error( ErrMsg, RC, ThisLoc )
              RETURN
           ENDIF
@@ -3097,6 +3457,14 @@ CONTAINS
           ! as we will have to take into account leap years, etc.
           IF ( Container%FileWriteYmd >= 000100 ) THEN
              CALL HistContainer_FileWriteIvalSet( Input_Opt, Container, RC )
+             IF ( RC /= GC_SUCCESS ) THEN
+                ErrMsg = &
+                  'Error encountered in "HistContainer_FileWriteIvalSet" '// &
+                   'for collection "'                                     // &
+                   TRIM( Container%Name ) // '"!'
+                CALL GC_Error( ErrMsg, RC, ThisLoc )
+                RETURN
+             ENDIF
           ENDIF
 
           ! Update the alarm
@@ -3114,7 +3482,9 @@ CONTAINS
              CALL History_Netcdf_Close( Container = Container,               &
                                         RC        = RC                      )
              IF ( RC /= GC_SUCCESS ) THEN
-                ErrMsg = 'Error returned from "History_Netcdf_Close"!'
+                ErrMsg = 'Error encountered in "History_Netcdf_Close" '   // &
+                         'for collection "'                               // &
+                         TRIM( Container%Name ) // '"!'
                 CALL GC_Error( ErrMsg, RC, ThisLoc )
                 RETURN
              ENDIF
@@ -3336,12 +3706,14 @@ CONTAINS
 
        ! Close the file (if it's open) and reset all relevant fields
        ! in the HISTORY CONTAINER object
-       CALL History_Netcdf_Close( Container = Current%Container, &
-                                  RC        = RC                 )
+       CALL History_Netcdf_Close( Container = Current%Container,             &
+                                  RC        = RC                            )
 
        ! Trap error
        IF ( RC /= GC_SUCCESS ) THEN
-          ErrMsg = 'Error returned from "History_Netcdf_Close"!'
+          ErrMsg = 'Error encountered in "History_Netcdf_Close" '         // &
+                   'for collection "'                                     // &
+                   TRIM( Current%Container%Name ) // '"!'
           CALL GC_Error( ErrMsg, RC, ThisLoc )
           Current => NULL()
           RETURN
@@ -3412,7 +3784,7 @@ CONTAINS
      !======================================================================
      CALL History_Close_AllFiles( RC )
      IF ( RC /= GC_SUCCESS ) THEN
-        ErrMsg = 'Error returned from "History_Close_AllFiles"!'
+        ErrMsg = 'Error encountered in "History_Close_AllFiles"!'
         CALL GC_Error( ErrMsg, RC, ThisLoc )
         RETURN
      ENDIF

@@ -166,7 +166,7 @@ CONTAINS
 !\\
 ! !INTERFACE:
 !
-  SUBROUTINE History_Netcdf_Define( Input_Opt, Container, RC )
+  SUBROUTINE History_Netcdf_Define( Input_Opt, State_Grid, Container, RC )
 !
 ! !USES:
 !
@@ -181,18 +181,20 @@ CONTAINS
     USE Ncdf_Mod
     USE netCDF,                 ONLY : NF90_UNLIMITED
     USE Registry_Params_Mod,    ONLY : KINDVAL_F4
+    USE State_Grid_Mod,         ONLY : GrdState
 !
 ! !INPUT PARAMETERS:
 !
-    TYPE(OptInput),      INTENT(IN)  :: Input_Opt   ! Input options
+    TYPE(OptInput),      INTENT(IN)  :: Input_Opt   ! Input Options
+    TYPE(GrdState),      INTENT(IN)  :: State_Grid  ! Grid State object
 !
 ! !INPUT/OUTPUT PARAMETERS:
 !
-    TYPE(HistContainer), POINTER     :: Container  ! Diagnostic collection obj
+    TYPE(HistContainer), POINTER     :: Container   ! Diagnostic collection obj
 !
 ! !OUTPUT PARAMETERS:
 !
-    INTEGER,             INTENT(OUT) :: RC         ! Success or failure
+    INTEGER,             INTENT(OUT) :: RC          ! Success or failure
 !
 ! !REMARKS:
 !  For instantaneous file collections, if a file already exists (e.g. at 0h
@@ -311,7 +313,7 @@ CONTAINS
        CALL Expand_Date_Time( DateStr    = FileName,                         &
                               yyyymmdd   = Container%ReferenceYmd,           &
                               hhmmss     = Container%ReferenceHms,           &
-                              MAPL_Style = .TRUE.                           )
+                              MAPL2_Style = .TRUE.                           )
 
 !------------------------------------------------------------------------------
 ! TEMPORARY FIX (bmy, 9/20/17)
@@ -342,65 +344,50 @@ CONTAINS
        ! Get the number of levels (nLev) and level interfaces (nIlev)
        CALL Get_Number_Of_Levels( Container, nLev, nIlev )
 
-       !---------------------------------------------------------------------
-       ! Do not create netCDF file on first timestep if instantaneous
-       ! collection and frequency = duration. This will avoid creating
-       ! of a netCDF file containing all missing values.
-       !---------------------------------------------------------------------
-       IF ( Container%Operation      == COPY_FROM_SOURCE            .and.    &
-            Container%UpdateIvalSec  == Container%FileCloseIvalSec  .and.    &
-            Container%FileCloseAlarm == 0.0                         .and.    &
-            TRIM(Container%Name) .ne. 'BoundaryConditions' )  THEN
-          RETURN
+       !------------------------------------------------------------------
+       ! Create the file and add global attributes
+       ! Remain in netCDF define mode upon exiting this routine
+       !
+       ! NOTE: Container%Reference is a global attribute lists the
+       ! GEOS-Chem web and wiki page.  It has nothing to do with the
+       ! reference data/time computed by History_Set_RefDateTime.
+       !------------------------------------------------------------------
 
-       ELSE
-
-          !------------------------------------------------------------------
-          ! Create the file and add global attributes
-          ! Remain in netCDF define mode upon exiting this routine
-          !
-          ! NOTE: Container%Reference is a global attribute lists the
-          ! GEOS-Chem web and wiki page.  It has nothing to do with the
-          ! reference data/time computed by History_Set_RefDateTime.
-          !------------------------------------------------------------------
-
-          ! Echo info about the file we are creating
-          IF ( Input_Opt%amIRoot ) THEN
-             WRITE( 6, 100 ) TRIM( Container%Name ),                         &
-                             Container%ReferenceYmd,                         &
-                             Container%ReferenceHms
-             WRITE( 6, 110 ) TRIM( FileName       )
-          ENDIF
-
-          ! Create the file
-          CALL Nc_Create( Create_Nc4     = .TRUE.,                           &
-                          NcFile         = fileName,                         &
-                          nLon           = Container%nX,                     &
-                          nLat           = Container%nY,                     &
-                          nLev           = nLev,                             &
-                          nIlev          = nILev,                            &
-                          nTime          = NF90_UNLIMITED,                   &
-                          nBounds        = 2,                                &
-                          NcFormat       = Container%NcFormat,               &
-                          Conventions    = Container%Conventions,            &
-                          History        = Container%History,                &
-                          ProdDateTime   = Container%ProdDateTime,           &
-                          Reference      = Container%Reference,              &
-                          Title          = Container%Title,                  &
-                          Contact        = Container%Contact,                &
-                          StartTimeStamp = Container%StartTimeStamp,         &
-                          EndTimeStamp   = Container%EndTimeStamp,           &
-                          fId            = Container%FileId,                 &
-                          TimeId         = Container%tDimId,                 &
-                          LevId          = Container%zDimId,                 &
-                          ILevId         = Container%iDimId,                 &
-                          LatId          = Container%yDimId,                 &
-                          LonId          = Container%xDimId,                 &
-                          boundsId       = Container%bDimId,                 &
-                          KeepDefMode    = .TRUE.,                           &
-                          Varct          = VarCt                            )
-
+       ! Echo info about the file we are creating
+       IF ( Input_Opt%amIRoot ) THEN
+          WRITE( 6, 100 ) TRIM( Container%Name ),              &
+               Container%ReferenceYmd,                         &
+               Container%ReferenceHms
+          WRITE( 6, 110 ) TRIM( FileName       )
        ENDIF
+
+       ! Create the file
+       CALL Nc_Create( Create_Nc4     = .TRUE.,                &
+            NcFile         = fileName,                         &
+            nLon           = Container%nX,                     &
+            nLat           = Container%nY,                     &
+            nLev           = nLev,                             &
+            nIlev          = nILev,                            &
+            nTime          = NF90_UNLIMITED,                   &
+            nBounds        = 2,                                &
+            NcFormat       = Container%NcFormat,               &
+            Conventions    = Container%Conventions,            &
+            History        = Container%History,                &
+            ProdDateTime   = Container%ProdDateTime,           &
+            Reference      = Container%Reference,              &
+            Title          = Container%Title,                  &
+            Contact        = Container%Contact,                &
+            StartTimeStamp = Container%StartTimeStamp,         &
+            EndTimeStamp   = Container%EndTimeStamp,           &
+            fId            = Container%FileId,                 &
+            TimeId         = Container%tDimId,                 &
+            LevId          = Container%zDimId,                 &
+            ILevId         = Container%iDimId,                 &
+            LatId          = Container%yDimId,                 &
+            LonId          = Container%xDimId,                 &
+            boundsId       = Container%bDimId,                 &
+            KeepDefMode    = .TRUE.,                           &
+            Varct          = VarCt                            )
 
        !---------------------------------------------------------------------
        ! Denote that the file has been created and is open
@@ -425,7 +412,13 @@ CONTAINS
 
        ! Define the linked list of index variables (IndexVarList) that
        ! have the same dimension subsets as the current container
-       CALL IndexVarList_Create( Input_Opt, Container, IndexVarList, RC )
+       CALL IndexVarList_Create(                                             &
+            Input_Opt    = Input_Opt,                                        &
+            State_Grid   = State_Grid,                                       &
+            Container    = Container,                                        &
+            IndexVarList = IndexVarList,                                     &
+            RC           = RC                                               )
+
        IF ( RC /= GC_SUCCESS ) THEN
           ErrMsg = 'Error encountered in "IndexVarList_Create"!'
           CALL GC_Error( ErrMsg, RC, ThisLoc )
@@ -740,17 +733,6 @@ CONTAINS
     TYPE(MetaHistItem), POINTER :: Current
     TYPE(HistItem),     POINTER :: Item
 
-    !========================================================================
-    ! Make sure the netCDF file is open and defined
-    !========================================================================
-    IF ( ( .not. Container%IsFileOpen   )    .and.                           &
-         ( .not. Container%IsFileDefined ) ) THEN
-       RC     = GC_FAILURE
-       ErrMsg = 'NetCDF file is not open or defined for collection: '     // &
-                 TRIM( Container%Name )
-       CALL GC_Error( ErrMsg, RC, ThisLoc )
-       RETURN
-    ENDIF
 
     !========================================================================
     ! Initialize
@@ -765,6 +747,18 @@ CONTAINS
     ErrMsg    =  ''
     ThisLoc   =  &
          ' -> at History_Netcdf_Write (in History/history_netcdf_mod.F90)'
+    
+    !========================================================================
+    ! Make sure the netCDF file is open and defined
+    !========================================================================
+    IF ( ( .not. Container%IsFileOpen   )    .and.                           &
+         ( .not. Container%IsFileDefined ) ) THEN
+       RC     = GC_FAILURE
+       ErrMsg = 'NetCDF file is not open or defined for collection: '     // &
+                 TRIM( Container%Name )
+       CALL GC_Error( ErrMsg, RC, ThisLoc )
+       RETURN
+    ENDIF
 
     ! Test if this is the SatDiagn or SatDiagnEdge collection
     CALL SatDiagn_or_SatDiagnEdge( Container%Name, isSatDiagn, isSatDiagnEdge )
@@ -1077,7 +1071,7 @@ CONTAINS
 !\\
 ! !INTERFACE:
 !
-  SUBROUTINE Expand_Date_Time( DateStr, yyyymmdd, hhmmss, MAPL_Style )
+  SUBROUTINE Expand_Date_Time( DateStr, yyyymmdd, hhmmss, MAPL2_Style )
 !
 ! !USES:
 !
@@ -1088,7 +1082,7 @@ CONTAINS
 !
     INTEGER,          INTENT(IN)    :: yyyymmdd    ! Date in YYYYMMDD format
     INTEGER,          INTENT(IN)    :: hhmmss      ! Time in hhmmss format
-    LOGICAL,          OPTIONAL      :: MAPL_Style  ! Use MAPL-style tokens
+    LOGICAL,          OPTIONAL      :: MAPL2_Style  ! Use MAPL2-style tokens
 !
 ! !INPUT/OUTPUT PARAMETERS:
 !
@@ -1107,7 +1101,7 @@ CONTAINS
 ! !LOCAL VARIABLES:
 !
     ! Scalars
-    LOGICAL          :: Is_Mapl_Style
+    LOGICAL          :: Is_Mapl2_Style
     INTEGER          :: Year,          Month,      Day
     INTEGER          :: Hour,          Minute,     Second
 
@@ -1119,10 +1113,10 @@ CONTAINS
     !========================================================================
     ! Initialize
     !========================================================================
-    IF ( PRESENT( MAPL_Style ) ) THEN
-       Is_Mapl_Style = MAPL_Style
+    IF ( PRESENT( MAPL2_Style ) ) THEN
+       Is_Mapl2_Style = MAPL2_Style
     ELSE
-       Is_Mapl_Style = .FALSE.
+       Is_Mapl2_Style = .FALSE.
     ENDIF
 
     !========================================================================
@@ -1145,9 +1139,9 @@ CONTAINS
     ! Replace the date and time tokens in the string
     !========================================================================
 
-    IF ( Is_Mapl_Style ) THEN
+    IF ( Is_Mapl2_Style ) THEN
 
-       ! Use MAPL-style tokens
+       ! Use MAPL2-style tokens
        CALL StrRepl( DateStr, '%y4',  YearStr   )
        CALL StrRepl( DateStr, '%m2',  MonthStr  )
        CALL StrRepl( DateStr, '%d2',  DayStr    )
@@ -1459,20 +1453,22 @@ CONTAINS
 !\\
 ! !INTERFACE:
 !
-  SUBROUTINE IndexVarList_Create( Input_Opt, Container, IndexVarList, RC )
+  SUBROUTINE IndexVarList_Create( Input_Opt, State_Grid,                     &
+                                  Container, IndexVarList, RC               )
 !
 ! !USES:
 !
     USE ErrCode_Mod
-    USE Grid_Registry_Mod, ONLY : Lookup_Grid
     USE HistContainer_Mod, ONLY : HistContainer
     USE HistItem_Mod
     USE Input_Opt_Mod,     ONLY : OptInput
     USE MetaHistItem_Mod
+    Use State_Grid_Mod,    ONLY : GrdState, Lookup_Grid
 !
 ! !INPUT PARAMETERS:
 !
     TYPE(OptInput),      INTENT(IN)  :: Input_Opt    ! Input Options object
+    TYPE(GrdState),      INTENT(IN)  :: State_Grid   ! Grid state object
 !
 ! !INPUT/OUTPUT PARAMETERS:
 !
@@ -1602,11 +1598,12 @@ CONTAINS
     ! Get the number of levels (nLev) and level interfaces (nIlev)
     CALL Get_Number_Of_Levels( Container, nLev, nIlev )
 
-    ! Subset indices
-    Subset_Xc = (/ Container%X0, Container%X1 /)
-    Subset_Yc = (/ Container%Y0, Container%Y1 /)
-    Subset_Zc = (/ Container%Z0, nLev         /)
-    Subset_Ze = (/ Container%Z0, nILev        /)
+    ! Subset indices.  nLev and nILev are level counts, so
+    ! the last index of each vertical slice is Z0 + count - 1.
+    Subset_Xc = (/ Container%X0, Container%X1                 /)
+    Subset_Yc = (/ Container%Y0, Container%Y1                 /)
+    Subset_Zc = (/ Container%Z0, Container%Z0 + nLev  - 1     /)
+    Subset_Ze = (/ Container%Z0, Container%Z0 + nILev - 1     /)
 
     !========================================================================
     ! Create a HISTORY ITEM for each of the index fields (lon, lat, area)
@@ -1618,6 +1615,7 @@ CONTAINS
        ! Look up one of the index fields from grid_registry_mod.F90
        !---------------------------------------------------------------------
        CALL Lookup_Grid( Input_Opt      = Input_Opt,                         &
+                         State_Grid     = State_Grid,                        &
                          Variable       = RegistryName(N),                   &
                          Description    = Description,                       &
                          Dimensions     = Dimensions,                        &

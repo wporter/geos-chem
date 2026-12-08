@@ -76,8 +76,7 @@ Mask fractions:              false
     --> SEEPS                  :       true     # 2012
     --> LAKES                  :       false    # 2009-2015
     --> RESERVOIRS             :       true     # 2022
-    --> FUNG_TERMITES          :       true     # 1985
-    --> FUNG_SOIL_ABSORPTION   :       false    # 2009-2015
+    --> CAMS_TERMITES          :       true     # 2000
     --> MeMo_SOIL_ABSORPTION   :       true     # 1990-2009 or clim.
     --> CMIP6_SFC_LAND_ANTHRO  :       false    # 1850-2100
     --> CMIP6_SHIP             :       false    # 1850-2100
@@ -115,7 +114,7 @@ Mask fractions:              false
 # ..... Ship emissions ...............
     --> SHIP                   :       true
     --> CEDS_01x01_SHIP        :       true     # 1980-2019
-    --> ICOADS_SHIP            :       false    # 2004
+    --> HTAP_SHIP              :       false    # 2000-2018
 #------ OCS FLUX DATA ---------------------------------------------------------
     --> OCS_ANTHRO_FLUX        :       true     # 2012-2016
     --> OCS_BIOMASS_FLUX       :       true     # 2012-2016
@@ -136,19 +135,20 @@ Mask fractions:              false
     --> UseTotalPriorEmis      :       false    # Skips global/regional inventories
     --> Emis_PosteriorSF       :       false    # Apply posterior scale factors to total emis?
 # -----------------------------------------------------------------------------
-111     GFED                   : on    CH4/CO/CO2
+111     GFED                   : ${RUNDIR_GFED_EXT}   CH4/CO/CO2
     --> GFED4                  :       true
     --> GFED_daily             :       true
     --> GFED_3hourly           :       false
     --> Scaling_CO             :       1.05
-
+112     GFAS                   : ${RUNDIR_GFAS_EXT}   CH4/CO/CO2
+    --> Vertical Profile Species:      CO
 ### END SECTION EXTENSION SWITCHES ###
 
 ###############################################################################
 ### BEGIN SECTION BASE EMISSIONS
 ###############################################################################
 
-# ExtNr	Name sourceFile	sourceVar sourceTime C/R/E SrcDim SrcUnit Species ScalIDs Cat Hier
+# ExtNr Name sourceFile sourceVar sourceTime C/R/E SrcDim SrcUnit Species ScalIDs Cat Hier
 
 (((EMISSIONS
 
@@ -539,19 +539,11 @@ Mask fractions:              false
 )))RESERVOIRS
 
 #==============================================================================
-# --- CH4: Soil absorption & termites from Fung et al, 1991 ---
-#
-# NOTES:
-# - Multiply soil absorption by -1 to get a "negative" flux.
-#   (Only apply the scaling factor when adding to the total CH4 simulation)
-# - Use updated soil absorption emissions with seasonality applied
+# --- CH4: Termites from CAMS-GLOB-TERM.v1.1 ---
 #==============================================================================
-(((FUNG_TERMITES
-0 CH4_TERMITES     $ROOT/CH4/v2022-11/4x5/termites.geos.4x5.nc CH4 1985/1/1/0 C xy kg/m2/s CH4 - 13 1
-)))FUNG_TERMITES
-(((FUNG_SOIL_ABSORPTION
-0 CH4_SOILABSORB   $ROOT/CH4/v2019-10/Fung_SoilAbs/Soil_Absorption_4x5_$YYYY.nc CH4 2009-2015/1-12/1/0 C xy molec/cm2/s CH4 1 14 1
-)))FUNG_SOIL_ABSORPTION
+(((CAMS_TERMITES
+0 CH4_TERMITES $ROOT/CH4/v2026-02/CAMS_Termites/CAMS-GLOB-TERM_v1.1_methane_2000.nc CH4 2000/1-12/1/0 C xy kg/m2/s CH4 - 13 1
+)))CAMS_TERMITES
 
 #==============================================================================
 # --- CH4: Soil absorption from MeMo model (Murguia-Flores et al. 2018, GMD) ---
@@ -758,9 +750,6 @@ Mask fractions:              false
 #     zero.
 #==============================================================================
 (((SHIP
-(((ICOADS_SHIP
-0  ICOADS_SHIP_CO  $ROOT/ICOADS_SHIP/v2014-07/ICOADS.generic.1x1.nc CO 2002/1-12/1/0 C xy kg/m2/s  CO 6/10 10 2
-)))ICOADS_SHIP
 
 (((HTAP_SHIP
 0 HTAP_SHIP_CO  $ROOT/HTAP/v2015-03/EDGAR_HTAP_CO_SHIPS.generic.01x01.nc CO 2008-2010/1/1/0 C xy kg/m2/s CO 506/528 10 4
@@ -825,11 +814,6 @@ Mask fractions:              false
 0 QFED_CO_PBL $ROOT/QFED/v2018-07/$YYYY/$MM/qfed2.emis_co.006.$YYYY$MM$DD.nc4 biomass 2000-2022/1-12/1-31/0/+12hour EF xyL=1:PBL     kg/m2/s CO 54/75/311 5 2
 0 QFED_CO_FT  $ROOT/QFED/v2018-07/$YYYY/$MM/qfed2.emis_co.006.$YYYY$MM$DD.nc4 biomass 2000-2022/1-12/1-31/0/+12hour EF xyL=PBL:5500m kg/m2/s CO 54/75/312 5 2
 )))QFED2
-
-# --- GFAS ---
-(((GFAS
-0 GFAS_CO $ROOT/GFAS/v2018-09/$YYYY/GFAS_$YYYY$MM.nc cofire 2003-2021/1-12/1-31/0 C xyL=1:scal300 kg/m2/s CO 75 5 3
-)))GFAS
 
 # --- FINNv2.5 biomass burning ---
 (((FINNv25
@@ -1030,6 +1014,16 @@ Mask fractions:              false
 111 GFED_FRAC_3HOUR $ROOT/GFED4/v2023-03/$YYYY/GFED4_3hrfrac_gen.025x025.$YYYY$MM.nc   GFED_FRAC3HR 2010-2023/1-12/1/0-23  RF xy 1 * - 1 1
 )))GFED_3hourly
 )))GFED4
+
+#==============================================================================
+# --- GFAS biomass burning (Extension 112) ---
+#==============================================================================
+(((GFAS
+112 GFAS_CO_3D   $ROOT/GFAS/v2026-06/$YYYY/$MM/GFAS-smoke-$YYYY$MM$DD.nc cofire_3d 2003-2100/1-12/1-31/0 EFY xyz kg/m2/s * 75 1 1
+112 GFAS_CH4_2D  $ROOT/GFAS/v2026-06/$YYYY/$MM/GFAS-smoke-$YYYY$MM$DD.nc cofire    2003-2100/1-12/1-31/0 EFY xy  kg/m2/s * 75 1 1
+112 GFAS_CO_2D   $ROOT/GFAS/v2026-06/$YYYY/$MM/GFAS-smoke-$YYYY$MM$DD.nc cofire    2003-2100/1-12/1-31/0 EFY xy  kg/m2/s * 75 1 1
+112 GFAS_CO2_2D  $ROOT/GFAS/v2026-06/$YYYY/$MM/GFAS-smoke-$YYYY$MM$DD.nc cofire    2003-2100/1-12/1-31/0 EFY xy  kg/m2/s * 75 1 1
+)))GFAS
 
 )))EMISSIONS
 
@@ -1337,8 +1331,7 @@ ${RUNDIR_CO2_COPROD}
 #------------------------------------------------------------------------------
 # --- Perturbation factors ---
 #
-# Add factors to perturb OH, emissions, and other fields here for
-# analytical inversions.
+# Default scaling factor of 1.0 for OH field, which will be changed for Jacobian and posterior OptimizeOH run
 #------------------------------------------------------------------------------
 2 OH_pert_factor  1.0 - - - xy 1 1
 
@@ -1576,13 +1569,6 @@ ${RUNDIR_CO2_COPROD}
 316 INDUSTRY_LEVS $ROOT/VerticalScaleFactors/v2021-05/gc_layers.nc g_industry 2017/1/1/0 C xyz 1 1
 317 SHIP_LEVS     $ROOT/VerticalScaleFactors/v2021-05/gc_layers.nc cmv_c3     2017/1/1/0 C xyz 1 1
 )))CEDS_01x01
-
-#------------------------------------------------------------------------------
-# --- GFAS scale factors ---
-#------------------------------------------------------------------------------
-(((GFAS
-300 GFAS_EMITL $ROOT/GFAS/v2018-09/$YYYY/GFAS_$YYYY$MM.nc mami 2003-2021/1-12/1-31/0 C xy m 1
-)))GFAS
 
 #------------------------------------------------------------------------------
 # --- EPA NEI2016 (monthly-mean inventory) scale factors ---
