@@ -64,7 +64,7 @@ SUBROUTINE Initialize ( PassiveSpc_ATOL_Threshold )
 
 ! Begin constant rate coefficients
   RCONST(128) = 4.51e-12
-  RCONST(737) = 7.09e-11
+  RCONST(770) = 7.09e-11
 ! End constant rate coefficients
 
 ! Begin inlined code from F90_INIT

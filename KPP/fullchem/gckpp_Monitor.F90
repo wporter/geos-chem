@@ -37,133 +37,148 @@ MODULE gckpp_Monitor
      'NAP                             ','LTRO2H                          ','LTRO2N                          ', & ! index 19 - 21
      'TRO2                            ','LVOCOA                          ','LVOC                            ', & ! index 22 - 24
      'LXRO2H                          ','LXRO2N                          ','XRO2                            ', & ! index 25 - 27
-     'MSA                             ','SO4s                            ','SOAGX                           ', & ! index 28 - 30
-     'SOAIE                           ','PH2SO4                          ','PSO4AQ                          ', & ! index 31 - 33
-     'PSO4MP                          ','PHMSAQ                          ','PHMSMP                          ', & ! index 34 - 36
-     'LHMSAQ                          ','LHMSMP                          ','POx                             ', & ! index 37 - 39
-     'LOx                             ','PCO                             ','LCO                             ', & ! index 40 - 42
-     'PSO4                            ','LCH4                            ','PH2O2                           ', & ! index 43 - 45
-     'FURA                            ','I2O4                            ','CH3CCl3                         ', & ! index 46 - 48
-     'I2O2                            ','MONITA                          ','CFC11                           ', & ! index 49 - 51
-     'CFC12                           ','CFC113                          ','CFC114                          ', & ! index 52 - 54
-     'CFC115                          ','CH3I                            ','H1301                           ', & ! index 55 - 57
-     'H2402                           ','I2O3                            ','PINPAN                          ', & ! index 58 - 60
-     'LIMPAN                          ','CCl4                            ','TLFUONE                         ', & ! index 61 - 63
-     'BrNO2                           ','C2H2                            ','H1211                           ', & ! index 64 - 66
-     'INO                             ','MDL                             ','N2O                             ', & ! index 67 - 69
-     'NIT                             ','NITs                            ','PINONIC                         ', & ! index 70 - 72
-     'N                               ','OCS                             ','ALK6                            ', & ! index 73 - 75
-     'ETHN                            ','HACTA                           ','HI                              ', & ! index 76 - 78
-     'PINO3H                          ','BZCO3H                          ','CH2Cl2                          ', & ! index 79 - 81
-     'IBr                             ','CH2Br2                          ','MPN                             ', & ! index 82 - 84
-     'Cl2O2                           ','CHBr3                           ','CHCl3                           ', & ! index 85 - 87
-     'TOLU                            ','HCFC123                         ','HCFC141b                        ' /) ! index up to 90
+     'SO4s                            ','SOAGX                           ','SOAIE                           ', & ! index 28 - 30
+     'PH2SO4                          ','PSO4AQ                          ','PSO4MP                          ', & ! index 31 - 33
+     'PHMSAQ                          ','PHMSMP                          ','LHMSAQ                          ', & ! index 34 - 36
+     'LHMSMP                          ','C2H6O4S                         ','RXN_DMSOHabstr                  ', & ! index 37 - 39
+     'RXN_DMSOHadd                    ','RXN_DMSNO3                      ','RXN_DMSBrO                      ', & ! index 40 - 42
+     'RXN_DMSO3                       ','RXN_DMSCl                       ','RXN_DMSOOH                      ', & ! index 43 - 45
+     'RXN_MSIAOH                      ','RXN_MSIAO3                      ','RXN_DMSClabs                    ', & ! index 46 - 48
+     'RXN_C2H6SCl                     ','RXN_DMSNO3_MSP                  ','RXN_MSO3_MSA                    ', & ! index 49 - 51
+     'RXN_Form_HPMTF                  ','RXN_HPMTFOH                     ','RXN_DMSO3_aq                    ', & ! index 52 - 54
+     'RXN_DMSOOH_aq                   ','RXN_MSIAOH_aq                   ','RXN_MSIAO3_aq                   ', & ! index 55 - 57
+     'RXN_MSAOH_aq                    ','RXN_HPMTF_aero                  ','RXN_HPMTF_cld                   ', & ! index 58 - 60
+     'RXN_MSO                         ','RXN_MSOO                        ','RXN_MSO2                        ', & ! index 61 - 63
+     'RXN_MO3SO3                      ','RXN_MO3SNO2                     ','RXN_SO2OH                       ', & ! index 64 - 66
+     'RXN_MSO3                        ','POx                             ','LOx                             ', & ! index 67 - 69
+     'PCO                             ','LCO                             ','PSO4                            ', & ! index 70 - 72
+     'LCH4                            ','PH2O2                           ','FURA                            ', & ! index 73 - 75
+     'I2O4                            ','I2O2                            ','MONITA                          ', & ! index 76 - 78
+     'MSOO                            ','CH3CCl3                         ','H1301                           ', & ! index 79 - 81
+     'H2402                           ','I2O3                            ','PINPAN                          ', & ! index 82 - 84
+     'LIMPAN                          ','TLFUONE                         ','C2H5O3S                         ', & ! index 85 - 87
+     'C2H6SCl                         ','BrNO2                           ','CCl4                            ' /) ! index up to 90
   CHARACTER(LEN=32), PARAMETER, DIMENSION(90) :: SPC_NAMES_1 = (/ &
-     'HCFC142b                        ','HCFC22                          ','HMHP                            ', & ! index 91 - 93
-     'HMS                             ','IPRNO3                          ','MAP                             ', & ! index 94 - 96
-     'MENO3                           ','ETNO3                           ','NPRNO3                          ', & ! index 97 - 99
-     'OIO                             ','R4P                             ','R7P                             ', & ! index 100 - 102
-     'RA3P                            ','RB3P                            ','XYLE                            ', & ! index 103 - 105
-     'ALK4P                           ','DMS                             ','BZPAN                           ', & ! index 106 - 108
-     'IONITA                          ','ICl                             ','CH3Br                           ', & ! index 109 - 111
-     'HMML                            ','HNO4                            ','APINP                           ', & ! index 112 - 114
-     'BPINP                           ','MEKPN                           ','ETO                             ', & ! index 115 - 117
-     'PHAN                            ','PYAC                            ','ClOO                            ', & ! index 118 - 120
-     'RNO3                            ','BENZP                           ','C2H4                            ', & ! index 121 - 123
-     'IDC                             ','OClO                            ','TLFUO2                          ', & ! index 124 - 126
-     'ETP                             ','AROMPN                          ','PP                              ', & ! index 127 - 129
-     'PPN                             ','PRPN                            ','APAN                            ', & ! index 130 - 132
-     'BUTN                            ','HPALD1OO                        ','IEPOXD                          ', & ! index 133 - 135
-     'ACRO2                           ','BPINO                           ','LIMO2H                          ', & ! index 136 - 138
-     'MVKDH                           ','ETHP                            ','HPALD2OO                        ', & ! index 139 - 141
-     'C4H6                            ','APINN                           ','BPINN                           ', & ! index 142 - 144
-     'PAN                             ','ALK4                            ','BENZ                            ', & ! index 145 - 147
-     'C3H8                            ','SO4                             ','INA                             ', & ! index 148 - 150
-     'IDCHP                           ','EBZ                             ','HPALD4                          ', & ! index 151 - 153
-     'HPALD3                          ','AROMCHO                         ','Br2                             ', & ! index 154 - 156
-     'IEPOXA                          ','MCRDH                           ','IEPOXB                          ', & ! index 157 - 159
-     'RP                              ','EOH                             ','HONIT                           ', & ! index 160 - 162
-     'BrCl                            ','CSL                             ','MACR1OOH                        ', & ! index 163 - 165
-     'C96O2H                          ','BPINOOH                         ','BPINON                          ', & ! index 166 - 168
-     'LIMKB                           ','MP                              ','R7N1                            ', & ! index 169 - 171
-     'SALCAL                          ','LIMO                            ','IHN2                            ', & ! index 172 - 174
-     'IDHDP                           ','LIMO3H                          ','IHN3                            ', & ! index 175 - 177
-     'I2                              ','RCOOH                           ','C4HVP2                          ' /) ! index up to 180
+     'CFC11                           ','CFC12                           ','CFC113                          ', & ! index 91 - 93
+     'CFC114                          ','CFC115                          ','CH3I                            ', & ! index 94 - 96
+     'C2H2                            ','INO                             ','MDL                             ', & ! index 97 - 99
+     'N2O                             ','NIT                             ','NITs                            ', & ! index 100 - 102
+     'C2H5SO                          ','MSO                             ','H1211                           ', & ! index 103 - 105
+     'PINONIC                         ','N                               ','OCS                             ', & ! index 106 - 108
+     'HPMTF                           ','MSO2                            ','ALK6                            ', & ! index 109 - 111
+     'ETHN                            ','PINO3H                          ','HACTA                           ', & ! index 112 - 114
+     'HI                              ','BZCO3H                          ','IBr                             ', & ! index 115 - 117
+     'MPN                             ','MSA                             ','C2H3O3S                         ', & ! index 118 - 120
+     'CH2Br2                          ','CH2Cl2                          ','CHBr3                           ', & ! index 121 - 123
+     'CHCl3                           ','Cl2O2                           ','TOLU                            ', & ! index 124 - 126
+     'IPRNO3                          ','HMHP                            ','HCFC141b                        ', & ! index 127 - 129
+     'MAP                             ','MENO3                           ','HCFC142b                        ', & ! index 130 - 132
+     'HMS                             ','NPRNO3                          ','HCFC22                          ', & ! index 133 - 135
+     'OIO                             ','R4P                             ','R7P                             ', & ! index 136 - 138
+     'RA3P                            ','RB3P                            ','ETNO3                           ', & ! index 139 - 141
+     'XYLE                            ','MSIA                            ','MSO3                            ', & ! index 142 - 144
+     'ALK4P                           ','BZPAN                           ','HCFC123                         ', & ! index 145 - 147
+     'IONITA                          ','ICl                             ','CH3Br                           ', & ! index 148 - 150
+     'APINP                           ','HMML                            ','BPINP                           ', & ! index 151 - 153
+     'MEKPN                           ','ClOO                            ','HNO4                            ', & ! index 154 - 156
+     'PHAN                            ','PYAC                            ','RNO3                            ', & ! index 157 - 159
+     'ETO                             ','BENZP                           ','C2H4                            ', & ! index 160 - 162
+     'OClO                            ','TLFUO2                          ','IDC                             ', & ! index 163 - 165
+     'ETP                             ','AROMPN                          ','PP                              ', & ! index 166 - 168
+     'PPN                             ','PRPN                            ','MO3S                            ', & ! index 169 - 171
+     'APAN                            ','BUTN                            ','BPINO                           ', & ! index 172 - 174
+     'ETHP                            ','LIMO2H                          ','MVKDH                           ', & ! index 175 - 177
+     'IEPOXD                          ','HPALD2OO                        ','DMSO                            ' /) ! index up to 180
   CHARACTER(LEN=32), PARAMETER, DIMENSION(90) :: SPC_NAMES_2 = (/ &
-     'C4HVP1                          ','C96N                            ','IDNOO                           ', & ! index 181 - 183
-     'LIMNB                           ','R7O2                            ','SALAAL                          ', & ! index 184 - 186
-     'CH3Cl                           ','ICNOO                           ','MPAN                            ', & ! index 187 - 189
-     'MVKPC                           ','RIPA                            ','ROH                             ', & ! index 190 - 192
-     'INPD                            ','ZRO2                            ','ISOPNOO2                        ', & ! index 193 - 195
-     'C2H6                            ','MTPA                            ','RIPB                            ', & ! index 196 - 198
-     'PIN                             ','MCRENOL                         ','PHEN                            ', & ! index 199 - 201
-     'R7N2                            ','ACO3                            ','IDHPE                           ', & ! index 202 - 204
-     'RIPD                            ','TMB                             ','AROMP5                          ', & ! index 205 - 207
-     'MCT                             ','BENZO                           ','BALD                            ', & ! index 208 - 210
-     'ISOPNOO1                        ','IDHNDOO1                        ','IDHNDOO2                        ', & ! index 211 - 213
-     'LIMN                            ','MVKHC                           ','RIPC                            ', & ! index 214 - 216
-     'HPETHNL                         ','BUTO2                           ','ICHE                            ', & ! index 217 - 219
-     'N2O5                            ','GCO3                            ','H                               ', & ! index 220 - 222
-     'MCRHNB                          ','BrNO3                           ','MTPO                            ', & ! index 223 - 225
-     'STYR                            ','AROMP4                          ','INPB                            ', & ! index 226 - 228
-     'IHPOO2                          ','PINAL                           ','IHPOO1                          ', & ! index 229 - 231
-     'MVKHCB                          ','CH4                             ','HPALD2                          ', & ! index 232 - 234
-     'PIP                             ','IHPOO3                          ','IHPNDOO                         ', & ! index 235 - 237
-     'ACR                             ','HPALD1                          ','ETOO                            ', & ! index 238 - 240
-     'BZCO3                           ','BENZO2                          ','LIMKET                          ', & ! index 241 - 243
-     'HC5A                            ','HNO2                            ','AROMCO3                         ', & ! index 244 - 246
-     'MONITU                          ','ICHOO                           ','CH3CHOO                         ', & ! index 247 - 249
-     'Cl2                             ','ATOOH                           ','PROPNN                          ', & ! index 250 - 252
-     'MEKCO3                          ','MCRHN                           ','ALK4N1                          ', & ! index 253 - 255
-     'PRN1                            ','R4N2                            ','IONO                            ', & ! index 256 - 258
-     'MVKOHOO                         ','MCROHOO                         ','LIMAL                           ', & ! index 259 - 261
-     'PINO3                           ','ICPDH                           ','MONITS                          ', & ! index 262 - 264
-     'MACR1OO                         ','PO2                             ','ETHLN                           ', & ! index 265 - 267
-     'MYRCO                           ','AROMRO2                         ','H2O2                            ' /) ! index up to 270
+     'ACRO2                           ','HPALD1OO                        ','APINN                           ', & ! index 181 - 183
+     'BPINN                           ','PAN                             ','ALK4                            ', & ! index 184 - 186
+     'BENZ                            ','C3H8                            ','C4H6                            ', & ! index 187 - 189
+     'HPALD3                          ','INA                             ','IDCHP                           ', & ! index 190 - 192
+     'MS                              ','AROMCHO                         ','Br2                             ', & ! index 193 - 195
+     'EBZ                             ','HPALD4                          ','MCRDH                           ', & ! index 196 - 198
+     'EOH                             ','RP                              ','IEPOXA                          ', & ! index 199 - 201
+     'IEPOXB                          ','HONIT                           ','BrCl                            ', & ! index 202 - 204
+     'MACR1OOH                        ','CSL                             ','BPINON                          ', & ! index 205 - 207
+     'MP                              ','R7N1                            ','SALCAL                          ', & ! index 208 - 210
+     'C96O2H                          ','LIMKB                           ','BPINOOH                         ', & ! index 211 - 213
+     'I2                              ','IHN2                            ','IHN3                            ', & ! index 214 - 216
+     'RCOOH                           ','MSPO2                           ','LIMO3H                          ', & ! index 217 - 219
+     'IDHDP                           ','LIMO                            ','C4HVP1                          ', & ! index 220 - 222
+     'C4HVP2                          ','R7O2                            ','SALAAL                          ', & ! index 223 - 225
+     'C96N                            ','LIMNB                           ','IDNOO                           ', & ! index 226 - 228
+     'CH3Cl                           ','ICNOO                           ','MPAN                            ', & ! index 229 - 231
+     'MVKPC                           ','RIPA                            ','ROH                             ', & ! index 232 - 234
+     'ZRO2                            ','ISOPNOO2                        ','MO2S                            ', & ! index 235 - 237
+     'INPD                            ','C2H6                            ','SO4                             ', & ! index 238 - 240
+     'MTPA                            ','RIPB                            ','PIN                             ', & ! index 241 - 243
+     'PHEN                            ','MCRENOL                         ','R7N2                            ', & ! index 244 - 246
+     'ACO3                            ','IDHPE                           ','RIPD                            ', & ! index 247 - 249
+     'TMB                             ','AROMP5                          ','MCT                             ', & ! index 250 - 252
+     'BENZO                           ','BALD                            ','ISOPNOO1                        ', & ! index 253 - 255
+     'IDHNDOO1                        ','IDHNDOO2                        ','RIPC                            ', & ! index 256 - 258
+     'MVKHC                           ','LIMN                            ','HPETHNL                         ', & ! index 259 - 261
+     'BUTO2                           ','ICHE                            ','GCO3                            ', & ! index 262 - 264
+     'N2O5                            ','MCRHNB                          ','BrNO3                           ', & ! index 265 - 267
+     'H                               ','MTPO                            ','STYR                            ' /) ! index up to 270
   CHARACTER(LEN=32), PARAMETER, DIMENSION(90) :: SPC_NAMES_3 = (/ &
-     'HCOOH                           ','ITCN                            ','IHN4                            ', & ! index 271 - 273
-     'IHN1                            ','NPHEN                           ','GLYX                            ', & ! index 274 - 276
-     'IHPNBOO                         ','BPINOO2                         ','BPINO2                          ', & ! index 277 - 279
-     'LIMO3                           ','LIMKO2                          ','ISOP                            ', & ! index 280 - 282
-     'LIMO2                           ','C96O2                           ','APINO2                          ', & ! index 283 - 285
-     'ALK4N2                          ','ACTA                            ','MOH                             ', & ! index 286 - 288
-     'OLNN                            ','HOI                             ','IEPOXBOO                        ', & ! index 289 - 291
-     'IEPOXAOO                        ','MVKHP                           ','MCRHP                           ', & ! index 292 - 294
-     'OLND                            ','PRPE                            ','PIO2                            ', & ! index 295 - 297
-     'MEK                             ','IONO2                           ','IDHNBOO                         ', & ! index 298 - 300
-     'MGLY                            ','ACET                            ','ETO2                            ', & ! index 301 - 303
-     'ClNO2                           ','RCHO                            ','IDN                             ', & ! index 304 - 306
-     'ALK4O2                          ','ICN                             ','MVKN                            ', & ! index 307 - 309
-     'ITHN                            ','IHOO1                           ','IHOO4                           ', & ! index 310 - 312
-     'GLYC                            ','HAC                             ','MACRNO2                         ', & ! index 313 - 315
-     'MACR                            ','INO2B                           ','INO2D                           ', & ! index 316 - 318
-     'ATO2                            ','CH2OO                           ','MVK                             ', & ! index 319 - 321
-     'OTHRO2                          ','HOBr                            ','ClNO3                           ', & ! index 322 - 324
-     'R4N1                            ','R4O2                            ','KO2                             ', & ! index 325 - 327
-     'A3O2                            ','RCO3                            ','B3O2                            ', & ! index 328 - 330
-     'MCO3                            ','CH2O                            ','ALD2                            ', & ! index 331 - 333
-     'I                               ','HOCl                            ','HNO3                            ', & ! index 334 - 336
-     'MO2                             ','CO                              ','IO                              ', & ! index 337 - 339
-     'O1D                             ','Cl                              ','HO2                             ', & ! index 340 - 342
-     'Br                              ','SALCCL                          ','ClO                             ', & ! index 343 - 345
-     'NO3                             ','O                               ','BrO                             ', & ! index 346 - 348
-     'NO2                             ','BrSALA                          ','BrSALC                          ', & ! index 349 - 351
-     'HBr                             ','O3                              ','OH                              ', & ! index 352 - 354
-     'SALACL                          ','HCl                             ','SO2                             ', & ! index 355 - 357
-     'H2O                             ','NO                              ','H2                              ' /) ! index up to 360
-  CHARACTER(LEN=32), PARAMETER, DIMENSION(2) :: SPC_NAMES_4 = (/ &
-     'N2                              ','O2                              ' /) ! index up to 362
-  CHARACTER(LEN=32), PARAMETER, DIMENSION(362) :: SPC_NAMES = (/&
+     'AROMP4                          ','INPB                            ','IHPOO1                          ', & ! index 271 - 273
+     'IHPOO2                          ','PINAL                           ','PIP                             ', & ! index 274 - 276
+     'IHPNDOO                         ','MVKHCB                          ','MSP                             ', & ! index 277 - 279
+     'IHPOO3                          ','ACR                             ','CH4                             ', & ! index 280 - 282
+     'HPALD1                          ','HPALD2                          ','ETOO                            ', & ! index 283 - 285
+     'BZCO3                           ','BENZO2                          ','HC5A                            ', & ! index 286 - 288
+     'LIMKET                          ','HNO2                            ','AROMCO3                         ', & ! index 289 - 291
+     'ICHOO                           ','MONITU                          ','CH3CHOO                         ', & ! index 292 - 294
+     'ATOOH                           ','Cl2                             ','MEKCO3                          ', & ! index 295 - 297
+     'PROPNN                          ','MCRHN                           ','ALK4N1                          ', & ! index 298 - 300
+     'PRN1                            ','R4N2                            ','IONO                            ', & ! index 301 - 303
+     'DMS                             ','MVKOHOO                         ','MCROHOO                         ', & ! index 304 - 306
+     'LIMAL                           ','PINO3                           ','ICPDH                           ', & ! index 307 - 309
+     'MONITS                          ','MACR1OO                         ','ETHLN                           ', & ! index 310 - 312
+     'MYRCO                           ','AROMRO2                         ','PO2                             ', & ! index 313 - 315
+     'H2O2                            ','HCOOH                           ','ITCN                            ', & ! index 316 - 318
+     'IHN4                            ','IHN1                            ','NPHEN                           ', & ! index 319 - 321
+     'LIMKO2                          ','IHPNBOO                         ','GLYX                            ', & ! index 322 - 324
+     'BPINOO2                         ','LIMO3                           ','BPINO2                          ', & ! index 325 - 327
+     'ISOP                            ','ALK4N2                          ','LIMO2                           ', & ! index 328 - 330
+     'OLNN                            ','APINO2                          ','C96O2                           ', & ! index 331 - 333
+     'ACTA                            ','MOH                             ','IO                              ', & ! index 334 - 336
+     'IEPOXAOO                        ','IEPOXBOO                        ','MVKHP                           ', & ! index 337 - 339
+     'MCRHP                           ','OLND                            ','PRPE                            ', & ! index 340 - 342
+     'PIO2                            ','MEK                             ','IDHNBOO                         ', & ! index 343 - 345
+     'MGLY                            ','ACET                            ','ETO2                            ', & ! index 346 - 348
+     'ClNO2                           ','RCHO                            ','IDN                             ', & ! index 349 - 351
+     'ALK4O2                          ','ICN                             ','MVKN                            ', & ! index 352 - 354
+     'ITHN                            ','IHOO4                           ','IHOO1                           ', & ! index 355 - 357
+     'GLYC                            ','HAC                             ','MACRNO2                         ' /) ! index up to 360
+  CHARACTER(LEN=32), PARAMETER, DIMENSION(48) :: SPC_NAMES_4 = (/ &
+     'MACR                            ','INO2D                           ','INO2B                           ', & ! index 361 - 363
+     'CH2OO                           ','ATO2                            ','MVK                             ', & ! index 364 - 366
+     'OTHRO2                          ','HOBr                            ','ClNO3                           ', & ! index 367 - 369
+     'R4N1                            ','R4O2                            ','KO2                             ', & ! index 370 - 372
+     'RCO3                            ','A3O2                            ','B3O2                            ', & ! index 373 - 375
+     'MCO3                            ','CH2O                            ','ALD2                            ', & ! index 376 - 378
+     'HNO3                            ','HOI                             ','I                               ', & ! index 379 - 381
+     'IONO2                           ','HOCl                            ','MO2                             ', & ! index 382 - 384
+     'CO                              ','O1D                             ','SALCCL                          ', & ! index 385 - 387
+     'Br                              ','HCl                             ','BrSALA                          ', & ! index 388 - 390
+     'NO3                             ','HBr                             ','O                               ', & ! index 391 - 393
+     'NO2                             ','O3                              ','HO2                             ', & ! index 394 - 396
+     'H2O                             ','ClO                             ','BrSALC                          ', & ! index 397 - 399
+     'OH                              ','BrO                             ','Cl                              ', & ! index 400 - 402
+     'NO                              ','SO2                             ','SALACL                          ', & ! index 403 - 405
+     'H2                              ','N2                              ','O2                              ' /) ! index up to 408
+  CHARACTER(LEN=32), PARAMETER, DIMENSION(408) :: SPC_NAMES = (/&
     SPC_NAMES_0, SPC_NAMES_1, SPC_NAMES_2, SPC_NAMES_3, SPC_NAMES_4 /)
 
   INTEGER, DIMENSION(1) :: LOOKAT
   INTEGER, DIMENSION(1) :: MONITOR
   CHARACTER(LEN=32), DIMENSION(1) :: SMASS
   CHARACTER(LEN=100), PARAMETER, DIMENSION(30) :: EQN_NAMES_0 = (/ &
-     'SALAAL + SO2 + O3 --> LOx + PSO4 - SALAAL + SO4                                                     ', & ! index 1
+     'SALAAL + O3 + SO2 --> LOx + PSO4 - SALAAL + SO4                                                     ', & ! index 1
      '     SALAAL + HCl --> SALACL                                                                        ', & ! index 2
      '    SALAAL + HNO3 --> NIT                                                                           ', & ! index 3
-     'SALCAL + SO2 + O3 --> SO4s + LOx - SALCAL                                                           ', & ! index 4
+     'SALCAL + O3 + SO2 --> SO4s + LOx - SALCAL                                                           ', & ! index 4
      '     SALCAL + HCl --> SALCCL                                                                        ', & ! index 5
      '    SALCAL + HNO3 --> NITs                                                                          ', & ! index 6
      '             CH2O --> MDL                                                                           ', & ! index 7
@@ -175,7 +190,7 @@ MODULE gckpp_Monitor
      '   HMS + OH + SO2 --> 2 PSO4AQ + 2 PSO4 + 2 SO4 + CH2O                                              ', & ! index 13
      '          O3 + NO --> NO2 + O2                                                                      ', & ! index 14
      '          O3 + OH --> LOx + HO2 + O2                                                                ', & ! index 15
-     '         HO2 + O3 --> LOx + OH + 2 O2                                                               ', & ! index 16
+     '         O3 + HO2 --> LOx + OH + 2 O2                                                               ', & ! index 16
      '         NO2 + O3 --> NO3 + O2                                                                      ', & ! index 17
      '         MO2 + O3 --> LOx + CH2O + HO2 + O2                                                         ', & ! index 18
      '             2 OH --> POx + O + H2O                                                                 ', & ! index 19
@@ -186,27 +201,27 @@ MODULE gckpp_Monitor
      '            2 HO2 --> PH2O2 + H2O2 + O2                                                             ', & ! index 24
      '          CO + OH --> CO2 + LCO + HO2                                                               ', & ! index 25
      '         CH4 + OH --> LCH4 + MO2 + H2O                                                              ', & ! index 26
-     '         MO2 + NO --> POx + CH2O + HO2 + NO2                                                        ', & ! index 27
+     '         MO2 + NO --> POx + CH2O + NO2 + HO2                                                        ', & ! index 27
      '         MO2 + NO --> MENO3                                                                         ', & ! index 28
      '        MO2 + HO2 --> MP + O2                                                                       ', & ! index 29
      '            2 MO2 --> MOH + CH2O + O2                                                               ' /) ! index up to 30
   CHARACTER(LEN=100), PARAMETER, DIMENSION(30) :: EQN_NAMES_1 = (/ &
      '            2 MO2 --> 2 CH2O + 2 HO2                                                                ', & ! index 31
      '         MO2 + OH --> 0.13 MOH + 0.87 CH2O + 1.74 HO2                                               ', & ! index 32
-     '          MP + OH --> 0.3 CH2O + 0.7 MO2 + 0.3 OH + H2O                                             ', & ! index 33
-     '       ATOOH + OH --> 0.3 MGLY + 0.7 ATO2 + 0.3 OH + H2O                                            ', & ! index 34
+     '          MP + OH --> 0.3 CH2O + 0.7 MO2 + H2O + 0.3 OH                                             ', & ! index 33
+     '       ATOOH + OH --> 0.3 MGLY + 0.7 ATO2 + H2O + 0.3 OH                                            ', & ! index 34
      '         MDL + OH --> HCOOH + HO2                                                                   ', & ! index 35
      '        CH2O + OH --> PCO + CO + HO2 + H2O                                                          ', & ! index 36
      '         NO2 + OH --> HNO3                                                                          ', & ! index 37
      '        HNO3 + OH --> POx + NO3 + H2O                                                               ', & ! index 38
      '          OH + NO --> HNO2                                                                          ', & ! index 39
      '        HNO2 + OH --> POx + NO2 + H2O                                                               ', & ! index 40
-     '        HO2 + NO2 --> HNO4                                                                          ', & ! index 41
-     '             HNO4 --> HO2 + NO2                                                                     ', & ! index 42
+     '        NO2 + HO2 --> HNO4                                                                          ', & ! index 41
+     '             HNO4 --> NO2 + HO2                                                                     ', & ! index 42
      '        HNO4 + OH --> NO2 + H2O + O2                                                                ', & ! index 43
-     '        HO2 + NO3 --> LOx + NO2 + OH + O2                                                           ', & ! index 44
+     '        NO3 + HO2 --> LOx + NO2 + OH + O2                                                           ', & ! index 44
      '         NO3 + NO --> 2 NO2                                                                         ', & ! index 45
-     '         NO3 + OH --> LOx + HO2 + NO2                                                               ', & ! index 46
+     '         NO3 + OH --> LOx + NO2 + HO2                                                               ', & ! index 46
      '        NO3 + NO2 --> N2O5                                                                          ', & ! index 47
      '             N2O5 --> NO3 + NO2                                                                     ', & ! index 48
      '       HCOOH + OH --> CO2 + HO2 + H2O                                                               ', & ! index 49
@@ -220,18 +235,18 @@ MODULE gckpp_Monitor
      '         PAN + OH --> PCO + CH2O + CO + NO2                                                         ', & ! index 57
      '        MCO3 + NO --> CO2 + POx + MO2 + NO2                                                         ', & ! index 58
      '        C2H6 + OH --> ETO2 + H2O                                                                    ', & ! index 59
-     '        ETO2 + NO --> POx + ALD2 + HO2 + NO2                                                        ' /) ! index up to 60
+     '        ETO2 + NO --> POx + ALD2 + NO2 + HO2                                                        ' /) ! index up to 60
   CHARACTER(LEN=100), PARAMETER, DIMENSION(30) :: EQN_NAMES_2 = (/ &
      '        ETO2 + NO --> ETNO3                                                                         ', & ! index 61
-     '      OTHRO2 + NO --> POx + ALD2 + HO2 + NO2                                                        ', & ! index 62
+     '      OTHRO2 + NO --> POx + ALD2 + NO2 + HO2                                                        ', & ! index 62
      '        C3H8 + OH --> B3O2                                                                          ', & ! index 63
      '        C3H8 + OH --> A3O2                                                                          ', & ! index 64
-     '        A3O2 + NO --> POx + RCHO + HO2 + NO2                                                        ', & ! index 65
+     '        A3O2 + NO --> POx + RCHO + NO2 + HO2                                                        ', & ! index 65
      '        A3O2 + NO --> NPRNO3                                                                        ', & ! index 66
-     '         PO2 + NO --> POx + CH2O + ALD2 + HO2 + NO2                                                 ', & ! index 67
+     '         PO2 + NO --> POx + CH2O + ALD2 + NO2 + HO2                                                 ', & ! index 67
      '        ALK6 + OH --> R7O2                                                                          ', & ! index 68
      '       ALK6 + NO3 --> LOx + R7O2 + HNO3                                                             ', & ! index 69
-     '        R7O2 + NO --> POx + 0.25 MEK + 0.75 RCHO + 0.25 R4O2 + 0.75 HO2 + NO2                       ', & ! index 70
+     '        R7O2 + NO --> POx + 0.25 MEK + 0.75 RCHO + 0.25 R4O2 + NO2 + 0.75 HO2                       ', & ! index 70
      '        R7O2 + NO --> R7N2                                                                          ', & ! index 71
      '       R7O2 + HO2 --> R7P                                                                           ', & ! index 72
      '         R7P + OH --> 0.5 R7O2 + 0.5 RCHO + 0.5 OH                                                  ', & ! index 73
@@ -241,14 +256,14 @@ MODULE gckpp_Monitor
      '        C4H6 + OH --> BUTO2                                                                         ', & ! index 77
      '       C4H6 + NO3 --> LOx + ACR + CH2O + NO2                                                        ', & ! index 78
      '        C4H6 + O3 --> LOx + ACR + CH2O                                                              ', & ! index 79
-     '       BUTO2 + NO --> 0.942 POx + 0.058 BUTN + 0.73 ACR + 0.326 RCHO + 0.603 CH2O + 0.513 HO... etc.', & ! index 80
+     '       BUTO2 + NO --> 0.942 POx + 0.058 BUTN + 0.73 ACR + 0.326 RCHO + 0.603 CH2O + 0.942 NO... etc.', & ! index 80
      '      BUTO2 + HO2 --> 0.894 RCHO + 0.659 GLYC                                                       ', & ! index 81
-     '        BUTN + OH --> POx + PCO + GLYC + CH2O + CO + HO2 + NO2                                      ', & ! index 82
+     '        BUTN + OH --> POx + PCO + GLYC + CH2O + CO + NO2 + HO2                                      ', & ! index 82
      '         ACR + OH --> 0.255 ACRO2 + 0.68 ACO3 + 0.065 GLYX + 0.065 CH2O + 0.425 HO2                 ', & ! index 83
-     '       ACRO2 + NO --> POx + PCO + GLYC + CO + HO2 + NO2                                             ', & ! index 84
+     '       ACRO2 + NO --> POx + PCO + GLYC + CO + NO2 + HO2                                             ', & ! index 84
      '      ACRO2 + HO2 --> PCO + GLYC + CO + HO2                                                         ', & ! index 85
      '       ACO3 + HO2 --> PCO + 0.5 GLYC + CH2O + CO + 0.25 HO2 + 0.25 OH                               ', & ! index 86
-     '        ACO3 + NO --> POx + PCO + CH2O + CO + HO2 + NO2                                             ', & ! index 87
+     '        ACO3 + NO --> POx + PCO + CH2O + CO + NO2 + HO2                                             ', & ! index 87
      '       ACO3 + NO2 --> LOx + APAN                                                                    ', & ! index 88
      '             APAN --> POx + ACO3 + NO2                                                              ', & ! index 89
      '        APAN + OH --> 2 POx + PCO + GLYC + CO + NO3                                                 ' /) ! index up to 90
@@ -262,7 +277,7 @@ MODULE gckpp_Monitor
      '        R4N1 + NO --> POx + 0.64 RCHO + 0.64 CH2O + 0.97 ALD2 + 2 NO2                               ', & ! index 97
      '        ATO2 + NO --> POx + MCO3 + CH2O + NO2                                                       ', & ! index 98
      '         KO2 + NO --> POx + 0.072 ALK4N2 + 0.919 MCO3 + 0.919 ALD2 + 0.928 NO2                      ', & ! index 99
-     '        B3O2 + NO --> POx + ACET + HO2 + NO2                                                        ', & ! index 100
+     '        B3O2 + NO --> POx + ACET + NO2 + HO2                                                        ', & ! index 100
      '        B3O2 + NO --> IPRNO3                                                                        ', & ! index 101
      '        PRN1 + NO --> POx + CH2O + ALD2 + 2 NO2                                                     ', & ! index 102
      '       ALK4 + NO3 --> LOx + ALK4O2 + HNO3                                                           ', & ! index 103
@@ -304,7 +319,7 @@ MODULE gckpp_Monitor
      '       ATO2 + MO2 --> 0.3 CO2 + 0.5 MOH + 0.5 MGLY + 0.2 HAC + 0.3 MCO3 + 0.5 CH2O + 0.3 HO2        ', & ! index 138
      '        KO2 + MO2 --> 0.25 ROH + 0.25 MOH + 0.25 MEK + 0.5 MCO3 + 0.75 CH2O + 0.5 ALD2 + 0.2... etc.', & ! index 139
      '       B3O2 + MO2 --> 0.25 ROH + 0.25 MOH + 0.75 ACET + 0.75 CH2O + HO2                             ', & ! index 140
-     '       PRN1 + MO2 --> 0.25 ROH + 0.25 MOH + 0.25 RCHO + 1.25 CH2O + 0.5 ALD2 + 0.5 HO2 + NO2        ', & ! index 141
+     '       PRN1 + MO2 --> 0.25 ROH + 0.25 MOH + 0.25 RCHO + 1.25 CH2O + 0.5 ALD2 + NO2 + 0.5 HO2        ', & ! index 141
      '         EOH + OH --> ALD2 + HO2                                                                    ', & ! index 142
      '         ROH + OH --> RCHO + HO2                                                                    ', & ! index 143
      '           2 ETO2 --> 0.4 EOH + 1.6 ALD2 + 1.2 HO2                                                  ', & ! index 144
@@ -323,9 +338,9 @@ MODULE gckpp_Monitor
      '       GLYC + NO3 --> LOx + GCO3 + HNO3                                                             ', & ! index 156
      '       GCO3 + NO2 --> LOx + PHAN                                                                    ', & ! index 157
      '             PHAN --> POx + GCO3 + NO2                                                              ', & ! index 158
-     '        GCO3 + NO --> POx + CH2O + HO2 + NO2                                                        ', & ! index 159
-     '       GCO3 + HO2 --> 0.44 CO2 + 0.15 POx + 0.56 HACTA + 0.44 CH2O + 0.44 HO2 + 0.15 O3 + 0.44 OH   ', & ! index 160
-     '       GCO3 + NO3 --> LOx + CH2O + HO2 + NO2                                                        ', & ! index 161
+     '        GCO3 + NO --> POx + CH2O + NO2 + HO2                                                        ', & ! index 159
+     '       GCO3 + HO2 --> 0.44 CO2 + 0.15 POx + 0.56 HACTA + 0.44 CH2O + 0.15 O3 + 0.44 HO2 + 0.44 OH   ', & ! index 160
+     '       GCO3 + NO3 --> LOx + CH2O + NO2 + HO2                                                        ', & ! index 161
      '        PHAN + OH --> POx + PCO + CH2O + CO + NO2                                                   ', & ! index 162
      '       HACTA + OH --> CH2O + HO2                                                                    ', & ! index 163
      '       PRPE + NO3 --> LOx + PRN1                                                                    ', & ! index 164
@@ -366,903 +381,944 @@ MODULE gckpp_Monitor
      '            2 NO3 --> 2 LOx + 2 NO2 + O2                                                            ', & ! index 198
      '        MO2 + NO2 --> MPN                                                                           ', & ! index 199
      '              MPN --> MO2 + NO2                                                                     ', & ! index 200
-     '         DMS + OH --> CH2O + MO2 + SO2                                                              ', & ! index 201
-     '         DMS + OH --> 0.25 MSA + MO2 + 0.75 SO2                                                     ', & ! index 202
-     '        DMS + NO3 --> LOx + CH2O + HNO3 + MO2 + SO2                                                 ', & ! index 203
-     '         OH + SO2 --> PH2SO4 + PSO4 + SO4 + HO2                                                     ', & ! index 204
-     '          Br + O3 --> BrO + O2                                                                      ', & ! index 205
-     '        HO2 + BrO --> HOBr + O2                                                                     ', & ! index 206
-     '         HO2 + Br --> HBr + O2                                                                      ', & ! index 207
-     '         HBr + OH --> Br + H2O                                                                      ', & ! index 208
-     '            2 BrO --> 2 LOx + 2 Br + O2                                                             ', & ! index 209
-     '            2 BrO --> 2 LOx + Br2 + O2                                                              ' /) ! index up to 210
+     '         DMS + OH --> RXN_DMSOHadd + 0.4 DMSO + MO2 + 0.6 SO2                                       ', & ! index 201
+     '        DMS + NO3 --> RXN_DMSNO3 + LOx + CH2O + HNO3 + MO2 + SO2                                    ', & ! index 202
+     '        DMS + BrO --> RXN_DMSBrO + LOx + DMSO + Br                                                  ', & ! index 203
+     '         DMS + O3 --> RXN_DMSO3 + LOx + SO2                                                         ', & ! index 204
+     '         DMS + Cl --> RXN_DMSCl + 0.5 POx + 0.5 DMSO + 0.5 HCl + 0.5 ClO + 0.5 SO2                  ', & ! index 205
+     '        DMSO + OH --> RXN_DMSOOH + 0.95 MSIA + 0.05 SO2                                             ', & ! index 206
+     '        MSIA + OH --> RXN_MSIAOH + 0.1 MSA + 0.9 SO2                                                ', & ! index 207
+     '        MSIA + O3 --> RXN_MSIAO3 + LOx + MSA                                                        ', & ! index 208
+     '         DMS + OH --> RXN_DMSOHabstr + MSP + H2O                                                    ', & ! index 209
+     '         DMS + Cl --> RXN_DMSClabs + 0.55 C2H6SCl + 0.45 MSP + 0.45 HCl                             ' /) ! index up to 210
   CHARACTER(LEN=100), PARAMETER, DIMENSION(30) :: EQN_NAMES_7 = (/ &
-     '         BrO + NO --> Br + NO2                                                                      ', & ! index 211
-     '       BrNO3 + Br --> Br2 + NO3                                                                     ', & ! index 212
-     '         Br2 + OH --> POx + HOBr + Br                                                               ', & ! index 213
-     '         HOBr + O --> LOx + BrO + OH                                                                ', & ! index 214
-     '          O + HBr --> LOx + Br + OH                                                                 ', & ! index 215
-     '         BrO + OH --> LOx + HO2 + Br                                                                ', & ! index 216
-     '         Br + NO3 --> BrO + NO2                                                                     ', & ! index 217
-     '        CH2O + Br --> PCO + CO + HO2 + HBr                                                          ', & ! index 218
-     '        ALD2 + Br --> MCO3 + HBr                                                                    ', & ! index 219
-     '        ACET + Br --> ATO2 + HBr                                                                    ', & ! index 220
-     '        C2H6 + Br --> ETO2 + HBr                                                                    ', & ! index 221
-     '        C3H8 + Br --> A3O2 + HBr                                                                    ', & ! index 222
-     '         Br + NO2 --> BrNO2                                                                         ', & ! index 223
-     '        BrO + NO2 --> BrNO3                                                                         ', & ! index 224
-     '       CHBr3 + OH --> 3 Br                                                                          ', & ! index 225
-     '      CH2Br2 + OH --> 2 Br                                                                          ', & ! index 226
-     '       CH3Br + OH --> HO2 + Br + H2O                                                                ', & ! index 227
-     '        O1D + H2O --> LOx + 2 OH                                                                    ', & ! index 228
-     '         O1D + N2 --> O + N2                                                                        ', & ! index 229
-     '         O1D + O2 --> O + O2                                                                        ', & ! index 230
-     '         O1D + H2 --> LOx + H + OH                                                                  ', & ! index 231
-     '        N2O + O1D --> LOx + 1.22 NO + 0.39 N2 + 0.39 O2                                             ', & ! index 232
-     '        CH4 + O1D --> LOx + LCH4 + 0.2 H + 0.25 CH2O + 0.75 MO2 + 0.2 HO2 + 0.75 OH + 0.05 H2       ', & ! index 233
-     '           O + O2 --> O3                                                                            ', & ! index 234
-     '           O + O3 --> 2 LOx + 2 O2                                                                  ', & ! index 235
-     '          OH + H2 --> H + H2O                                                                       ', & ! index 236
-     '           O + OH --> LOx + H + O2                                                                  ', & ! index 237
-     '          HO2 + O --> LOx + OH + O2                                                                 ', & ! index 238
-     '         O1D + O3 --> LOx + O + 1.5 O2                                                              ', & ! index 239
-     '          OCS + O --> LOx + PCO + CO + SO2                                                          ' /) ! index up to 240
+     '          C2H6SCl --> RXN_C2H6SCl + DMS + Cl                                                        ', & ! index 211
+     '        DMS + NO3 --> RXN_DMSNO3_MSP + LOx + MSP + HNO3                                             ', & ! index 212
+     '         MSP + NO --> POx + C2H5SO + NO2                                                            ', & ! index 213
+     '        MSP + MO2 --> C2H5SO + O2                                                                   ', & ! index 214
+     '           C2H5SO --> MS + CH2O                                                                     ', & ! index 215
+     '          MS + O3 --> LOx + MSO + O2                                                                ', & ! index 216
+     '          MS + O2 --> MSOO                                                                          ', & ! index 217
+     '         MSO + O3 --> RXN_MSO + LOx + MO2 + SO2                                                     ', & ! index 218
+     '             MSOO --> RXN_MSOO + MO2 + SO2                                                          ', & ! index 219
+     '             MSOO --> MSO2                                                                          ', & ! index 220
+     '        MSO2 + O3 --> LOx + MSO3 + O2                                                               ', & ! index 221
+     '             MSO2 --> RXN_MSO2 + MO2 + SO2                                                          ', & ! index 222
+     '       MSO3 + HO2 --> RXN_MSO3_MSA + MSA + O2                                                       ', & ! index 223
+     '             MSO3 --> RXN_MSO3 + PSO4 + SO4 + MO2                                                   ', & ! index 224
+     '              MSP --> MSPO2                                                                         ', & ! index 225
+     '            MSPO2 --> RXN_Form_HPMTF + HPMTF + OH                                                   ', & ! index 226
+     '       MSPO2 + NO --> POx + C2H5O3S + NO2                                                           ', & ! index 227
+     '          C2H5O3S --> MO2S + CH2O                                                                   ', & ! index 228
+     '      MSPO2 + HO2 --> C2H6O4S + O2                                                                  ', & ! index 229
+     '       HPMTF + OH --> RXN_HPMTFOH + C2H3O3S + H2O                                                   ', & ! index 230
+     '          C2H3O3S --> PCO + MO2S + CO                                                               ', & ! index 231
+     '          C2H3O3S --> CH2O + OH + SO2                                                               ', & ! index 232
+     '        MO2S + O3 --> LOx + MO3S + O2                                                               ', & ! index 233
+     '       MO2S + NO2 --> LOx + MO3S + NO                                                               ', & ! index 234
+     '        MO3S + O3 --> RXN_MO3SO3 + LOx + CH2O + OH + SO2 + O2                                       ', & ! index 235
+     '       MO3S + NO2 --> RXN_MO3SNO2 + LOx + CH2O + OH + NO + SO2                                      ', & ! index 236
+     '         OH + SO2 --> RXN_SO2OH + PSO4 + SO4 + HO2                                                  ', & ! index 237
+     '          Br + O3 --> BrO + O2                                                                      ', & ! index 238
+     '        HO2 + BrO --> HOBr + O2                                                                     ', & ! index 239
+     '         Br + HO2 --> HBr + O2                                                                      ' /) ! index up to 240
   CHARACTER(LEN=100), PARAMETER, DIMENSION(30) :: EQN_NAMES_8 = (/ &
-     '         OCS + OH --> CO2 + SO2                                                                     ', & ! index 241
-     '          O + NO2 --> 2 LOx + NO + O2                                                               ', & ! index 242
-     '          NO3 + O --> 2 LOx + NO2 + O2                                                              ', & ! index 243
-     '           O + NO --> NO2                                                                           ', & ! index 244
-     '          O + NO2 --> NO3                                                                           ', & ! index 245
-     '         H2O2 + O --> LOx + HO2 + OH                                                                ', & ! index 246
-     '           H + O2 --> HO2                                                                           ', & ! index 247
-     '           H + O3 --> LOx + OH + O2                                                                 ', & ! index 248
-     '          H + HO2 --> 0.02 POx + 0.02 O + 1.788 OH + 0.02 H2O + 0.086 H2 + 0.086 O2                 ', & ! index 249
-     '           N + O2 --> POx + O + NO                                                                  ', & ! index 250
-     '           N + NO --> POx + O + N2                                                                  ', & ! index 251
-     '          N + NO2 --> N2O + O                                                                       ', & ! index 252
-     '          O + BrO --> 2 LOx + Br + O2                                                               ', & ! index 253
-     '         CH2O + O --> LOx + PCO + CO + HO2 + OH                                                     ', & ! index 254
-     '        O1D + HCl --> 0.66 LOx + 0.22 H + 0.66 Cl + 0.22 ClO + 0.12 O + 0.66 OH + 0.12 HCl          ', & ! index 255
-     '        O1D + HBr --> 0.6 LOx + 0.2 H + 0.6 Br + 0.2 O + 0.2 BrO + 0.2 HBr + 0.6 OH                 ', & ! index 256
-     '        Cl2 + O1D --> 0.25 Cl2 + 0.75 Cl + 0.75 ClO + 0.25 O                                        ', & ! index 257
-     '       CCl4 + O1D --> 0.21 CCl4 + 2.37 Cl + 0.79 ClO + 0.21 O                                       ', & ! index 258
-     '      CH3Cl + O1D --> 0.44 LOx + 0.1 CH3Cl + 0.09 H + 0.9 MO2 + 0.35 Cl + 0.46 ClO + 0.1 O          ', & ! index 259
-     '      CH3Br + O1D --> 0.56 LOx + MO2 + 0.56 Br + 0.44 BrO                                           ', & ! index 260
-     '     CH2Br2 + O1D --> 0.05 CH2Br2 + 0.95 Br + 0.05 O + 0.95 BrO                                     ', & ! index 261
-     '      CHBr3 + O1D --> 0.3 CHBr3 + 1.4 Br + 0.3 O + 0.7 BrO                                          ', & ! index 262
-     '     HCFC22 + O1D --> 0.19 LOx + 0.25 HCFC22 + 0.19 Cl + 0.56 ClO + 0.25 O + 0.05 OH                ', & ! index 263
-     '      CFC11 + O1D --> 0.1 CFC11 + 1.8 Cl + 0.9 ClO + 0.1 O                                          ', & ! index 264
-     '      CFC12 + O1D --> 0.14 CFC12 + 0.86 Cl + 0.86 ClO + 0.14 O                                      ', & ! index 265
-     '      H1211 + O1D --> 0.35 H1211 + 0.31 Cl + 0.34 Br + 0.34 ClO + 0.35 O + 0.31 BrO                 ', & ! index 266
-     '      H1301 + O1D --> 0.55 H1301 + 0.55 O + 0.45 BrO                                                ', & ! index 267
-     '   HCFC141b + O1D --> 0.31 HCFC141b + 0.69 Cl + 0.69 ClO + 0.31 O                                   ', & ! index 268
-     '   HCFC142b + O1D --> 0.35 HCFC142b + 0.65 ClO + 0.35 O                                             ', & ! index 269
-     '    HCFC123 + O1D --> 0.21 HCFC123 + 0.79 Cl + 0.79 ClO + 0.21 O                                    ' /) ! index up to 270
+     '         HBr + OH --> Br + H2O                                                                      ', & ! index 241
+     '            2 BrO --> 2 LOx + 2 Br + O2                                                             ', & ! index 242
+     '            2 BrO --> 2 LOx + Br2 + O2                                                              ', & ! index 243
+     '         BrO + NO --> Br + NO2                                                                      ', & ! index 244
+     '       BrNO3 + Br --> Br2 + NO3                                                                     ', & ! index 245
+     '         Br2 + OH --> POx + HOBr + Br                                                               ', & ! index 246
+     '         HOBr + O --> LOx + OH + BrO                                                                ', & ! index 247
+     '          HBr + O --> LOx + Br + OH                                                                 ', & ! index 248
+     '         OH + BrO --> LOx + Br + HO2                                                                ', & ! index 249
+     '         Br + NO3 --> NO2 + BrO                                                                     ', & ! index 250
+     '        CH2O + Br --> PCO + CO + HBr + HO2                                                          ', & ! index 251
+     '        ALD2 + Br --> MCO3 + HBr                                                                    ', & ! index 252
+     '        ACET + Br --> ATO2 + HBr                                                                    ', & ! index 253
+     '        C2H6 + Br --> ETO2 + HBr                                                                    ', & ! index 254
+     '        C3H8 + Br --> A3O2 + HBr                                                                    ', & ! index 255
+     '         Br + NO2 --> BrNO2                                                                         ', & ! index 256
+     '        NO2 + BrO --> BrNO3                                                                         ', & ! index 257
+     '       CHBr3 + OH --> 3 Br                                                                          ', & ! index 258
+     '      CH2Br2 + OH --> 2 Br                                                                          ', & ! index 259
+     '       CH3Br + OH --> Br + HO2 + H2O                                                                ', & ! index 260
+     '        O1D + H2O --> LOx + 2 OH                                                                    ', & ! index 261
+     '         O1D + N2 --> O + N2                                                                        ', & ! index 262
+     '         O1D + O2 --> O + O2                                                                        ', & ! index 263
+     '         O1D + H2 --> LOx + H + OH                                                                  ', & ! index 264
+     '        N2O + O1D --> LOx + 1.22 NO + 0.39 N2 + 0.39 O2                                             ', & ! index 265
+     '        CH4 + O1D --> LOx + LCH4 + 0.2 H + 0.25 CH2O + 0.75 MO2 + 0.2 HO2 + 0.75 OH + 0.05 H2       ', & ! index 266
+     '           O + O2 --> O3                                                                            ', & ! index 267
+     '           O + O3 --> 2 LOx + 2 O2                                                                  ', & ! index 268
+     '          OH + H2 --> H + H2O                                                                       ', & ! index 269
+     '           O + OH --> LOx + H + O2                                                                  ' /) ! index up to 270
   CHARACTER(LEN=100), PARAMETER, DIMENSION(30) :: EQN_NAMES_9 = (/ &
-     '     CFC113 + O1D --> 0.1 LOx + 0.1 CFC113 + 1.9 Cl + 0.8 ClO + 0.1 O                               ', & ! index 271
-     '     CFC114 + O1D --> 0.05 LOx + 0.1 CFC114 + 0.95 Cl + 0.85 ClO + 0.1 O                            ', & ! index 272
-     '     CFC115 + O1D --> 0.14 CFC115 + 0.86 ClO + 0.14 O                                               ', & ! index 273
-     '      H2402 + O1D --> 0.25 H2402 + 0.75 Br + 0.25 O + 0.75 BrO                                      ', & ! index 274
-     '         Cl2 + OH --> POx + HOCl + Cl                                                               ', & ! index 275
-     '        MO2 + ClO --> LOx + ClOO + CH2O + HO2                                                       ', & ! index 276
-     '         ClO + OH --> LOx + Cl + HO2                                                                ', & ! index 277
-     '         ClO + OH --> LOx + HCl + O2                                                                ', & ! index 278
-     '        OClO + OH --> LOx + HOCl + O2                                                               ', & ! index 279
-     '       Cl2O2 + OH --> LOx + ClOO + HOCl                                                             ', & ! index 280
-     '         OH + HCl --> Cl + H2O                                                                      ', & ! index 281
-     '        HOCl + OH --> ClO + H2O                                                                     ', & ! index 282
-     '       ClNO2 + OH --> POx + HOCl + NO2                                                              ', & ! index 283
-     '       ClNO3 + OH --> POx + HOCl + NO3                                                              ', & ! index 284
-     '       CH3Cl + OH --> Cl + HO2 + H2O                                                                ', & ! index 285
-     '      CH2Cl2 + OH --> 2 Cl + HO2                                                                    ', & ! index 286
-     '       CHCl3 + OH --> 3 Cl + HO2                                                                    ', & ! index 287
-     '     CH3CCl3 + OH --> 3 Cl + H2O                                                                    ', & ! index 288
-     '      HCFC22 + OH --> Cl + H2O                                                                      ', & ! index 289
-     '    HCFC141b + OH --> 2 Cl + H2O                                                                    ', & ! index 290
-     '    HCFC142b + OH --> Cl + H2O                                                                      ', & ! index 291
-     '     HCFC123 + OH --> 2 Cl + H2O                                                                    ', & ! index 292
-     '         CH4 + Cl --> LCH4 + MO2 + HCl                                                              ', & ! index 293
-     '        CH2O + Cl --> PCO + CO + HO2 + HCl                                                          ', & ! index 294
-     '          Cl + O3 --> ClO + O2                                                                      ', & ! index 295
-     '          Cl + H2 --> H + HCl                                                                       ', & ! index 296
-     '        H2O2 + Cl --> HO2 + HCl                                                                     ', & ! index 297
-     '         Cl + HO2 --> HCl + O2                                                                      ', & ! index 298
-     '         Cl + HO2 --> POx + ClO + OH                                                                ', & ! index 299
-     '          ClO + O --> 2 LOx + Cl + O2                                                               ' /) ! index up to 300
+     '          O + HO2 --> LOx + OH + O2                                                                 ', & ! index 271
+     '         O1D + O3 --> LOx + O + 1.5 O2                                                              ', & ! index 272
+     '          OCS + O --> LOx + PCO + CO + SO2                                                          ', & ! index 273
+     '         OCS + OH --> CO2 + SO2                                                                     ', & ! index 274
+     '          O + NO2 --> 2 LOx + NO + O2                                                               ', & ! index 275
+     '          NO3 + O --> 2 LOx + NO2 + O2                                                              ', & ! index 276
+     '           O + NO --> NO2                                                                           ', & ! index 277
+     '          O + NO2 --> NO3                                                                           ', & ! index 278
+     '         H2O2 + O --> LOx + HO2 + OH                                                                ', & ! index 279
+     '           H + O2 --> HO2                                                                           ', & ! index 280
+     '           H + O3 --> LOx + OH + O2                                                                 ', & ! index 281
+     '          H + HO2 --> 0.02 POx + 0.02 O + 0.02 H2O + 1.788 OH + 0.086 H2 + 0.086 O2                 ', & ! index 282
+     '           N + O2 --> POx + O + NO                                                                  ', & ! index 283
+     '           N + NO --> POx + O + N2                                                                  ', & ! index 284
+     '          N + NO2 --> N2O + O                                                                       ', & ! index 285
+     '          O + BrO --> 2 LOx + Br + O2                                                               ', & ! index 286
+     '         CH2O + O --> LOx + PCO + CO + HO2 + OH                                                     ', & ! index 287
+     '        O1D + HCl --> 0.66 LOx + 0.22 H + 0.12 HCl + 0.12 O + 0.22 ClO + 0.66 OH + 0.66 Cl          ', & ! index 288
+     '        O1D + HBr --> 0.6 LOx + 0.2 H + 0.6 Br + 0.2 HBr + 0.2 O + 0.6 OH + 0.2 BrO                 ', & ! index 289
+     '        Cl2 + O1D --> 0.25 Cl2 + 0.25 O + 0.75 ClO + 0.75 Cl                                        ', & ! index 290
+     '       CCl4 + O1D --> 0.21 CCl4 + 0.21 O + 0.79 ClO + 2.37 Cl                                       ', & ! index 291
+     '      CH3Cl + O1D --> 0.44 LOx + 0.1 CH3Cl + 0.09 H + 0.9 MO2 + 0.1 O + 0.46 ClO + 0.35 Cl          ', & ! index 292
+     '      CH3Br + O1D --> 0.56 LOx + MO2 + 0.56 Br + 0.44 BrO                                           ', & ! index 293
+     '     CH2Br2 + O1D --> 0.05 CH2Br2 + 0.95 Br + 0.05 O + 0.95 BrO                                     ', & ! index 294
+     '      CHBr3 + O1D --> 0.3 CHBr3 + 1.4 Br + 0.3 O + 0.7 BrO                                          ', & ! index 295
+     '     HCFC22 + O1D --> 0.19 LOx + 0.25 HCFC22 + 0.25 O + 0.56 ClO + 0.05 OH + 0.19 Cl                ', & ! index 296
+     '      CFC11 + O1D --> 0.1 CFC11 + 0.1 O + 0.9 ClO + 1.8 Cl                                          ', & ! index 297
+     '      CFC12 + O1D --> 0.14 CFC12 + 0.14 O + 0.86 ClO + 0.86 Cl                                      ', & ! index 298
+     '      H1211 + O1D --> 0.35 H1211 + 0.34 Br + 0.35 O + 0.34 ClO + 0.31 BrO + 0.31 Cl                 ', & ! index 299
+     '      H1301 + O1D --> 0.55 H1301 + 0.55 O + 0.45 BrO                                                ' /) ! index up to 300
   CHARACTER(LEN=100), PARAMETER, DIMENSION(30) :: EQN_NAMES_10 = (/ &
-     '        HO2 + ClO --> HOCl + O2                                                                     ', & ! index 301
-     '         ClO + NO --> Cl + NO2                                                                      ', & ! index 302
-     '        ClO + NO2 --> ClNO3                                                                         ', & ! index 303
-     '            2 ClO --> 2 LOx + Cl2 + O2                                                              ', & ! index 304
-     '            2 ClO --> 2 LOx + ClOO + Cl                                                             ', & ! index 305
-     '            2 ClO --> OClO + Cl                                                                     ', & ! index 306
-     '          Cl + O2 --> ClOO                                                                          ', & ! index 307
-     '             ClOO --> Cl + O2                                                                       ', & ! index 308
-     '            2 ClO --> Cl2O2                                                                         ', & ! index 309
-     '            Cl2O2 --> 2 ClO                                                                         ', & ! index 310
-     '        ClOO + Cl --> 0.1 POx + 0.95 Cl2 + 0.1 ClO + 0.95 O2                                        ', & ! index 311
-     '        ClO + BrO --> OClO + Br                                                                     ', & ! index 312
-     '        ClO + BrO --> 2 LOx + ClOO + Br                                                             ', & ! index 313
-     '        ClO + BrO --> 2 LOx + BrCl + O2                                                             ', & ! index 314
-     '        ClNO3 + O --> ClO + NO3                                                                     ', & ! index 315
-     '       ClNO3 + Cl --> Cl2 + NO3                                                                     ', & ! index 316
-     '       CH3Cl + Cl --> PCO + CO + HO2 + 2 HCl                                                        ', & ! index 317
-     '      CH2Cl2 + Cl --> PCO + CO + 2 Cl + HO2 + HCl                                                   ', & ! index 318
-     '       CHCl3 + Cl --> PCO + CO + 3 Cl + HO2 + HCl                                                   ', & ! index 319
-     '       HCOOH + Cl --> CO2 + HCl + H2O                                                               ', & ! index 320
-     '         MO2 + Cl --> POx + CH2O + HO2 + ClO                                                        ', & ! index 321
-     '          MP + Cl --> MO2 + HCl                                                                     ', & ! index 322
-     '        C2H6 + Cl --> ETO2 + HCl                                                                    ', & ! index 323
-     '        ETO2 + Cl --> POx + ALD2 + HO2 + ClO                                                        ', & ! index 324
-     '      OTHRO2 + Cl --> POx + ALD2 + HO2 + ClO                                                        ', & ! index 325
-     '         MOH + Cl --> CH2O + HO2 + HCl                                                              ', & ! index 326
-     '         EOH + Cl --> ALD2 + HCl                                                                    ', & ! index 327
-     '        ACTA + Cl --> CO2 + MO2 + HCl                                                               ', & ! index 328
-     '        C3H8 + Cl --> B3O2 + HCl                                                                    ', & ! index 329
-     '        C3H8 + Cl --> A3O2 + HCl                                                                    ' /) ! index up to 330
+     '   HCFC141b + O1D --> 0.31 HCFC141b + 0.31 O + 0.69 ClO + 0.69 Cl                                   ', & ! index 301
+     '   HCFC142b + O1D --> 0.35 HCFC142b + 0.35 O + 0.65 ClO                                             ', & ! index 302
+     '    HCFC123 + O1D --> 0.21 HCFC123 + 0.21 O + 0.79 ClO + 0.79 Cl                                    ', & ! index 303
+     '     CFC113 + O1D --> 0.1 LOx + 0.1 CFC113 + 0.1 O + 0.8 ClO + 1.9 Cl                               ', & ! index 304
+     '     CFC114 + O1D --> 0.05 LOx + 0.1 CFC114 + 0.1 O + 0.85 ClO + 0.95 Cl                            ', & ! index 305
+     '     CFC115 + O1D --> 0.14 CFC115 + 0.14 O + 0.86 ClO                                               ', & ! index 306
+     '      H2402 + O1D --> 0.25 H2402 + 0.75 Br + 0.25 O + 0.75 BrO                                      ', & ! index 307
+     '         Cl2 + OH --> POx + HOCl + Cl                                                               ', & ! index 308
+     '        MO2 + ClO --> LOx + ClOO + CH2O + HO2                                                       ', & ! index 309
+     '         ClO + OH --> LOx + HO2 + Cl                                                                ', & ! index 310
+     '         ClO + OH --> LOx + HCl + O2                                                                ', & ! index 311
+     '        OClO + OH --> LOx + HOCl + O2                                                               ', & ! index 312
+     '       Cl2O2 + OH --> LOx + ClOO + HOCl                                                             ', & ! index 313
+     '         HCl + OH --> H2O + Cl                                                                      ', & ! index 314
+     '        HOCl + OH --> H2O + ClO                                                                     ', & ! index 315
+     '       ClNO2 + OH --> POx + HOCl + NO2                                                              ', & ! index 316
+     '       ClNO3 + OH --> POx + HOCl + NO3                                                              ', & ! index 317
+     '       CH3Cl + OH --> HO2 + H2O + Cl                                                                ', & ! index 318
+     '      CH2Cl2 + OH --> HO2 + 2 Cl                                                                    ', & ! index 319
+     '       CHCl3 + OH --> HO2 + 3 Cl                                                                    ', & ! index 320
+     '     CH3CCl3 + OH --> H2O + 3 Cl                                                                    ', & ! index 321
+     '      HCFC22 + OH --> H2O + Cl                                                                      ', & ! index 322
+     '    HCFC141b + OH --> H2O + 2 Cl                                                                    ', & ! index 323
+     '    HCFC142b + OH --> H2O + Cl                                                                      ', & ! index 324
+     '     HCFC123 + OH --> H2O + 2 Cl                                                                    ', & ! index 325
+     '         CH4 + Cl --> LCH4 + MO2 + HCl                                                              ', & ! index 326
+     '        CH2O + Cl --> PCO + CO + HCl + HO2                                                          ', & ! index 327
+     '          O3 + Cl --> ClO + O2                                                                      ', & ! index 328
+     '          Cl + H2 --> H + HCl                                                                       ', & ! index 329
+     '        H2O2 + Cl --> HCl + HO2                                                                     ' /) ! index up to 330
   CHARACTER(LEN=100), PARAMETER, DIMENSION(30) :: EQN_NAMES_11 = (/ &
-     '        ACET + Cl --> ATO2 + HCl                                                                    ', & ! index 331
-     '        ISOP + Cl --> 0.5 IHOO1 + 0.5 IHOO4 + HCl                                                   ', & ! index 332
-     '        ALK4 + Cl --> ALK4O2 + HCl                                                                  ', & ! index 333
-     '        PRPE + Cl --> PO2 + HCl                                                                     ', & ! index 334
-     '        PRPE + Br --> PO2 + HBr                                                                     ', & ! index 335
-     '           I + NO --> INO                                                                           ', & ! index 336
-     '            2 INO --> I2 + 2 NO                                                                     ', & ! index 337
-     '          I + NO2 --> IONO                                                                          ', & ! index 338
-     '             IONO --> I + NO2                                                                       ', & ! index 339
-     '           2 IONO --> I2 + 2 NO2                                                                    ', & ! index 340
-     '         I2 + NO3 --> IONO2 + I                                                                     ', & ! index 341
-     '         IO + NO2 --> IONO2                                                                         ', & ! index 342
-     '            IONO2 --> IO + NO2                                                                      ', & ! index 343
-     '        IONO2 + I --> I2 + NO3                                                                      ', & ! index 344
-     '          I + BrO --> IO + Br                                                                       ', & ! index 345
-     '         IO + BrO --> 0.4 LOx + 0.8 OIO + 0.2 I + Br + 0.2 O2                                       ', & ! index 346
-     '         OIO + IO --> I2O3                                                                          ', & ! index 347
-     '            2 OIO --> I2O4                                                                          ', & ! index 348
-     '             I2O4 --> 2 OIO                                                                         ', & ! index 349
-     '         OIO + NO --> IO + NO2                                                                      ', & ! index 350
-     '         IO + ClO --> 0.88 LOx + 0.191 ICl + 0.56 OClO + 0.809 I + 0.249 Cl + 0.44 O2               ', & ! index 351
-     '           I + O3 --> IO + O2                                                                       ', & ! index 352
-     '          I + HO2 --> HI + O2                                                                       ', & ! index 353
-     '          I2 + OH --> POx + HOI + I                                                                 ', & ! index 354
-     '          HI + OH --> I + H2O                                                                       ', & ! index 355
-     '         HOI + OH --> IO + H2O                                                                      ', & ! index 356
-     '         IO + HO2 --> HOI + O2                                                                      ', & ! index 357
-     '          IO + NO --> I + NO2                                                                       ', & ! index 358
-     '             2 IO --> 0.6 I2O2 + 0.4 OIO + 0.4 I                                                    ', & ! index 359
-     '             I2O2 --> 0.996 OIO + 0.996 I + 0.008 IO                                                ' /) ! index up to 360
+     '         HO2 + Cl --> HCl + O2                                                                      ', & ! index 331
+     '         HO2 + Cl --> POx + ClO + OH                                                                ', & ! index 332
+     '          O + ClO --> 2 LOx + Cl + O2                                                               ', & ! index 333
+     '        HO2 + ClO --> HOCl + O2                                                                     ', & ! index 334
+     '         ClO + NO --> NO2 + Cl                                                                      ', & ! index 335
+     '        NO2 + ClO --> ClNO3                                                                         ', & ! index 336
+     '            2 ClO --> 2 LOx + Cl2 + O2                                                              ', & ! index 337
+     '            2 ClO --> 2 LOx + ClOO + Cl                                                             ', & ! index 338
+     '            2 ClO --> OClO + Cl                                                                     ', & ! index 339
+     '          Cl + O2 --> ClOO                                                                          ', & ! index 340
+     '             ClOO --> Cl + O2                                                                       ', & ! index 341
+     '            2 ClO --> Cl2O2                                                                         ', & ! index 342
+     '            Cl2O2 --> 2 ClO                                                                         ', & ! index 343
+     '        ClOO + Cl --> 0.1 POx + 0.95 Cl2 + 0.1 ClO + 0.95 O2                                        ', & ! index 344
+     '        ClO + BrO --> OClO + Br                                                                     ', & ! index 345
+     '        ClO + BrO --> 2 LOx + ClOO + Br                                                             ', & ! index 346
+     '        ClO + BrO --> 2 LOx + BrCl + O2                                                             ', & ! index 347
+     '        ClNO3 + O --> NO3 + ClO                                                                     ', & ! index 348
+     '       ClNO3 + Cl --> Cl2 + NO3                                                                     ', & ! index 349
+     '       CH3Cl + Cl --> PCO + CO + 2 HCl + HO2                                                        ', & ! index 350
+     '      CH2Cl2 + Cl --> PCO + CO + HCl + HO2 + 2 Cl                                                   ', & ! index 351
+     '       CHCl3 + Cl --> PCO + CO + HCl + HO2 + 3 Cl                                                   ', & ! index 352
+     '       HCOOH + Cl --> CO2 + HCl + H2O                                                               ', & ! index 353
+     '         MO2 + Cl --> POx + CH2O + HO2 + ClO                                                        ', & ! index 354
+     '          MP + Cl --> MO2 + HCl                                                                     ', & ! index 355
+     '        C2H6 + Cl --> ETO2 + HCl                                                                    ', & ! index 356
+     '        ETO2 + Cl --> POx + ALD2 + HO2 + ClO                                                        ', & ! index 357
+     '      OTHRO2 + Cl --> POx + ALD2 + HO2 + ClO                                                        ', & ! index 358
+     '         MOH + Cl --> CH2O + HCl + HO2                                                              ', & ! index 359
+     '         EOH + Cl --> ALD2 + HCl                                                                    ' /) ! index up to 360
   CHARACTER(LEN=100), PARAMETER, DIMENSION(30) :: EQN_NAMES_12 = (/ &
-     '        CH3I + OH --> I + MO2 + H2O                                                                 ', & ! index 361
-     '       ETHLN + OH --> CO2 + CH2O + NO2                                                              ', & ! index 362
-     '      PROPNN + OH --> MGLY + NO2                                                                    ', & ! index 363
-     '       CH2OO + CO --> CO2 + LCO + CH2O                                                              ', & ! index 364
-     '       CH2OO + NO --> POx + CH2O + NO2                                                              ', & ! index 365
-     '      CH2OO + NO2 --> POx + CH2O + NO3                                                              ', & ! index 366
-     '      CH2OO + H2O --> 0.06 PH2O2 + 0.73 HMHP + 0.06 H2O2 + 0.21 HCOOH + 0.06 CH2O                   ', & ! index 367
-     '    CH2OO + 2 H2O --> 0.06 PH2O2 + 0.4 HMHP + 0.06 H2O2 + 0.54 HCOOH + 0.06 CH2O                    ', & ! index 368
-     '       CH2OO + O3 --> LOx + CH2O                                                                    ', & ! index 369
-     '      CH2OO + SO2 --> PH2SO4 + PSO4 + SO4 + CH2O                                                    ', & ! index 370
-     '     CH3CHOO + CO --> CO2 + LCO + ALD2                                                              ', & ! index 371
-     '     CH3CHOO + NO --> POx + ALD2 + NO2                                                              ', & ! index 372
-     '    CH3CHOO + NO2 --> POx + ALD2 + NO3                                                              ', & ! index 373
-     '    CH3CHOO + SO2 --> PH2SO4 + PSO4 + SO4 + ALD2                                                    ', & ! index 374
-     '    CH3CHOO + H2O --> PH2O2 + H2O2 + ALD2                                                           ', & ! index 375
-     '    CH3CHOO + H2O --> ACTA                                                                          ', & ! index 376
-     '       MTPA + NO3 --> LOx + 0.1 OLNN + 0.9 OLND                                                     ', & ! index 377
-     '       MTPO + NO3 --> LOx + 0.1 OLNN + 0.9 OLND                                                     ', & ! index 378
-     '       LIMO + NO3 --> LOx + 0.5 OLNN + 0.5 OLND                                                     ', & ! index 379
-     '        LIMO + OH --> LIMO2                                                                         ', & ! index 380
-     '        LIMO + O3 --> LOx + 0.15 PCO + 0.27 LIMAL + 0.15 AROMRO2 + 0.715 LIMO3 + 0.15 CO + 0.865 OH ', & ! index 381
-     '        MTPO + OH --> 0.15 BPINO2 + 0.2 LIMO2 + 0.15 APINO2 + 0.5 PIO2                              ', & ! index 382
-     '        MTPO + O3 --> LOx + 0.4 MYRCO + 0.5 AROMRO2 + 0.5 MEK + 0.5 ACET + 0.3 RCHO + 0.15 M... etc.', & ! index 383
-     '        MTPA + OH --> 0.255 BPINO2 + 0.075 LIMO2 + 0.67 APINO2                                      ', & ! index 384
-     '        MTPA + O3 --> LOx + 0.1 PCO + 0.2 BPINO + 0.2 PINAL + 0.1 BPINOO2 + 0.5 APINO2 + 0.1... etc.', & ! index 385
-     '     APINO2 + HO2 --> APINP                                                                         ', & ! index 386
-     '      APINO2 + NO --> 0.75 POx + 0.25 APINN + 0.75 PINAL + 0.75 HO2 + 0.75 NO2                      ', & ! index 387
-     '     APINO2 + NO3 --> LOx + PINAL + HO2 + NO2                                                       ', & ! index 388
-     '       APINP + OH --> 0.4 PINO3 + 0.6 APINO2                                                        ', & ! index 389
-     '       APINN + OH --> 0.5 POx + 0.5 C96N + 0.5 PINAL + 0.5 AROMRO2 + 0.5 CH2O + 0.5 HO2 + 0.5 NO2   ' /) ! index up to 390
+     '        ACTA + Cl --> CO2 + MO2 + HCl                                                               ', & ! index 361
+     '        C3H8 + Cl --> B3O2 + HCl                                                                    ', & ! index 362
+     '        C3H8 + Cl --> A3O2 + HCl                                                                    ', & ! index 363
+     '        ACET + Cl --> ATO2 + HCl                                                                    ', & ! index 364
+     '        ISOP + Cl --> 0.5 IHOO4 + 0.5 IHOO1 + HCl                                                   ', & ! index 365
+     '        ALK4 + Cl --> ALK4O2 + HCl                                                                  ', & ! index 366
+     '        PRPE + Cl --> PO2 + HCl                                                                     ', & ! index 367
+     '        PRPE + Br --> PO2 + HBr                                                                     ', & ! index 368
+     '           I + NO --> INO                                                                           ', & ! index 369
+     '            2 INO --> I2 + 2 NO                                                                     ', & ! index 370
+     '          I + NO2 --> IONO                                                                          ', & ! index 371
+     '             IONO --> I + NO2                                                                       ', & ! index 372
+     '           2 IONO --> I2 + 2 NO2                                                                    ', & ! index 373
+     '         I2 + NO3 --> I + IONO2                                                                     ', & ! index 374
+     '         IO + NO2 --> IONO2                                                                         ', & ! index 375
+     '            IONO2 --> IO + NO2                                                                      ', & ! index 376
+     '        I + IONO2 --> I2 + NO3                                                                      ', & ! index 377
+     '          I + BrO --> IO + Br                                                                       ', & ! index 378
+     '         IO + BrO --> 0.4 LOx + 0.8 OIO + 0.2 I + Br + 0.2 O2                                       ', & ! index 379
+     '         OIO + IO --> I2O3                                                                          ', & ! index 380
+     '            2 OIO --> I2O4                                                                          ', & ! index 381
+     '             I2O4 --> 2 OIO                                                                         ', & ! index 382
+     '         OIO + NO --> IO + NO2                                                                      ', & ! index 383
+     '         IO + ClO --> 0.88 LOx + 0.191 ICl + 0.56 OClO + 0.809 I + 0.249 Cl + 0.44 O2               ', & ! index 384
+     '           I + O3 --> IO + O2                                                                       ', & ! index 385
+     '          I + HO2 --> HI + O2                                                                       ', & ! index 386
+     '          I2 + OH --> POx + HOI + I                                                                 ', & ! index 387
+     '          HI + OH --> I + H2O                                                                       ', & ! index 388
+     '         HOI + OH --> IO + H2O                                                                      ', & ! index 389
+     '         IO + HO2 --> HOI + O2                                                                      ' /) ! index up to 390
   CHARACTER(LEN=100), PARAMETER, DIMENSION(30) :: EQN_NAMES_13 = (/ &
-     '      PINAL + NO3 --> LOx + PINO3 + HNO3                                                            ', & ! index 391
-     '       PINAL + OH --> PINO3                                                                         ', & ! index 392
-     '      PINO3 + HO2 --> 0.15 POx + 0.15 PINONIC + 0.41 PINO3H + 0.44 C96O2 + 0.15 O3 + 0.44 OH        ', & ! index 393
-     '       PINO3 + NO --> CO2 + POx + C96O2 + NO2                                                       ', & ! index 394
-     '      PINO3 + NO2 --> LOx + PINPAN                                                                  ', & ! index 395
-     '           PINPAN --> POx + PINO3 + NO2                                                             ', & ! index 396
-     '      PINO3 + NO3 --> CO2 + LOx + C96O2 + NO2                                                       ', & ! index 397
-     '      PINO3H + OH --> PINO3                                                                         ', & ! index 398
-     '     PINONIC + OH --> CO2 + C96O2                                                                   ', & ! index 399
-     '      C96O2 + HO2 --> C96O2H                                                                        ', & ! index 400
-     '       C96O2 + NO --> 0.84 POx + 0.16 C96N + 0.84 AROMRO2 + 0.42 MEK + 0.84 ACET + 0.84 RCO3... etc.', & ! index 401
-     '      C96O2 + NO3 --> LOx + AROMRO2 + 0.5 MEK + ACET + RCO3 + CH2O + NO2                            ', & ! index 402
-     '      C96O2 + MO2 --> 0.25 C96O2H + 0.75 AROMRO2 + 0.25 MOH + 0.375 MEK + 0.75 ACET + 0.75 R... etc.', & ! index 403
-     '      C96O2H + OH --> 0.5 AROMRO2 + 0.5 C96O2 + 0.25 MEK + 0.5 ACET + 0.5 RCO3 + 0.5 CH2O           ', & ! index 404
-     '        C96N + OH --> POx + 0.5 MONITS + 0.55 AROMRO2 + 0.3 MEK + 0.4 ACET + 0.4 RCO3 + 0.4 ... etc.', & ! index 405
-     '     BPINO2 + HO2 --> BPINP                                                                         ', & ! index 406
-     '      BPINO2 + NO --> 0.75 POx + 0.75 BPINO + 0.25 BPINN + 0.75 CH2O + 0.75 HO2 + 0.75 NO2          ', & ! index 407
-     '     BPINO2 + NO3 --> LOx + BPINO + CH2O + HO2 + NO2                                                ', & ! index 408
-     '       BPINN + OH --> 0.5 POx + 0.5 BPINO + 0.5 BPINON + 0.5 AROMRO2 + CH2O + 0.5 HO2 + 0.5 NO2     ', & ! index 409
-     '       BPINP + OH --> BPINO2                                                                        ', & ! index 410
-     '       BPINO + OH --> BPINOO2                                                                       ', & ! index 411
-     '    BPINOO2 + HO2 --> BPINOOH                                                                       ', & ! index 412
-     '     BPINOO2 + NO --> BPINON                                                                        ', & ! index 413
-     '     BPINOO2 + NO --> POx + 0.27 LIMO3 + 0.6 ACET + 0.6 RCHO + 0.6 R4O2 + HO2 + NO2                 ', & ! index 414
-     '    BPINOO2 + MO2 --> 0.25 BPINOOH + 0.23 LIMO3 + 0.25 MOH + 0.4 ACET + 0.4 RCHO + 0.4 R4O2 ... etc.', & ! index 415
-     '    BPINOO2 + NO3 --> LOx + 0.27 LIMO3 + 0.6 ACET + 0.6 RCHO + 0.6 R4O2 + HO2 + NO2                 ', & ! index 416
-     '     BPINOOH + OH --> BPINOO2                                                                       ', & ! index 417
-     '      BPINON + OH --> POx + 0.5 MONITS + 0.085 LIMO3 + 0.3 ACET + 0.3 RCHO + 0.3 R4O2 + 0.5 NO2     ', & ! index 418
-     '      LIMO2 + HO2 --> 0.37 LIMKET + 0.63 LIMAL                                                      ', & ! index 419
-     '       LIMO2 + NO --> 0.75 POx + 0.25 LIMN + 0.28 LIMKET + 0.47 LIMAL + 0.75 HO2 + 0.75 NO2         ' /) ! index up to 420
+     '          IO + NO --> I + NO2                                                                       ', & ! index 391
+     '             2 IO --> 0.6 I2O2 + 0.4 OIO + 0.4 I                                                    ', & ! index 392
+     '             I2O2 --> 0.996 OIO + 0.008 IO + 0.996 I                                                ', & ! index 393
+     '        CH3I + OH --> I + MO2 + H2O                                                                 ', & ! index 394
+     '       ETHLN + OH --> CO2 + CH2O + NO2                                                              ', & ! index 395
+     '      PROPNN + OH --> MGLY + NO2                                                                    ', & ! index 396
+     '       CH2OO + CO --> CO2 + LCO + CH2O                                                              ', & ! index 397
+     '       CH2OO + NO --> POx + CH2O + NO2                                                              ', & ! index 398
+     '      CH2OO + NO2 --> POx + CH2O + NO3                                                              ', & ! index 399
+     '      CH2OO + H2O --> 0.06 PH2O2 + 0.73 HMHP + 0.06 H2O2 + 0.21 HCOOH + 0.06 CH2O                   ', & ! index 400
+     '    CH2OO + 2 H2O --> 0.06 PH2O2 + 0.4 HMHP + 0.06 H2O2 + 0.54 HCOOH + 0.06 CH2O                    ', & ! index 401
+     '       CH2OO + O3 --> LOx + CH2O                                                                    ', & ! index 402
+     '      CH2OO + SO2 --> PH2SO4 + PSO4 + SO4 + CH2O                                                    ', & ! index 403
+     '     CH3CHOO + CO --> CO2 + LCO + ALD2                                                              ', & ! index 404
+     '     CH3CHOO + NO --> POx + ALD2 + NO2                                                              ', & ! index 405
+     '    CH3CHOO + NO2 --> POx + ALD2 + NO3                                                              ', & ! index 406
+     '    CH3CHOO + SO2 --> PH2SO4 + PSO4 + SO4 + ALD2                                                    ', & ! index 407
+     '    CH3CHOO + H2O --> PH2O2 + H2O2 + ALD2                                                           ', & ! index 408
+     '    CH3CHOO + H2O --> ACTA                                                                          ', & ! index 409
+     '       MTPA + NO3 --> LOx + 0.1 OLNN + 0.9 OLND                                                     ', & ! index 410
+     '       MTPO + NO3 --> LOx + 0.1 OLNN + 0.9 OLND                                                     ', & ! index 411
+     '       LIMO + NO3 --> LOx + 0.5 OLNN + 0.5 OLND                                                     ', & ! index 412
+     '        LIMO + OH --> LIMO2                                                                         ', & ! index 413
+     '        LIMO + O3 --> LOx + 0.15 PCO + 0.27 LIMAL + 0.15 AROMRO2 + 0.715 LIMO3 + 0.15 CO + 0.865 OH ', & ! index 414
+     '        MTPO + OH --> 0.15 BPINO2 + 0.2 LIMO2 + 0.15 APINO2 + 0.5 PIO2                              ', & ! index 415
+     '        MTPO + O3 --> LOx + 0.4 MYRCO + 0.5 AROMRO2 + 0.5 MEK + 0.5 ACET + 0.3 RCHO + 0.15 M... etc.', & ! index 416
+     '        MTPA + OH --> 0.255 BPINO2 + 0.075 LIMO2 + 0.67 APINO2                                      ', & ! index 417
+     '        MTPA + O3 --> LOx + 0.1 PCO + 0.2 BPINO + 0.2 PINAL + 0.1 BPINOO2 + 0.5 APINO2 + 0.1... etc.', & ! index 418
+     '     APINO2 + HO2 --> APINP                                                                         ', & ! index 419
+     '      APINO2 + NO --> 0.75 POx + 0.25 APINN + 0.75 PINAL + 0.75 NO2 + 0.75 HO2                      ' /) ! index up to 420
   CHARACTER(LEN=100), PARAMETER, DIMENSION(30) :: EQN_NAMES_14 = (/ &
-     '      LIMO2 + NO3 --> LOx + 0.37 LIMKET + 0.63 LIMAL + HO2 + NO2                                    ', & ! index 421
-     '       LIMAL + OH --> LIMO3                                                                         ', & ! index 422
-     '       LIMAL + O3 --> LOx + 0.3 LIMKB + 0.6 LIMO3 + 0.33 CH2OO + 0.67 CH2O + 0.6 OH                 ', & ! index 423
-     '      LIMAL + NO3 --> 2 LOx + LIMNB + AROMRO2                                                       ', & ! index 424
-     '      LIMKET + OH --> LIMKO2                                                                        ', & ! index 425
-     '      LIMKET + O3 --> LOx + 0.73 LIMO3 + 0.27 LIMKO2 + 0.865 OH                                     ', & ! index 426
-     '     LIMKET + NO3 --> 2 LOx + LIMNB + AROMRO2                                                       ', & ! index 427
-     '        LIMN + OH --> 0.5 POx + 0.5 LIMNB + 0.32 LIMO3 + 0.18 LIMKO2 + 0.5 NO2                      ', & ! index 428
-     '        LIMN + O3 --> 0.5 LOx + 0.5 LIMNB + 0.4 LIMO3 + CH2O + 0.5 NO2                              ', & ! index 429
-     '       LIMN + NO3 --> LOx + LIMNB + AROMRO2 + NO2                                                   ', & ! index 430
-     '      LIMKO2 + NO --> 0.84 POx + 0.84 LIMKB + 0.16 LIMNB + 0.84 HO2 + 0.84 NO2                      ', & ! index 431
-     '     LIMKO2 + HO2 --> LIMO3H                                                                        ', & ! index 432
-     '     LIMKO2 + NO3 --> LOx + LIMKB + HO2 + NO2                                                       ', & ! index 433
-     '     LIMKO2 + MO2 --> 0.75 LIMKB + 0.25 LIMO3H + 0.25 MOH + 0.75 CH2O + HO2                         ', & ! index 434
-     '       LIMKB + OH --> LIMO3                                                                         ', & ! index 435
-     '      LIMKB + NO3 --> LOx + LIMO3 + NO2                                                             ', & ! index 436
-     '       LIMNB + OH --> POx + 0.5 MONITS + 0.5 LIMO3 + 0.5 NO2                                        ', & ! index 437
-     '      LIMO3 + HO2 --> 0.44 CO2 + 0.15 POx + 0.15 LIMO2H + 0.41 LIMO3H + 0.44 RCHO + 0.352 R4... etc.', & ! index 438
-     '       LIMO3 + NO --> CO2 + POx + RCHO + 0.8 R4O2 + MCO3 + 0.4 CH2O + NO2                           ', & ! index 439
-     '      LIMO3 + NO2 --> LOx + LIMPAN                                                                  ', & ! index 440
-     '           LIMPAN --> POx + LIMO3 + NO2                                                             ', & ! index 441
-     '      LIMO3 + NO3 --> CO2 + LOx + RCHO + 0.8 R4O2 + MCO3 + 0.4 CH2O + NO2                           ', & ! index 442
-     '      LIMO3H + OH --> LIMO3                                                                         ', & ! index 443
-     '      LIMO2H + OH --> CO2 + RCHO + 0.8 R4O2 + MCO3 + 0.4 CH2O                                       ', & ! index 444
-     '       PIO2 + HO2 --> PIP                                                                           ', & ! index 445
-     '        PIO2 + NO --> PIN                                                                           ', & ! index 446
-     '        PIO2 + NO --> POx + 0.675 MYRCO + 0.45 ACET + 0.45 MVK + 0.1 CH2O + HO2 + NO2               ', & ! index 447
-     '       PIO2 + NO3 --> LOx + 0.675 MYRCO + 0.45 ACET + 0.45 MVK + 0.1 CH2O + HO2 + NO2               ', & ! index 448
-     '         PIP + OH --> 0.78 MYRCO + 0.7 AROMRO2 + 0.3 ACET + 0.3 MVK + 0.1 CH2O + 0.3 OH             ', & ! index 449
-     '         PIP + O3 --> LOx + 0.78 MYRCO + 0.7 AROMRO2 + 0.3 ACET + 0.3 MVK + 0.1 CH2O + 0.3 OH       ' /) ! index up to 450
+     '     APINO2 + NO3 --> LOx + PINAL + NO2 + HO2                                                       ', & ! index 421
+     '       APINP + OH --> 0.4 PINO3 + 0.6 APINO2                                                        ', & ! index 422
+     '       APINN + OH --> 0.5 POx + 0.5 C96N + 0.5 PINAL + 0.5 AROMRO2 + 0.5 CH2O + 0.5 NO2 + 0.5 HO2   ', & ! index 423
+     '      PINAL + NO3 --> LOx + PINO3 + HNO3                                                            ', & ! index 424
+     '       PINAL + OH --> PINO3                                                                         ', & ! index 425
+     '      PINO3 + HO2 --> 0.15 POx + 0.15 PINONIC + 0.41 PINO3H + 0.44 C96O2 + 0.15 O3 + 0.44 OH        ', & ! index 426
+     '       PINO3 + NO --> CO2 + POx + C96O2 + NO2                                                       ', & ! index 427
+     '      PINO3 + NO2 --> LOx + PINPAN                                                                  ', & ! index 428
+     '           PINPAN --> POx + PINO3 + NO2                                                             ', & ! index 429
+     '      PINO3 + NO3 --> CO2 + LOx + C96O2 + NO2                                                       ', & ! index 430
+     '      PINO3H + OH --> PINO3                                                                         ', & ! index 431
+     '     PINONIC + OH --> CO2 + C96O2                                                                   ', & ! index 432
+     '      C96O2 + HO2 --> C96O2H                                                                        ', & ! index 433
+     '       C96O2 + NO --> 0.84 POx + 0.16 C96N + 0.84 AROMRO2 + 0.42 MEK + 0.84 ACET + 0.84 RCO3... etc.', & ! index 434
+     '      C96O2 + NO3 --> LOx + AROMRO2 + 0.5 MEK + ACET + RCO3 + CH2O + NO2                            ', & ! index 435
+     '      C96O2 + MO2 --> 0.25 C96O2H + 0.75 AROMRO2 + 0.25 MOH + 0.375 MEK + 0.75 ACET + 0.75 R... etc.', & ! index 436
+     '      C96O2H + OH --> 0.5 AROMRO2 + 0.5 C96O2 + 0.25 MEK + 0.5 ACET + 0.5 RCO3 + 0.5 CH2O           ', & ! index 437
+     '        C96N + OH --> POx + 0.5 MONITS + 0.55 AROMRO2 + 0.3 MEK + 0.4 ACET + 0.4 RCO3 + 0.4 ... etc.', & ! index 438
+     '     BPINO2 + HO2 --> BPINP                                                                         ', & ! index 439
+     '      BPINO2 + NO --> 0.75 POx + 0.75 BPINO + 0.25 BPINN + 0.75 CH2O + 0.75 NO2 + 0.75 HO2          ', & ! index 440
+     '     BPINO2 + NO3 --> LOx + BPINO + CH2O + NO2 + HO2                                                ', & ! index 441
+     '       BPINN + OH --> 0.5 POx + 0.5 BPINO + 0.5 BPINON + 0.5 AROMRO2 + CH2O + 0.5 NO2 + 0.5 HO2     ', & ! index 442
+     '       BPINP + OH --> BPINO2                                                                        ', & ! index 443
+     '       BPINO + OH --> BPINOO2                                                                       ', & ! index 444
+     '    BPINOO2 + HO2 --> BPINOOH                                                                       ', & ! index 445
+     '     BPINOO2 + NO --> BPINON                                                                        ', & ! index 446
+     '     BPINOO2 + NO --> POx + 0.27 LIMO3 + 0.6 ACET + 0.6 RCHO + 0.6 R4O2 + NO2 + HO2                 ', & ! index 447
+     '    BPINOO2 + MO2 --> 0.25 BPINOOH + 0.23 LIMO3 + 0.25 MOH + 0.4 ACET + 0.4 RCHO + 0.4 R4O2 ... etc.', & ! index 448
+     '    BPINOO2 + NO3 --> LOx + 0.27 LIMO3 + 0.6 ACET + 0.6 RCHO + 0.6 R4O2 + NO2 + HO2                 ', & ! index 449
+     '     BPINOOH + OH --> BPINOO2                                                                       ' /) ! index up to 450
   CHARACTER(LEN=100), PARAMETER, DIMENSION(30) :: EQN_NAMES_15 = (/ &
-     '        PIP + NO3 --> LOx + 0.39 MYRCO + 0.35 AROMRO2 + 0.5 OLNN + 0.15 ACET + 0.15 MVK + 0.... etc.', & ! index 451
-     '         PIN + OH --> POx + 0.7 MONITU + 0.3 MYRCO + 0.7 AROMRO2 + 0.3 NO2                          ', & ! index 452
-     '         PIN + O3 --> 0.7 MONITU + 0.3 MYRCO + 0.7 AROMRO2 + 0.3 NO2                                ', & ! index 453
-     '        PIN + NO3 --> 0.35 MONITU + 0.15 MYRCO + 0.35 AROMRO2 + 0.5 OLNN + 1.15 NO2                 ', & ! index 454
-     '       MYRCO + OH --> AROMRO2 + MEK + 0.5 ACET + 0.5 GLYC + 0.5 MVK + 1.5 CH2O + HO2                ', & ! index 455
-     '       MYRCO + O3 --> LOx + AROMRO2 + MEK + 0.5 ACET + 0.5 GLYC + 0.5 MVK + 1.5 CH2O + OH           ', & ! index 456
-     '      MYRCO + NO3 --> LOx + 0.5 AROMRO2 + 0.5 OLNN + 0.5 MEK + 0.25 ACET + 0.25 GLYC + 0.25 ... etc.', & ! index 457
-     '     APINO2 + MO2 --> PINAL + 0.25 MOH + 0.75 CH2O + 1.75 HO2                                       ', & ! index 458
-     '    APINO2 + MCO3 --> 0.9 CO2 + PINAL + 0.1 ACTA + 0.9 MO2 + HO2                                    ', & ! index 459
-     '     BPINO2 + MO2 --> BPINO + 0.25 MOH + 1.75 CH2O + 1.75 HO2                                       ', & ! index 460
-     '    BPINO2 + MCO3 --> 0.9 CO2 + BPINO + 0.1 ACTA + CH2O + 0.9 MO2 + HO2                             ', & ! index 461
-     '      LIMO2 + MO2 --> 0.37 LIMKET + 0.63 LIMAL + 0.25 MOH + 0.75 CH2O + 1.75 HO2                    ', & ! index 462
-     '     LIMO2 + MCO3 --> 0.9 CO2 + 0.37 LIMKET + 0.63 LIMAL + 0.1 ACTA + 0.9 MO2 + HO2                 ', & ! index 463
-     '       PIO2 + MO2 --> 0.675 MYRCO + 0.25 MOH + 0.45 ACET + 0.45 MVK + 0.85 CH2O + 1.75 HO2          ', & ! index 464
-     '      PIO2 + MCO3 --> 0.9 CO2 + 0.675 MYRCO + 0.1 ACTA + 0.45 ACET + 0.45 MVK + 0.1 CH2O + 0... etc.', & ! index 465
-     '      PINO3 + MO2 --> 0.75 CO2 + 0.25 PINONIC + 0.75 C96O2 + CH2O + 0.75 HO2                        ', & ! index 466
-     '     PINO3 + MCO3 --> 2 CO2 + C96O2 + MO2                                                           ', & ! index 467
-     '      LIMO3 + MO2 --> 0.75 CO2 + 0.25 LIMO2H + 0.75 RCHO + 0.6 R4O2 + 0.75 MCO3 + 1.3 CH2O +... etc.', & ! index 468
-     '     LIMO3 + MCO3 --> CO2 + RCHO + 0.8 R4O2 + MCO3 + 0.4 CH2O + MO2                                 ', & ! index 469
-     '        OLNN + NO --> POx + MONITS + HO2 + NO2                                                      ', & ! index 470
-     '        OLND + NO --> POx + 0.464 MEK + 1.24 RCHO + 0.287 CH2O + 2 NO2                              ', & ! index 471
-     '       OLNN + HO2 --> 0.3 MONITU + 0.7 MONITS                                                       ', & ! index 472
-     '       OLND + HO2 --> 0.3 MONITU + 0.7 MONITS                                                       ', & ! index 473
-     '       OLNN + MO2 --> 0.3 MONITU + 0.7 MONITS + CH2O + 2 HO2                                        ', & ! index 474
-     '       OLND + MO2 --> 0.25 ROH + 0.15 MONITU + 0.35 MONITS + 0.25 MOH + 0.34 MEK + 0.93 RCHO... etc.', & ! index 475
-     '      OLNN + MCO3 --> CO2 + 0.3 MONITU + 0.7 MONITS + MO2 + HO2                                     ', & ! index 476
-     '      OLND + MCO3 --> 0.5 RCOOH + 0.464 MEK + 1.24 RCHO + 0.287 CH2O + 0.5 MO2 + NO2                ', & ! index 477
-     '       OLNN + NO3 --> LOx + 0.3 MONITU + 0.7 MONITS + HO2 + NO2                                     ', & ! index 478
-     '       OLND + NO3 --> LOx + 0.464 MEK + 1.24 RCHO + 0.287 CH2O + 2 NO2                              ', & ! index 479
-     '           2 OLNN --> 0.6 MONITU + 1.4 MONITS + HO2                                                 ' /) ! index up to 480
+     '      BPINON + OH --> POx + 0.5 MONITS + 0.085 LIMO3 + 0.3 ACET + 0.3 RCHO + 0.3 R4O2 + 0.5 NO2     ', & ! index 451
+     '      LIMO2 + HO2 --> 0.37 LIMKET + 0.63 LIMAL                                                      ', & ! index 452
+     '       LIMO2 + NO --> 0.75 POx + 0.25 LIMN + 0.28 LIMKET + 0.47 LIMAL + 0.75 NO2 + 0.75 HO2         ', & ! index 453
+     '      LIMO2 + NO3 --> LOx + 0.37 LIMKET + 0.63 LIMAL + NO2 + HO2                                    ', & ! index 454
+     '       LIMAL + OH --> LIMO3                                                                         ', & ! index 455
+     '       LIMAL + O3 --> LOx + 0.3 LIMKB + 0.6 LIMO3 + 0.33 CH2OO + 0.67 CH2O + 0.6 OH                 ', & ! index 456
+     '      LIMAL + NO3 --> 2 LOx + LIMNB + AROMRO2                                                       ', & ! index 457
+     '      LIMKET + OH --> LIMKO2                                                                        ', & ! index 458
+     '      LIMKET + O3 --> LOx + 0.27 LIMKO2 + 0.73 LIMO3 + 0.865 OH                                     ', & ! index 459
+     '     LIMKET + NO3 --> 2 LOx + LIMNB + AROMRO2                                                       ', & ! index 460
+     '        LIMN + OH --> 0.5 POx + 0.5 LIMNB + 0.18 LIMKO2 + 0.32 LIMO3 + 0.5 NO2                      ', & ! index 461
+     '        LIMN + O3 --> 0.5 LOx + 0.5 LIMNB + 0.4 LIMO3 + CH2O + 0.5 NO2                              ', & ! index 462
+     '       LIMN + NO3 --> LOx + LIMNB + AROMRO2 + NO2                                                   ', & ! index 463
+     '      LIMKO2 + NO --> 0.84 POx + 0.84 LIMKB + 0.16 LIMNB + 0.84 NO2 + 0.84 HO2                      ', & ! index 464
+     '     LIMKO2 + HO2 --> LIMO3H                                                                        ', & ! index 465
+     '     LIMKO2 + NO3 --> LOx + LIMKB + NO2 + HO2                                                       ', & ! index 466
+     '     LIMKO2 + MO2 --> 0.75 LIMKB + 0.25 LIMO3H + 0.25 MOH + 0.75 CH2O + HO2                         ', & ! index 467
+     '       LIMKB + OH --> LIMO3                                                                         ', & ! index 468
+     '      LIMKB + NO3 --> LOx + LIMO3 + NO2                                                             ', & ! index 469
+     '       LIMNB + OH --> POx + 0.5 MONITS + 0.5 LIMO3 + 0.5 NO2                                        ', & ! index 470
+     '      LIMO3 + HO2 --> 0.44 CO2 + 0.15 POx + 0.15 LIMO2H + 0.41 LIMO3H + 0.44 RCHO + 0.352 R4... etc.', & ! index 471
+     '       LIMO3 + NO --> CO2 + POx + RCHO + 0.8 R4O2 + MCO3 + 0.4 CH2O + NO2                           ', & ! index 472
+     '      LIMO3 + NO2 --> LOx + LIMPAN                                                                  ', & ! index 473
+     '           LIMPAN --> POx + LIMO3 + NO2                                                             ', & ! index 474
+     '      LIMO3 + NO3 --> CO2 + LOx + RCHO + 0.8 R4O2 + MCO3 + 0.4 CH2O + NO2                           ', & ! index 475
+     '      LIMO3H + OH --> LIMO3                                                                         ', & ! index 476
+     '      LIMO2H + OH --> CO2 + RCHO + 0.8 R4O2 + MCO3 + 0.4 CH2O                                       ', & ! index 477
+     '       PIO2 + HO2 --> PIP                                                                           ', & ! index 478
+     '        PIO2 + NO --> PIN                                                                           ', & ! index 479
+     '        PIO2 + NO --> POx + 0.675 MYRCO + 0.45 ACET + 0.45 MVK + 0.1 CH2O + NO2 + HO2               ' /) ! index up to 480
   CHARACTER(LEN=100), PARAMETER, DIMENSION(30) :: EQN_NAMES_16 = (/ &
-     '      OLNN + OLND --> 0.45 MONITU + 1.05 MONITS + 0.149 MEK + 0.64 RCHO + 0.202 CH2O + 0.5 H... etc.', & ! index 481
-     '           2 OLND --> 0.3 MONITU + 0.7 MONITS + 0.285 MEK + 1.21 RCHO + 0.504 CH2O + NO2            ', & ! index 482
-     '      MONITS + OH --> HONIT                                                                         ', & ! index 483
-     '      MONITU + OH --> HONIT                                                                         ', & ! index 484
-     '      MONITU + O3 --> LOx + HONIT                                                                   ', & ! index 485
-     '     MONITU + NO3 --> 2 LOx + HONIT                                                                 ', & ! index 486
-     '     MONITS + NO3 --> 2 LOx + HONIT                                                                 ', & ! index 487
-     '           IONITA --> INDIOL + POx + HNO3                                                           ', & ! index 488
-     '           MONITA --> INDIOL + POx + HNO3                                                           ', & ! index 489
-     '       HONIT + OH --> POx + HAC + NO3                                                               ', & ! index 490
-     '       MENO3 + OH --> POx + CH2O + NO2                                                              ', & ! index 491
-     '       ETNO3 + OH --> POx + ALD2 + NO2                                                              ', & ! index 492
-     '      IPRNO3 + OH --> POx + ACET + NO2                                                              ', & ! index 493
-     '      NPRNO3 + OH --> POx + RCHO + NO2                                                              ', & ! index 494
-     '        ISOP + O3 --> 0.407 CO2 + LOx + 0.407 PCO + 0.013 PH2O2 + 0.013 H2O2 + 0.416 MACR + ... etc.', & ! index 495
-     '        ISOP + OH --> LISOPOH + IHOO1                                                               ', & ! index 496
-     '        ISOP + OH --> LISOPOH + IHOO4                                                               ', & ! index 497
-     '        ISOP + OH --> LISOPOH + 0.6 PCO + 0.15 HPALD3 + 0.3 HPETHNL + 0.25 HPALD1 + 0.3 MGLY... etc.', & ! index 498
-     '        ISOP + OH --> LISOPOH + 0.9 PCO + 0.15 HPALD4 + 0.25 HPALD2 + 0.3 ATOOH + 0.3 MGLY +... etc.', & ! index 499
-     '      IHOO1 + HO2 --> 0.937 RIPA + 0.063 MVK + 0.063 CH2O + 0.063 HO2 + 0.063 OH                    ', & ! index 500
-     '      IHOO1 + HO2 --> RIPC                                                                          ', & ! index 501
-     '      IHOO4 + HO2 --> 0.937 RIPB + 0.063 MACR + 0.063 CH2O + 0.063 HO2 + 0.063 OH                   ', & ! index 502
-     '      IHOO4 + HO2 --> RIPD                                                                          ', & ! index 503
-     '            IHOO1 --> MVK + CH2O + OH                                                               ', & ! index 504
-     '            IHOO1 --> 0.6 PCO + 0.15 HPALD3 + 0.3 HPETHNL + 0.25 HPALD1 + 0.3 MGLY + 0.3 MCO... etc.', & ! index 505
-     '            IHOO4 --> MACR + CH2O + OH                                                              ', & ! index 506
-     '            IHOO4 --> 0.9 PCO + 0.15 HPALD4 + 0.25 HPALD2 + 0.3 ATOOH + 0.3 MGLY + 0.3 CH2O ... etc.', & ! index 507
-     '          2 IHOO1 --> 2 MVK + 2 CH2O + 2 HO2                                                        ', & ! index 508
-     '          2 IHOO4 --> 2 MACR + 2 CH2O + 2 HO2                                                       ', & ! index 509
-     '    IHOO1 + IHOO4 --> MACR + MVK + 2 CH2O + 2 HO2                                                   ' /) ! index up to 510
+     '       PIO2 + NO3 --> LOx + 0.675 MYRCO + 0.45 ACET + 0.45 MVK + 0.1 CH2O + NO2 + HO2               ', & ! index 481
+     '         PIP + OH --> 0.78 MYRCO + 0.7 AROMRO2 + 0.3 ACET + 0.3 MVK + 0.1 CH2O + 0.3 OH             ', & ! index 482
+     '         PIP + O3 --> LOx + 0.78 MYRCO + 0.7 AROMRO2 + 0.3 ACET + 0.3 MVK + 0.1 CH2O + 0.3 OH       ', & ! index 483
+     '        PIP + NO3 --> LOx + 0.39 MYRCO + 0.35 AROMRO2 + 0.5 OLNN + 0.15 ACET + 0.15 MVK + 0.... etc.', & ! index 484
+     '         PIN + OH --> POx + 0.7 MONITU + 0.3 MYRCO + 0.7 AROMRO2 + 0.3 NO2                          ', & ! index 485
+     '         PIN + O3 --> 0.7 MONITU + 0.3 MYRCO + 0.7 AROMRO2 + 0.3 NO2                                ', & ! index 486
+     '        PIN + NO3 --> 0.35 MONITU + 0.15 MYRCO + 0.35 AROMRO2 + 0.5 OLNN + 1.15 NO2                 ', & ! index 487
+     '       MYRCO + OH --> AROMRO2 + MEK + 0.5 ACET + 0.5 GLYC + 0.5 MVK + 1.5 CH2O + HO2                ', & ! index 488
+     '       MYRCO + O3 --> LOx + AROMRO2 + MEK + 0.5 ACET + 0.5 GLYC + 0.5 MVK + 1.5 CH2O + OH           ', & ! index 489
+     '      MYRCO + NO3 --> LOx + 0.5 AROMRO2 + 0.5 OLNN + 0.5 MEK + 0.25 ACET + 0.25 GLYC + 0.25 ... etc.', & ! index 490
+     '     APINO2 + MO2 --> PINAL + 0.25 MOH + 0.75 CH2O + 1.75 HO2                                       ', & ! index 491
+     '    APINO2 + MCO3 --> 0.9 CO2 + PINAL + 0.1 ACTA + 0.9 MO2 + HO2                                    ', & ! index 492
+     '     BPINO2 + MO2 --> BPINO + 0.25 MOH + 1.75 CH2O + 1.75 HO2                                       ', & ! index 493
+     '    BPINO2 + MCO3 --> 0.9 CO2 + BPINO + 0.1 ACTA + CH2O + 0.9 MO2 + HO2                             ', & ! index 494
+     '      LIMO2 + MO2 --> 0.37 LIMKET + 0.63 LIMAL + 0.25 MOH + 0.75 CH2O + 1.75 HO2                    ', & ! index 495
+     '     LIMO2 + MCO3 --> 0.9 CO2 + 0.37 LIMKET + 0.63 LIMAL + 0.1 ACTA + 0.9 MO2 + HO2                 ', & ! index 496
+     '       PIO2 + MO2 --> 0.675 MYRCO + 0.25 MOH + 0.45 ACET + 0.45 MVK + 0.85 CH2O + 1.75 HO2          ', & ! index 497
+     '      PIO2 + MCO3 --> 0.9 CO2 + 0.675 MYRCO + 0.1 ACTA + 0.45 ACET + 0.45 MVK + 0.1 CH2O + 0... etc.', & ! index 498
+     '      PINO3 + MO2 --> 0.75 CO2 + 0.25 PINONIC + 0.75 C96O2 + CH2O + 0.75 HO2                        ', & ! index 499
+     '     PINO3 + MCO3 --> 2 CO2 + C96O2 + MO2                                                           ', & ! index 500
+     '      LIMO3 + MO2 --> 0.75 CO2 + 0.25 LIMO2H + 0.75 RCHO + 0.6 R4O2 + 0.75 MCO3 + 1.3 CH2O +... etc.', & ! index 501
+     '     LIMO3 + MCO3 --> CO2 + RCHO + 0.8 R4O2 + MCO3 + 0.4 CH2O + MO2                                 ', & ! index 502
+     '        OLNN + NO --> POx + MONITS + NO2 + HO2                                                      ', & ! index 503
+     '        OLND + NO --> POx + 0.464 MEK + 1.24 RCHO + 0.287 CH2O + 2 NO2                              ', & ! index 504
+     '       OLNN + HO2 --> 0.3 MONITU + 0.7 MONITS                                                       ', & ! index 505
+     '       OLND + HO2 --> 0.3 MONITU + 0.7 MONITS                                                       ', & ! index 506
+     '       OLNN + MO2 --> 0.3 MONITU + 0.7 MONITS + CH2O + 2 HO2                                        ', & ! index 507
+     '       OLND + MO2 --> 0.25 ROH + 0.15 MONITU + 0.35 MONITS + 0.25 MOH + 0.34 MEK + 0.93 RCHO... etc.', & ! index 508
+     '      OLNN + MCO3 --> CO2 + 0.3 MONITU + 0.7 MONITS + MO2 + HO2                                     ', & ! index 509
+     '      OLND + MCO3 --> 0.5 RCOOH + 0.464 MEK + 1.24 RCHO + 0.287 CH2O + 0.5 MO2 + NO2                ' /) ! index up to 510
   CHARACTER(LEN=100), PARAMETER, DIMENSION(30) :: EQN_NAMES_17 = (/ &
-     '          2 IHOO1 --> PCO + HC5A + MVKHP + CO + HO2 + OH                                            ', & ! index 511
-     '          2 IHOO4 --> PCO + HC5A + MCRHP + CO + HO2 + OH                                            ', & ! index 512
-     '    IHOO1 + IHOO4 --> PCO + HC5A + 0.5 MVKHP + 0.5 MCRHP + CO + HO2 + OH                            ', & ! index 513
-     '      IHOO1 + MO2 --> MVK + 2 CH2O + 2 HO2                                                          ', & ! index 514
-     '      IHOO1 + MO2 --> 0.5 PCO + 0.5 HC5A + 0.5 MVKHP + CH2O + 0.5 CO + 1.5 HO2 + 0.5 OH             ', & ! index 515
-     '      IHOO4 + MO2 --> MACR + 2 CH2O + 2 HO2                                                         ', & ! index 516
-     '      IHOO4 + MO2 --> 0.5 PCO + 0.5 HC5A + 0.5 MCRHP + CH2O + 0.5 CO + 1.5 HO2 + 0.5 OH             ', & ! index 517
-     '       IHOO1 + NO --> POx + IHN2                                                                    ', & ! index 518
-     '       IHOO1 + NO --> POx + MVK + CH2O + HO2 + NO2                                                  ', & ! index 519
-     '       IHOO1 + NO --> POx + IHN4                                                                    ', & ! index 520
-     '       IHOO1 + NO --> POx + 0.55 PCO + 0.45 HC5A + 0.55 MVKHP + 0.55 CO + 0.45 HO2 + NO2 + 0.55 OH  ', & ! index 521
-     '       IHOO4 + NO --> POx + IHN3                                                                    ', & ! index 522
-     '       IHOO4 + NO --> POx + MACR + CH2O + HO2 + NO2                                                 ', & ! index 523
-     '       IHOO4 + NO --> POx + IHN1                                                                    ', & ! index 524
-     '       IHOO4 + NO --> POx + 0.55 PCO + 0.45 HC5A + 0.55 MCRHP + 0.55 CO + 0.45 HO2 + NO2 + 0.55 OH  ', & ! index 525
-     '      HPALD1 + OH --> 0.45 PCO + 0.15 IDC + 0.315 HPALD1OO + 0.085 ICHE + 0.33 MVKHP + 0.085... etc.', & ! index 526
-     '      HPALD2 + OH --> 0.37 PCO + 0.15 IDC + 0.315 HPALD2OO + 0.165 ICHE + 0.17 MCRHP + 0.165... etc.', & ! index 527
-     '      HPALD3 + OH --> 0.42 PCO + 0.58 ICHE + 0.19 MVKHP + 0.23 MVK + 0.42 CO + OH                   ', & ! index 528
-     '      HPALD4 + OH --> 0.23 PCO + 0.77 ICHE + 0.09 MCRHP + 0.14 MACR + 0.23 CO + OH                  ', & ! index 529
-     '        HC5A + OH --> 0.355 CO2 + 0.638 PCO + 0.068 IEPOXBOO + 0.294 IEPOXAOO + 0.125 MVKHP ... etc.', & ! index 530
-     '        ICHE + OH --> 1.5 PCO + 0.5 MGLY + 0.5 HAC + 0.5 CH2O + 1.5 CO + OH                         ', & ! index 531
-     '         IDC + OH --> PCO + MVKPC + CO + HO2                                                        ', & ! index 532
-     '        RIPA + OH --> 0.005 LVOC + 0.345 IHPOO1 + 0.655 IHPOO3                                      ', & ! index 533
-     '        RIPA + OH --> 0.005 LVOC + 0.67 IEPOXA + 0.33 IEPOXB + OH                                   ', & ! index 534
-     '        RIPB + OH --> 0.005 LVOC + 0.345 IHPOO2 + 0.655 IHPOO3                                      ', & ! index 535
-     '        RIPB + OH --> 0.005 LVOC + 0.68 IEPOXA + 0.32 IEPOXB + OH                                   ', & ! index 536
-     '        RIPA + OH --> 0.005 LVOC + 0.25 PCO + 0.125 MVKHP + 0.75 IHOO1 + 0.125 MVK + 0.25 CO... etc.', & ! index 537
-     '        RIPB + OH --> 0.005 LVOC + 0.33 PCO + 0.16 ICHOO + 0.165 MCRHP + 0.51 IHOO4 + 0.165 ... etc.', & ! index 538
-     '        RIPC + OH --> 0.005 LVOC + 0.036 PCO + 0.255 IEPOXD + 0.009 HPALD3 + 0.018 HPETHNL +... etc.', & ! index 539
-     '        RIPD + OH --> 0.005 LVOC + 0.054 PCO + 0.595 IEPOXD + 0.009 HPALD4 + 0.255 IHPOO2 + ... etc.' /) ! index up to 540
+     '       OLNN + NO3 --> LOx + 0.3 MONITU + 0.7 MONITS + NO2 + HO2                                     ', & ! index 511
+     '       OLND + NO3 --> LOx + 0.464 MEK + 1.24 RCHO + 0.287 CH2O + 2 NO2                              ', & ! index 512
+     '           2 OLNN --> 0.6 MONITU + 1.4 MONITS + HO2                                                 ', & ! index 513
+     '      OLNN + OLND --> 0.45 MONITU + 1.05 MONITS + 0.149 MEK + 0.64 RCHO + 0.202 CH2O + 0.5 N... etc.', & ! index 514
+     '           2 OLND --> 0.3 MONITU + 0.7 MONITS + 0.285 MEK + 1.21 RCHO + 0.504 CH2O + NO2            ', & ! index 515
+     '      MONITS + OH --> HONIT                                                                         ', & ! index 516
+     '      MONITU + OH --> HONIT                                                                         ', & ! index 517
+     '      MONITU + O3 --> LOx + HONIT                                                                   ', & ! index 518
+     '     MONITU + NO3 --> 2 LOx + HONIT                                                                 ', & ! index 519
+     '     MONITS + NO3 --> 2 LOx + HONIT                                                                 ', & ! index 520
+     '           IONITA --> INDIOL + POx + HNO3                                                           ', & ! index 521
+     '           MONITA --> INDIOL + POx + HNO3                                                           ', & ! index 522
+     '       HONIT + OH --> POx + HAC + NO3                                                               ', & ! index 523
+     '       MENO3 + OH --> POx + CH2O + NO2                                                              ', & ! index 524
+     '       ETNO3 + OH --> POx + ALD2 + NO2                                                              ', & ! index 525
+     '      IPRNO3 + OH --> POx + ACET + NO2                                                              ', & ! index 526
+     '      NPRNO3 + OH --> POx + RCHO + NO2                                                              ', & ! index 527
+     '        ISOP + O3 --> 0.407 CO2 + LOx + 0.407 PCO + 0.013 PH2O2 + 0.013 H2O2 + 0.416 MACR + ... etc.', & ! index 528
+     '        ISOP + OH --> LISOPOH + IHOO1                                                               ', & ! index 529
+     '        ISOP + OH --> LISOPOH + IHOO4                                                               ', & ! index 530
+     '        ISOP + OH --> LISOPOH + 0.6 PCO + 0.15 HPALD3 + 0.3 HPETHNL + 0.25 HPALD1 + 0.3 MGLY... etc.', & ! index 531
+     '        ISOP + OH --> LISOPOH + 0.9 PCO + 0.15 HPALD4 + 0.25 HPALD2 + 0.3 ATOOH + 0.3 MGLY +... etc.', & ! index 532
+     '      IHOO1 + HO2 --> 0.937 RIPA + 0.063 MVK + 0.063 CH2O + 0.063 HO2 + 0.063 OH                    ', & ! index 533
+     '      IHOO1 + HO2 --> RIPC                                                                          ', & ! index 534
+     '      IHOO4 + HO2 --> 0.937 RIPB + 0.063 MACR + 0.063 CH2O + 0.063 HO2 + 0.063 OH                   ', & ! index 535
+     '      IHOO4 + HO2 --> RIPD                                                                          ', & ! index 536
+     '            IHOO1 --> MVK + CH2O + OH                                                               ', & ! index 537
+     '            IHOO1 --> 0.6 PCO + 0.15 HPALD3 + 0.3 HPETHNL + 0.25 HPALD1 + 0.3 MGLY + 0.3 MCO... etc.', & ! index 538
+     '            IHOO4 --> MACR + CH2O + OH                                                              ', & ! index 539
+     '            IHOO4 --> 0.9 PCO + 0.15 HPALD4 + 0.25 HPALD2 + 0.3 ATOOH + 0.3 MGLY + 0.3 CH2O ... etc.' /) ! index up to 540
   CHARACTER(LEN=100), PARAMETER, DIMENSION(30) :: EQN_NAMES_18 = (/ &
-     '           IHPOO1 --> 0.824 IDHPE + 0.176 ICPDH + OH                                                ', & ! index 541
-     '      IHPOO1 + NO --> POx + 0.284 HPETHNL + 0.716 MCRHP + 0.284 HAC + 0.716 CH2O + HO2 + NO2        ', & ! index 542
-     '      IHPOO1 + NO --> POx + ITHN                                                                    ', & ! index 543
-     '     IHPOO1 + HO2 --> 0.725 IDHDP + 0.135 HPETHNL + 0.14 MCRHP + 0.135 HAC + 0.14 CH2O + 0.2... etc.', & ! index 544
-     '           IHPOO2 --> 0.452 IDHPE + 0.548 ICPDH + OH                                                ', & ! index 545
-     '      IHPOO2 + NO --> POx + 0.294 ATOOH + 0.706 MVKHP + 0.294 GLYC + 0.706 CH2O + HO2 + NO2         ', & ! index 546
-     '      IHPOO2 + NO --> POx + ITHN                                                                    ', & ! index 547
-     '     IHPOO2 + HO2 --> 0.725 IDHDP + 0.135 ATOOH + 0.14 MVKHP + 0.135 GLYC + 0.14 CH2O + 0.27... etc.', & ! index 548
-     '           IHPOO3 --> IDHPE                                                                         ', & ! index 549
-     '      IHPOO3 + NO --> POx + GLYC + HAC + NO2 + OH                                                   ', & ! index 550
-     '      IHPOO3 + NO --> POx + ITHN                                                                    ', & ! index 551
-     '     IHPOO3 + HO2 --> 0.35 IDHDP + 0.65 GLYC + 0.65 HAC + 1.3 OH                                    ', & ! index 552
-     '      IEPOXD + OH --> 0.75 ICHE + 0.25 ICHOO + 0.75 HO2                                             ', & ! index 553
-     '      IEPOXA + OH --> ICHE + HO2                                                                    ', & ! index 554
-     '      IEPOXA + OH --> 0.33 IEPOXBOO + 0.67 IEPOXAOO                                                 ', & ! index 555
-     '      IEPOXB + OH --> ICHE + HO2                                                                    ', & ! index 556
-     '      IEPOXB + OH --> 0.19 IEPOXBOO + 0.81 IEPOXAOO                                                 ', & ! index 557
-     '         IEPOXAOO --> IDCHP + HO2                                                                   ', & ! index 558
-     '         IEPOXAOO --> PCO + MVKDH + CO + OH                                                         ', & ! index 559
-     '   IEPOXAOO + HO2 --> 0.13 PCO + 0.13 MVKDH + 0.35 ICPDH + 0.52 MGLY + 0.52 GLYC + 0.13 CO +... etc.', & ! index 560
-     '    IEPOXAOO + NO --> POx + 0.2 PCO + 0.2 MVKDH + 0.8 MGLY + 0.8 GLYC + 0.2 CO + HO2 + NO2          ', & ! index 561
-     '    IEPOXAOO + NO --> POx + ITCN                                                                    ', & ! index 562
-     '         IEPOXBOO --> IDCHP + HO2                                                                   ', & ! index 563
-     '         IEPOXBOO --> PCO + MCRDH + CO + OH                                                         ', & ! index 564
-     '    IEPOXBOO + NO --> POx + 0.2 PCO + 0.2 MCRDH + 0.8 GLYX + 0.8 HAC + 0.2 CO + HO2 + NO2           ', & ! index 565
-     '    IEPOXBOO + NO --> POx + ITCN                                                                    ', & ! index 566
-     '   IEPOXBOO + HO2 --> 0.13 PCO + 0.13 MCRDH + 0.35 ICPDH + 0.52 GLYX + 0.52 HAC + 0.13 CO + ... etc.', & ! index 567
-     '      ICHOO + HO2 --> 0.52 PCO + 0.13 MVKHC + 0.35 ICPDH + 0.52 HAC + 0.65 CH2O + 0.52 CO + ... etc.', & ! index 568
-     '       ICHOO + NO --> POx + ITCN                                                                    ', & ! index 569
-     '       ICHOO + NO --> POx + 0.8 PCO + 0.2 MVKHC + 0.8 HAC + CH2O + 0.8 CO + HO2 + NO2               ' /) ! index up to 570
+     '          2 IHOO1 --> 2 MVK + 2 CH2O + 2 HO2                                                        ', & ! index 541
+     '          2 IHOO4 --> 2 MACR + 2 CH2O + 2 HO2                                                       ', & ! index 542
+     '    IHOO4 + IHOO1 --> MACR + MVK + 2 CH2O + 2 HO2                                                   ', & ! index 543
+     '          2 IHOO1 --> PCO + HC5A + MVKHP + CO + HO2 + OH                                            ', & ! index 544
+     '          2 IHOO4 --> PCO + HC5A + MCRHP + CO + HO2 + OH                                            ', & ! index 545
+     '    IHOO4 + IHOO1 --> PCO + HC5A + 0.5 MVKHP + 0.5 MCRHP + CO + HO2 + OH                            ', & ! index 546
+     '      IHOO1 + MO2 --> MVK + 2 CH2O + 2 HO2                                                          ', & ! index 547
+     '      IHOO1 + MO2 --> 0.5 PCO + 0.5 HC5A + 0.5 MVKHP + CH2O + 0.5 CO + 1.5 HO2 + 0.5 OH             ', & ! index 548
+     '      IHOO4 + MO2 --> MACR + 2 CH2O + 2 HO2                                                         ', & ! index 549
+     '      IHOO4 + MO2 --> 0.5 PCO + 0.5 HC5A + 0.5 MCRHP + CH2O + 0.5 CO + 1.5 HO2 + 0.5 OH             ', & ! index 550
+     '       IHOO1 + NO --> POx + IHN2                                                                    ', & ! index 551
+     '       IHOO1 + NO --> POx + MVK + CH2O + NO2 + HO2                                                  ', & ! index 552
+     '       IHOO1 + NO --> POx + IHN4                                                                    ', & ! index 553
+     '       IHOO1 + NO --> POx + 0.55 PCO + 0.45 HC5A + 0.55 MVKHP + 0.55 CO + NO2 + 0.45 HO2 + 0.55 OH  ', & ! index 554
+     '       IHOO4 + NO --> POx + IHN3                                                                    ', & ! index 555
+     '       IHOO4 + NO --> POx + MACR + CH2O + NO2 + HO2                                                 ', & ! index 556
+     '       IHOO4 + NO --> POx + IHN1                                                                    ', & ! index 557
+     '       IHOO4 + NO --> POx + 0.55 PCO + 0.45 HC5A + 0.55 MCRHP + 0.55 CO + NO2 + 0.45 HO2 + 0.55 OH  ', & ! index 558
+     '      HPALD1 + OH --> 0.45 PCO + 0.15 IDC + 0.315 HPALD1OO + 0.085 ICHE + 0.33 MVKHP + 0.085... etc.', & ! index 559
+     '      HPALD2 + OH --> 0.37 PCO + 0.15 IDC + 0.315 HPALD2OO + 0.165 ICHE + 0.17 MCRHP + 0.165... etc.', & ! index 560
+     '      HPALD3 + OH --> 0.42 PCO + 0.58 ICHE + 0.19 MVKHP + 0.23 MVK + 0.42 CO + OH                   ', & ! index 561
+     '      HPALD4 + OH --> 0.23 PCO + 0.77 ICHE + 0.09 MCRHP + 0.14 MACR + 0.23 CO + OH                  ', & ! index 562
+     '        HC5A + OH --> 0.355 CO2 + 0.638 PCO + 0.294 IEPOXAOO + 0.068 IEPOXBOO + 0.125 MVKHP ... etc.', & ! index 563
+     '        ICHE + OH --> 1.5 PCO + 0.5 MGLY + 0.5 HAC + 0.5 CH2O + 1.5 CO + OH                         ', & ! index 564
+     '         IDC + OH --> PCO + MVKPC + CO + HO2                                                        ', & ! index 565
+     '        RIPA + OH --> 0.005 LVOC + 0.345 IHPOO1 + 0.655 IHPOO3                                      ', & ! index 566
+     '        RIPA + OH --> 0.005 LVOC + 0.67 IEPOXA + 0.33 IEPOXB + OH                                   ', & ! index 567
+     '        RIPB + OH --> 0.005 LVOC + 0.345 IHPOO2 + 0.655 IHPOO3                                      ', & ! index 568
+     '        RIPB + OH --> 0.005 LVOC + 0.68 IEPOXA + 0.32 IEPOXB + OH                                   ', & ! index 569
+     '        RIPA + OH --> 0.005 LVOC + 0.25 PCO + 0.125 MVKHP + 0.75 IHOO1 + 0.125 MVK + 0.25 CO... etc.' /) ! index up to 570
   CHARACTER(LEN=100), PARAMETER, DIMENSION(30) :: EQN_NAMES_19 = (/ &
-     '            ICHOO --> 2 PCO + HAC + 2 CO + HO2 + OH                                                 ', & ! index 571
-     '    HPALD1OO + NO --> CO2 + POx + MVK + NO2 + OH                                                    ', & ! index 572
-     '   HPALD1OO + HO2 --> CO2 + MVK + 2 OH                                                              ', & ! index 573
-     '    HPALD2OO + NO --> CO2 + POx + MACR + NO2 + OH                                                   ', & ! index 574
-     '   HPALD2OO + HO2 --> CO2 + MACR + 2 OH                                                             ', & ! index 575
-     '        IHN2 + OH --> ISOPNOO1                                                                      ', & ! index 576
-     '        IHN2 + OH --> 0.67 IEPOXA + 0.33 IEPOXB + NO2                                               ', & ! index 577
-     '        IHN3 + OH --> ISOPNOO2                                                                      ', & ! index 578
-     '        IHN3 + OH --> 0.67 IEPOXA + 0.33 IEPOXB + NO2                                               ', & ! index 579
-     '        IHN1 + OH --> IEPOXD + NO2                                                                  ', & ! index 580
-     '        IHN1 + OH --> IDHNDOO1                                                                      ', & ! index 581
-     '        IHN4 + OH --> IEPOXD + NO2                                                                  ', & ! index 582
-     '        IHN4 + OH --> IDHNDOO2                                                                      ', & ! index 583
-     '        IHN1 + OH --> 0.6 PCO + 0.6 MCRHNB + 0.4 ICN + 0.6 CO + 0.4 HO2 + 0.6 OH                    ', & ! index 584
-     '        IHN4 + OH --> 0.6 PCO + 0.4 ICN + 0.6 MVKN + 0.6 CO + 0.4 HO2 + 0.6 OH                      ', & ! index 585
-     '         ISOPNOO1 --> ITCN + HO2                                                                    ', & ! index 586
-     '   ISOPNOO1 + HO2 --> 0.059 MCRHN + 0.482 ITHN + 0.459 GLYC + 0.459 HAC + 0.059 CH2O + 0.059... etc.', & ! index 587
-     '    ISOPNOO1 + NO --> POx + 0.272 MCRHN + 0.728 GLYC + 0.728 HAC + 0.272 CH2O + 0.272 HO2 + ... etc.', & ! index 588
-     '    ISOPNOO1 + NO --> POx + IDN                                                                     ', & ! index 589
-     '         ISOPNOO2 --> ITCN + HO2                                                                    ', & ! index 590
-     '   ISOPNOO2 + HO2 --> 0.599 MVKN + 0.401 ITHN + 0.599 CH2O + 0.599 HO2 + 0.599 OH                   ', & ! index 591
-     '    ISOPNOO2 + NO --> POx + MVKN + CH2O + HO2 + NO2                                                 ', & ! index 592
-     '    ISOPNOO2 + NO --> POx + IDN                                                                     ', & ! index 593
-     '         IDHNDOO1 --> ITCN + HO2                                                                    ', & ! index 594
-     '         IDHNDOO2 --> ITCN + HO2                                                                    ', & ! index 595
-     '   IDHNDOO1 + HO2 --> 0.031 MCRHNB + 0.551 PROPNN + 0.418 ITHN + 0.551 GLYC + 0.031 CH2O + 0... etc.', & ! index 596
-     '    IDHNDOO1 + NO --> POx + 0.065 MCRHNB + 0.935 PROPNN + 0.935 GLYC + 0.065 CH2O + HO2 + NO2       ', & ! index 597
-     '    IDHNDOO1 + NO --> POx + IDN                                                                     ', & ! index 598
-     '   IDHNDOO2 + HO2 --> 0.441 ETHLN + 0.065 MVKN + 0.494 ITHN + 0.441 HAC + 0.065 CH2O + 0.506... etc.', & ! index 599
-     '    IDHNDOO2 + NO --> POx + 0.858 ETHLN + 0.142 MVKN + 0.858 HAC + 0.142 CH2O + HO2 + NO2           ' /) ! index up to 600
+     '        RIPB + OH --> 0.005 LVOC + 0.33 PCO + 0.16 ICHOO + 0.165 MCRHP + 0.51 IHOO4 + 0.165 ... etc.', & ! index 571
+     '        RIPC + OH --> 0.005 LVOC + 0.036 PCO + 0.255 IEPOXD + 0.009 HPALD3 + 0.018 HPETHNL +... etc.', & ! index 572
+     '        RIPD + OH --> 0.005 LVOC + 0.054 PCO + 0.595 IEPOXD + 0.009 HPALD4 + 0.255 IHPOO2 + ... etc.', & ! index 573
+     '           IHPOO1 --> 0.824 IDHPE + 0.176 ICPDH + OH                                                ', & ! index 574
+     '      IHPOO1 + NO --> POx + 0.284 HPETHNL + 0.716 MCRHP + 0.284 HAC + 0.716 CH2O + NO2 + HO2        ', & ! index 575
+     '      IHPOO1 + NO --> POx + ITHN                                                                    ', & ! index 576
+     '     IHPOO1 + HO2 --> 0.725 IDHDP + 0.135 HPETHNL + 0.14 MCRHP + 0.135 HAC + 0.14 CH2O + 0.2... etc.', & ! index 577
+     '           IHPOO2 --> 0.452 IDHPE + 0.548 ICPDH + OH                                                ', & ! index 578
+     '      IHPOO2 + NO --> POx + 0.294 ATOOH + 0.706 MVKHP + 0.294 GLYC + 0.706 CH2O + NO2 + HO2         ', & ! index 579
+     '      IHPOO2 + NO --> POx + ITHN                                                                    ', & ! index 580
+     '     IHPOO2 + HO2 --> 0.725 IDHDP + 0.135 ATOOH + 0.14 MVKHP + 0.135 GLYC + 0.14 CH2O + 0.27... etc.', & ! index 581
+     '           IHPOO3 --> IDHPE                                                                         ', & ! index 582
+     '      IHPOO3 + NO --> POx + GLYC + HAC + NO2 + OH                                                   ', & ! index 583
+     '      IHPOO3 + NO --> POx + ITHN                                                                    ', & ! index 584
+     '     IHPOO3 + HO2 --> 0.35 IDHDP + 0.65 GLYC + 0.65 HAC + 1.3 OH                                    ', & ! index 585
+     '      IEPOXD + OH --> 0.75 ICHE + 0.25 ICHOO + 0.75 HO2                                             ', & ! index 586
+     '      IEPOXA + OH --> ICHE + HO2                                                                    ', & ! index 587
+     '      IEPOXA + OH --> 0.67 IEPOXAOO + 0.33 IEPOXBOO                                                 ', & ! index 588
+     '      IEPOXB + OH --> ICHE + HO2                                                                    ', & ! index 589
+     '      IEPOXB + OH --> 0.81 IEPOXAOO + 0.19 IEPOXBOO                                                 ', & ! index 590
+     '         IEPOXAOO --> IDCHP + HO2                                                                   ', & ! index 591
+     '         IEPOXAOO --> PCO + MVKDH + CO + OH                                                         ', & ! index 592
+     '   IEPOXAOO + HO2 --> 0.13 PCO + 0.13 MVKDH + 0.35 ICPDH + 0.52 MGLY + 0.52 GLYC + 0.13 CO +... etc.', & ! index 593
+     '    IEPOXAOO + NO --> POx + 0.2 PCO + 0.2 MVKDH + 0.8 MGLY + 0.8 GLYC + 0.2 CO + NO2 + HO2          ', & ! index 594
+     '    IEPOXAOO + NO --> POx + ITCN                                                                    ', & ! index 595
+     '         IEPOXBOO --> IDCHP + HO2                                                                   ', & ! index 596
+     '         IEPOXBOO --> PCO + MCRDH + CO + OH                                                         ', & ! index 597
+     '    IEPOXBOO + NO --> POx + 0.2 PCO + 0.2 MCRDH + 0.8 GLYX + 0.8 HAC + 0.2 CO + NO2 + HO2           ', & ! index 598
+     '    IEPOXBOO + NO --> POx + ITCN                                                                    ', & ! index 599
+     '   IEPOXBOO + HO2 --> 0.13 PCO + 0.13 MCRDH + 0.35 ICPDH + 0.52 GLYX + 0.52 HAC + 0.13 CO + ... etc.' /) ! index up to 600
   CHARACTER(LEN=100), PARAMETER, DIMENSION(30) :: EQN_NAMES_20 = (/ &
-     '    IDHNDOO2 + NO --> POx + IDN                                                                     ', & ! index 601
-     '    IDHNBOO + HO2 --> 0.094 MCRHNB + 0.242 PROPNN + 0.033 ETHLN + 0.01 MVKN + 0.621 ITHN + 0... etc.', & ! index 602
-     '     IDHNBOO + NO --> POx + 0.355 MCRHNB + 0.546 PROPNN + 0.071 ETHLN + 0.028 MVKN + 0.546 G... etc.', & ! index 603
-     '     IDHNBOO + NO --> POx + IDN                                                                     ', & ! index 604
-     '       ISOP + NO3 --> LISOPNO3 + LOx + 0.465 INO2B + 0.535 INO2D                                    ', & ! index 605
-     '      INO2B + HO2 --> 0.473 INPB + 0.048 MACR + 0.479 MVK + 0.527 CH2O + 0.527 NO2 + 0.527 OH       ', & ! index 606
-     '      INO2D + HO2 --> INPD                                                                          ', & ! index 607
-     '          2 INO2B --> 0.07 INPB + 0.07 ICN + 0.123 MACR + 1.737 MVK + 1.86 CH2O + 1.86 NO2          ', & ! index 608
-     '    INO2B + INO2D --> 0.474 INA + 0.399 INPB + 0.032 IHN1 + 0.532 ICN + 0.019 MACR + 0.544 M... etc.', & ! index 609
-     '          2 INO2D --> 0.34 INA + 0.127 IHN4 + 0.671 IHN1 + 0.862 ICN + 0.064 HO2                    ', & ! index 610
-     '      INO2D + MO2 --> 0.244 INA + 0.057 IHN4 + 0.298 IHN1 + 0.355 MOH + 0.401 ICN + 0.645 CH... etc.', & ! index 611
-     '      INO2B + MO2 --> 0.355 INPB + 0.034 MOH + 0.034 ICN + 0.028 MACR + 0.583 MVK + 1.577 CH... etc.', & ! index 612
-     '     INO2B + MCO3 --> CO2 + 0.097 MACR + 0.903 MVK + CH2O + MO2 + NO2                               ', & ! index 613
-     '     INO2D + MCO3 --> CO2 + 0.841 INA + 0.159 ICN + MO2 + 0.159 HO2                                 ', & ! index 614
-     '      INO2B + NO3 --> LOx + 0.097 MACR + 0.903 MVK + CH2O + 2 NO2                                   ', & ! index 615
-     '      INO2D + NO3 --> LOx + 0.841 INA + 0.159 ICN + 0.159 HO2 + NO2                                 ', & ! index 616
-     '       INO2B + NO --> POx + 0.096 MACR + 0.904 MVK + CH2O + 2 NO2                                   ', & ! index 617
-     '       INO2B + NO --> POx + IDN                                                                     ', & ! index 618
-     '       INO2D + NO --> POx + 0.841 INA + 0.159 ICN + 0.159 HO2 + NO2                                 ', & ! index 619
-     '       INO2D + NO --> POx + IDN                                                                     ', & ! index 620
-     '         INA + O2 --> ICN + HO2                                                                     ', & ! index 621
-     '              INA --> IDHNBOO                                                                       ', & ! index 622
-     '        INPB + OH --> 0.67 IHPNBOO + 0.33 IDHNBOO                                                   ', & ! index 623
-     '        INPD + OH --> IHPNDOO                                                                       ', & ! index 624
-     '        INPB + OH --> ITHN + OH                                                                     ', & ! index 625
-     '        INPD + OH --> ITHN + OH                                                                     ', & ! index 626
-     '        INPD + OH --> ICHE + NO2                                                                    ', & ! index 627
-     '        INPB + OH --> INO2B                                                                         ', & ! index 628
-     '        INPD + OH --> INO2D                                                                         ', & ! index 629
-     '        INPD + OH --> ICN + OH                                                                      ' /) ! index up to 630
+     '      ICHOO + HO2 --> 0.52 PCO + 0.13 MVKHC + 0.35 ICPDH + 0.52 HAC + 0.65 CH2O + 0.52 CO + ... etc.', & ! index 601
+     '       ICHOO + NO --> POx + ITCN                                                                    ', & ! index 602
+     '       ICHOO + NO --> POx + 0.8 PCO + 0.2 MVKHC + 0.8 HAC + CH2O + 0.8 CO + NO2 + HO2               ', & ! index 603
+     '            ICHOO --> 2 PCO + HAC + 2 CO + HO2 + OH                                                 ', & ! index 604
+     '    HPALD1OO + NO --> CO2 + POx + MVK + NO2 + OH                                                    ', & ! index 605
+     '   HPALD1OO + HO2 --> CO2 + MVK + 2 OH                                                              ', & ! index 606
+     '    HPALD2OO + NO --> CO2 + POx + MACR + NO2 + OH                                                   ', & ! index 607
+     '   HPALD2OO + HO2 --> CO2 + MACR + 2 OH                                                             ', & ! index 608
+     '        IHN2 + OH --> ISOPNOO1                                                                      ', & ! index 609
+     '        IHN2 + OH --> 0.67 IEPOXA + 0.33 IEPOXB + NO2                                               ', & ! index 610
+     '        IHN3 + OH --> ISOPNOO2                                                                      ', & ! index 611
+     '        IHN3 + OH --> 0.67 IEPOXA + 0.33 IEPOXB + NO2                                               ', & ! index 612
+     '        IHN1 + OH --> IEPOXD + NO2                                                                  ', & ! index 613
+     '        IHN1 + OH --> IDHNDOO1                                                                      ', & ! index 614
+     '        IHN4 + OH --> IEPOXD + NO2                                                                  ', & ! index 615
+     '        IHN4 + OH --> IDHNDOO2                                                                      ', & ! index 616
+     '        IHN1 + OH --> 0.6 PCO + 0.6 MCRHNB + 0.4 ICN + 0.6 CO + 0.4 HO2 + 0.6 OH                    ', & ! index 617
+     '        IHN4 + OH --> 0.6 PCO + 0.4 ICN + 0.6 MVKN + 0.6 CO + 0.4 HO2 + 0.6 OH                      ', & ! index 618
+     '         ISOPNOO1 --> ITCN + HO2                                                                    ', & ! index 619
+     '   ISOPNOO1 + HO2 --> 0.059 MCRHN + 0.482 ITHN + 0.459 GLYC + 0.459 HAC + 0.059 CH2O + 0.459... etc.', & ! index 620
+     '    ISOPNOO1 + NO --> POx + 0.272 MCRHN + 0.728 GLYC + 0.728 HAC + 0.272 CH2O + 1.728 NO2 + ... etc.', & ! index 621
+     '    ISOPNOO1 + NO --> POx + IDN                                                                     ', & ! index 622
+     '         ISOPNOO2 --> ITCN + HO2                                                                    ', & ! index 623
+     '   ISOPNOO2 + HO2 --> 0.599 MVKN + 0.401 ITHN + 0.599 CH2O + 0.599 HO2 + 0.599 OH                   ', & ! index 624
+     '    ISOPNOO2 + NO --> POx + MVKN + CH2O + NO2 + HO2                                                 ', & ! index 625
+     '    ISOPNOO2 + NO --> POx + IDN                                                                     ', & ! index 626
+     '         IDHNDOO1 --> ITCN + HO2                                                                    ', & ! index 627
+     '         IDHNDOO2 --> ITCN + HO2                                                                    ', & ! index 628
+     '   IDHNDOO1 + HO2 --> 0.031 MCRHNB + 0.551 PROPNN + 0.418 ITHN + 0.551 GLYC + 0.031 CH2O + 0... etc.', & ! index 629
+     '    IDHNDOO1 + NO --> POx + 0.065 MCRHNB + 0.935 PROPNN + 0.935 GLYC + 0.065 CH2O + NO2 + HO2       ' /) ! index up to 630
   CHARACTER(LEN=100), PARAMETER, DIMENSION(30) :: EQN_NAMES_21 = (/ &
-     '          IHPNDOO --> ITCN + OH                                                                     ', & ! index 631
-     '          IHPNBOO --> 0.5 ITCN + 0.5 ITHN + OH                                                      ', & ! index 632
-     '    IHPNBOO + HO2 --> 0.249 HPETHNL + 0.06 MCRHNB + 0.009 ATOOH + 0.589 PROPNN + 0.051 ETHLN... etc.', & ! index 633
-     '    IHPNDOO + HO2 --> 0.471 HPETHNL + 0.073 MCRHNB + 0.054 ATOOH + 0.471 PROPNN + 0.054 ETHL... etc.', & ! index 634
-     '     IHPNBOO + NO --> POx + 0.303 HPETHNL + 0.17 MCRHNB + 0.013 ATOOH + 0.687 PROPNN + 0.064... etc.', & ! index 635
-     '     IHPNBOO + NO --> POx + IDN                                                                     ', & ! index 636
-     '     IHPNDOO + NO --> POx + 0.59 HPETHNL + 0.291 MCRHNB + 0.07 ATOOH + 0.59 PROPNN + 0.07 ET... etc.', & ! index 637
-     '     IHPNDOO + NO --> POx + IDN                                                                     ', & ! index 638
-     '         ICN + OH --> ICHE + NO2                                                                    ', & ! index 639
-     '         ICN + OH --> 0.539 PCO + 0.461 ICNOO + 0.378 MCRHNB + 0.161 MVKN + 0.539 CO + 0.295... etc.', & ! index 640
-     '       ICNOO + NO --> 0.429 CO2 + POx + 0.33 PCO + 0.67 ICNOO + 0.231 PROPNN + 0.099 ETHLN +... etc.', & ! index 641
-     '      ICNOO + HO2 --> 0.429 CO2 + 0.33 PCO + 0.67 ICNOO + 0.231 PROPNN + 0.099 ETHLN + 0.33 ... etc.', & ! index 642
-     '         IDN + OH --> 0.435 IDNOO + 0.565 ITHN + 0.565 NO2                                          ', & ! index 643
-     '       IDNOO + NO --> POx + PROPNN + 0.89 ETHLN + 0.11 GLYC + 0.89 HO2 + 1.11 NO2                   ', & ! index 644
-     '      IDNOO + HO2 --> 0.82 PROPNN + 0.73 ETHLN + 0.18 IDN + 0.09 GLYC + 0.73 HO2 + 0.09 NO2 ... etc.', & ! index 645
-     '         MVK + OH --> MVKOHOO                                                                       ', & ! index 646
-     '         MVK + O3 --> LOx + 0.28 PCO + 0.045 PH2O2 + 0.075 PYAC + 0.045 H2O2 + 0.545 MGLY + ... etc.', & ! index 647
-     '        MACR + OH --> 0.036 PCO + 0.036 ATOOH + 0.964 MCROHOO + 0.036 CO + 0.036 HO2                ', & ! index 648
-     '        MACR + OH --> MACR1OO                                                                       ', & ! index 649
-     '        MACR + O3 --> LOx + 0.12 PCO + 0.88 MGLY + 0.88 CH2OO + 0.12 MCO3 + 0.12 CH2O + 0.12... etc.', & ! index 650
-     '       MACR + NO3 --> LOx + 0.68 PCO + 0.68 PROPNN + 0.32 MACR1OO + 0.32 HNO3 + 0.68 CO + 0.68 OH   ', & ! index 651
-     '        MVKN + OH --> 0.69 POx + 0.241 PYAC + 0.29 MVKHCB + 0.449 HCOOH + 0.449 MGLY + 0.04 ... etc.', & ! index 652
-     '       MVKHP + OH --> 0.53 MVKHC + 0.47 MVKHCB + OH                                                 ', & ! index 653
-     '       MCRHP + OH --> 0.23 CO2 + 0.77 PCO + 0.23 ATOOH + 0.77 HAC + 0.77 CO + OH                    ', & ! index 654
-     '       MCRHN + OH --> MACRNO2                                                                       ', & ! index 655
-     '      MCRHNB + OH --> 0.75 CO2 + 0.25 PCO + PROPNN + 0.25 CO + OH                                   ', & ! index 656
-     '      C4HVP1 + NO --> POx + MVKOHOO + NO2                                                           ', & ! index 657
-     '     C4HVP1 + HO2 --> MVKOHOO + OH                                                                  ', & ! index 658
-     '     C4HVP1 + NO2 --> MVKN                                                                          ', & ! index 659
-     '      C4HVP2 + NO --> POx + MCROHOO + NO2                                                           ' /) ! index up to 660
+     '    IDHNDOO1 + NO --> POx + IDN                                                                     ', & ! index 631
+     '   IDHNDOO2 + HO2 --> 0.441 ETHLN + 0.065 MVKN + 0.494 ITHN + 0.441 HAC + 0.065 CH2O + 0.506... etc.', & ! index 632
+     '    IDHNDOO2 + NO --> POx + 0.858 ETHLN + 0.142 MVKN + 0.858 HAC + 0.142 CH2O + NO2 + HO2           ', & ! index 633
+     '    IDHNDOO2 + NO --> POx + IDN                                                                     ', & ! index 634
+     '    IDHNBOO + HO2 --> 0.094 MCRHNB + 0.242 PROPNN + 0.033 ETHLN + 0.01 MVKN + 0.621 ITHN + 0... etc.', & ! index 635
+     '     IDHNBOO + NO --> POx + 0.355 MCRHNB + 0.546 PROPNN + 0.071 ETHLN + 0.028 MVKN + 0.546 G... etc.', & ! index 636
+     '     IDHNBOO + NO --> POx + IDN                                                                     ', & ! index 637
+     '       ISOP + NO3 --> LISOPNO3 + LOx + 0.535 INO2D + 0.465 INO2B                                    ', & ! index 638
+     '      INO2B + HO2 --> 0.473 INPB + 0.048 MACR + 0.479 MVK + 0.527 CH2O + 0.527 NO2 + 0.527 OH       ', & ! index 639
+     '      INO2D + HO2 --> INPD                                                                          ', & ! index 640
+     '          2 INO2B --> 0.07 INPB + 0.07 ICN + 0.123 MACR + 1.737 MVK + 1.86 CH2O + 1.86 NO2          ', & ! index 641
+     '    INO2D + INO2B --> 0.474 INA + 0.399 INPB + 0.032 IHN1 + 0.532 ICN + 0.019 MACR + 0.544 M... etc.', & ! index 642
+     '          2 INO2D --> 0.34 INA + 0.127 IHN4 + 0.671 IHN1 + 0.862 ICN + 0.064 HO2                    ', & ! index 643
+     '      INO2D + MO2 --> 0.244 INA + 0.057 IHN4 + 0.298 IHN1 + 0.355 MOH + 0.401 ICN + 0.645 CH... etc.', & ! index 644
+     '      INO2B + MO2 --> 0.355 INPB + 0.034 MOH + 0.034 ICN + 0.028 MACR + 0.583 MVK + 1.577 CH... etc.', & ! index 645
+     '     INO2B + MCO3 --> CO2 + 0.097 MACR + 0.903 MVK + CH2O + MO2 + NO2                               ', & ! index 646
+     '     INO2D + MCO3 --> CO2 + 0.841 INA + 0.159 ICN + MO2 + 0.159 HO2                                 ', & ! index 647
+     '      INO2B + NO3 --> LOx + 0.097 MACR + 0.903 MVK + CH2O + 2 NO2                                   ', & ! index 648
+     '      INO2D + NO3 --> LOx + 0.841 INA + 0.159 ICN + NO2 + 0.159 HO2                                 ', & ! index 649
+     '       INO2B + NO --> POx + 0.096 MACR + 0.904 MVK + CH2O + 2 NO2                                   ', & ! index 650
+     '       INO2B + NO --> POx + IDN                                                                     ', & ! index 651
+     '       INO2D + NO --> POx + 0.841 INA + 0.159 ICN + NO2 + 0.159 HO2                                 ', & ! index 652
+     '       INO2D + NO --> POx + IDN                                                                     ', & ! index 653
+     '         INA + O2 --> ICN + HO2                                                                     ', & ! index 654
+     '              INA --> IDHNBOO                                                                       ', & ! index 655
+     '        INPB + OH --> 0.67 IHPNBOO + 0.33 IDHNBOO                                                   ', & ! index 656
+     '        INPD + OH --> IHPNDOO                                                                       ', & ! index 657
+     '        INPB + OH --> ITHN + OH                                                                     ', & ! index 658
+     '        INPD + OH --> ITHN + OH                                                                     ', & ! index 659
+     '        INPD + OH --> ICHE + NO2                                                                    ' /) ! index up to 660
   CHARACTER(LEN=100), PARAMETER, DIMENSION(30) :: EQN_NAMES_22 = (/ &
-     '     C4HVP2 + HO2 --> MCROHOO + OH                                                                  ', & ! index 661
-     '     C4HVP2 + NO2 --> MCRHN                                                                         ', & ! index 662
-     '     MCRENOL + OH --> 0.097 CO2 + 0.75 PCO + 0.653 PYAC + 0.063 MVKHCB + 0.187 HCOOH + 0.187... etc.', & ! index 663
-     '       MVKPC + OH --> PCO + MGLY + CO + OH                                                          ', & ! index 664
-     '       MVKDH + OH --> 0.6 MVKHC + 0.4 MVKHCB + HO2                                                  ', & ! index 665
-     '      MVKHCB + OH --> PCO + MGLY + CO + OH                                                          ', & ! index 666
-     '       MVKHC + OH --> 2 PCO + MCO3 + 2 CO + HO2                                                     ', & ! index 667
-     '       MCRDH + OH --> 0.84 PCO + 0.16 MVKHCB + 0.84 HAC + 0.84 CO + HO2                             ', & ! index 668
-     '    MVKOHOO + HO2 --> 0.255 MVKHC + 0.335 MVKHP + 0.05 MGLY + 0.36 GLYC + 0.36 MCO3 + 0.05 C... etc.', & ! index 669
-     '     MVKOHOO + NO --> POx + 0.242 MGLY + 0.758 GLYC + 0.758 MCO3 + 0.242 CH2O + 0.242 HO2 + NO2     ', & ! index 670
-     '     MVKOHOO + NO --> POx + MVKN                                                                    ', & ! index 671
-     '    MCROHOO + HO2 --> 0.507 PCO + 0.41 MCRHP + 0.083 MGLY + 0.507 HAC + 0.083 CH2O + 0.507 C... etc.', & ! index 672
-     '    MACR1OO + HO2 --> 0.5 CO2 + 0.13 POx + 0.325 PCO + 0.5 MACR1OOH + 0.175 MCO3 + 0.5 CH2O ... etc.', & ! index 673
-     '    MACR1OOH + OH --> 0.41 CO2 + 0.488 PCO + 0.098 HMML + 0.165 MACR1OO + 0.488 HAC + 0.087 ... etc.', & ! index 674
-     '          MCROHOO --> PCO + HAC + CO + OH                                                           ', & ! index 675
-     '     MCROHOO + NO --> POx + 0.86 PCO + 0.14 MGLY + 0.86 HAC + 0.14 CH2O + 0.86 CO + 0.86 HO2 + NO2  ', & ! index 676
-     '     MCROHOO + NO --> POx + MCRHN                                                                   ', & ! index 677
-     '     MACR1OO + NO --> CO2 + POx + 0.65 PCO + 0.35 MCO3 + CH2O + 0.65 MO2 + 0.65 CO + NO2            ', & ! index 678
-     '    MACR1OO + NO2 --> MPAN                                                                          ', & ! index 679
-     '    MACRNO2 + HO2 --> 0.5 CO2 + 0.13 POx + 0.13 MCRHNB + 0.37 MCRHN + 0.5 HAC + 0.5 NO2 + 0.... etc.', & ! index 680
-     '     MACRNO2 + NO --> CO2 + POx + HAC + 2 NO2                                                       ', & ! index 681
-     '    MACRNO2 + NO2 --> MPAN + NO2                                                                    ', & ! index 682
-     '    MACRNO2 + NO3 --> CO2 + LOx + HAC + 2 NO2                                                       ', & ! index 683
-     '    MACRNO2 + MO2 --> 0.7 CO2 + 0.3 MCRHNB + 0.7 HAC + CH2O + 0.7 HO2 + 0.7 NO2                     ', & ! index 684
-     '             MPAN --> MACR1OO + NO2                                                                 ', & ! index 685
-     '        MPAN + OH --> POx + 0.25 PCO + 0.75 HMML + 0.25 HAC + 0.25 CO + NO3                         ', & ! index 686
-     '        HMML + OH --> PCO + 0.3 HCOOH + 0.7 MGLY + 0.3 MCO3 + CO + 0.7 OH                           ', & ! index 687
-     '       ICPDH + OH --> PCO + 0.35 MVKDH + 0.15 MCRDH + 0.5 MCRHP + CO + 0.5 HO2 + 0.5 OH             ', & ! index 688
-     '       IDCHP + OH --> 0.888 PCO + 0.444 MVKPC + 0.318 MVKHC + 0.126 MVKHCB + 0.032 IEPOXBOO ... etc.', & ! index 689
-     '       IDHDP + OH --> 0.667 IDHPE + 0.333 ICPDH + OH                                                ' /) ! index up to 690
+     '        INPB + OH --> INO2B                                                                         ', & ! index 661
+     '        INPD + OH --> INO2D                                                                         ', & ! index 662
+     '        INPD + OH --> ICN + OH                                                                      ', & ! index 663
+     '          IHPNDOO --> ITCN + OH                                                                     ', & ! index 664
+     '          IHPNBOO --> 0.5 ITCN + 0.5 ITHN + OH                                                      ', & ! index 665
+     '    IHPNBOO + HO2 --> 0.249 HPETHNL + 0.06 MCRHNB + 0.009 ATOOH + 0.589 PROPNN + 0.051 ETHLN... etc.', & ! index 666
+     '    IHPNDOO + HO2 --> 0.471 HPETHNL + 0.073 MCRHNB + 0.054 ATOOH + 0.471 PROPNN + 0.054 ETHL... etc.', & ! index 667
+     '     IHPNBOO + NO --> POx + 0.303 HPETHNL + 0.17 MCRHNB + 0.013 ATOOH + 0.687 PROPNN + 0.064... etc.', & ! index 668
+     '     IHPNBOO + NO --> POx + IDN                                                                     ', & ! index 669
+     '     IHPNDOO + NO --> POx + 0.59 HPETHNL + 0.291 MCRHNB + 0.07 ATOOH + 0.59 PROPNN + 0.07 ET... etc.', & ! index 670
+     '     IHPNDOO + NO --> POx + IDN                                                                     ', & ! index 671
+     '         ICN + OH --> ICHE + NO2                                                                    ', & ! index 672
+     '         ICN + OH --> 0.539 PCO + 0.461 ICNOO + 0.378 MCRHNB + 0.161 MVKN + 0.539 CO + 0.295... etc.', & ! index 673
+     '       ICNOO + NO --> 0.429 CO2 + POx + 0.33 PCO + 0.67 ICNOO + 0.231 PROPNN + 0.099 ETHLN +... etc.', & ! index 674
+     '      ICNOO + HO2 --> 0.429 CO2 + 0.33 PCO + 0.67 ICNOO + 0.231 PROPNN + 0.099 ETHLN + 0.33 ... etc.', & ! index 675
+     '         IDN + OH --> 0.435 IDNOO + 0.565 ITHN + 0.565 NO2                                          ', & ! index 676
+     '       IDNOO + NO --> POx + PROPNN + 0.89 ETHLN + 0.11 GLYC + 1.11 NO2 + 0.89 HO2                   ', & ! index 677
+     '      IDNOO + HO2 --> 0.82 PROPNN + 0.73 ETHLN + 0.18 IDN + 0.09 GLYC + 0.09 NO2 + 0.73 HO2 ... etc.', & ! index 678
+     '         MVK + OH --> MVKOHOO                                                                       ', & ! index 679
+     '         MVK + O3 --> LOx + 0.28 PCO + 0.045 PH2O2 + 0.075 PYAC + 0.045 H2O2 + 0.545 MGLY + ... etc.', & ! index 680
+     '        MACR + OH --> 0.036 PCO + 0.036 ATOOH + 0.964 MCROHOO + 0.036 CO + 0.036 HO2                ', & ! index 681
+     '        MACR + OH --> MACR1OO                                                                       ', & ! index 682
+     '        MACR + O3 --> LOx + 0.12 PCO + 0.88 MGLY + 0.88 CH2OO + 0.12 MCO3 + 0.12 CH2O + 0.12... etc.', & ! index 683
+     '       MACR + NO3 --> LOx + 0.68 PCO + 0.68 PROPNN + 0.32 MACR1OO + 0.32 HNO3 + 0.68 CO + 0.68 OH   ', & ! index 684
+     '        MVKN + OH --> 0.69 POx + 0.241 PYAC + 0.29 MVKHCB + 0.449 HCOOH + 0.449 MGLY + 0.04 ... etc.', & ! index 685
+     '       MVKHP + OH --> 0.53 MVKHC + 0.47 MVKHCB + OH                                                 ', & ! index 686
+     '       MCRHP + OH --> 0.23 CO2 + 0.77 PCO + 0.23 ATOOH + 0.77 HAC + 0.77 CO + OH                    ', & ! index 687
+     '       MCRHN + OH --> MACRNO2                                                                       ', & ! index 688
+     '      MCRHNB + OH --> 0.75 CO2 + 0.25 PCO + PROPNN + 0.25 CO + OH                                   ', & ! index 689
+     '      C4HVP1 + NO --> POx + MVKOHOO + NO2                                                           ' /) ! index up to 690
   CHARACTER(LEN=100), PARAMETER, DIMENSION(30) :: EQN_NAMES_23 = (/ &
-     '       IDHPE + OH --> CO2 + 0.429 MVKHP + 0.571 MCRHP + OH                                          ', & ! index 691
-     '        ITCN + OH --> PCO + 0.75 MVKHP + 0.25 MCRHP + CO + NO2                                      ', & ! index 692
-     '        ITHN + OH --> 0.041 ICNOO + 0.022 MCRENOL + 0.9 ITCN + 0.037 IDHNBOO + 0.022 CH2O + ... etc.', & ! index 693
-     '      ETHLN + NO3 --> LOx + MCO3 + HNO3 + NO2                                                       ', & ! index 694
-     '        PYAC + OH --> CO2 + MCO3                                                                    ', & ! index 695
-     '        HMHP + OH --> 0.5 HCOOH + 0.5 CH2O + 0.5 HO2 + 0.5 OH                                       ', & ! index 696
-     '       MCO3 + HO2 --> 0.5 CO2 + 0.13 POx + 0.37 MAP + 0.13 ACTA + 0.5 MO2 + 0.13 O3 + 0.5 OH        ', & ! index 697
-     '     HPETHNL + OH --> PCO + CH2O + CO + OH                                                          ', & ! index 698
-     '     HPETHNL + OH --> GLYX + OH                                                                     ', & ! index 699
-     '         NAP + OH --> NRO2 + OH                                                                     ', & ! index 700
-     '       NRO2 + HO2 --> LNRO2H + HO2                                                                  ', & ! index 701
-     '        NRO2 + NO --> LNRO2N + NO                                                                   ', & ! index 702
-     '       RCOOH + OH --> CO2 + ETO2 + H2O                                                              ', & ! index 703
-     '        STYR + OH --> 0.3 ZRO2 + 0.7 BALD + 0.7 AROMRO2 + CH2O + 0.7 HO2                            ', & ! index 704
-     '       STYR + NO3 --> LOx + BALD + AROMRO2 + CH2O + NO2                                             ', & ! index 705
-     '        STYR + O3 --> LOx + 0.18 PCO + 0.1 BENZ + 0.62 BALD + 0.28 BENZO2 + 0.5 CH2OO + 0.5 ... etc.', & ! index 706
-     '         EBZ + OH --> 0.18 CSL + 0.07 ZRO2 + 0.4 AROMP5 + 0.8 AROMP4 + 0.813 AROMRO2 + 0.25 ... etc.', & ! index 707
-     '        EBZ + NO3 --> LOx + BALD + AROMRO2 + CH2O + HNO3                                            ', & ! index 708
-     '         TMB + OH --> 0.12 PCO + 0.15 TLFUONE + 0.03 CSL + 0.5 RCOOH + 0.05 ZRO2 + 0.6 AROMP... etc.', & ! index 709
-     '        TMB + NO3 --> LOx + 0.4 AROMP5 + BALD + AROMRO2 + HNO3                                      ', & ! index 710
-     '        ZRO2 + NO --> 0.89 POx + 0.11 RNO3 + 0.89 BALD + HO2 + 0.89 NO2                             ', & ! index 711
-     '       ZRO2 + HO2 --> BALD + OH                                                                     ', & ! index 712
-     '        RNO3 + OH --> POx + BALD + HO2 + NO2                                                        ', & ! index 713
-     '        C2H4 + O3 --> LOx + CH2OO + CH2O                                                            ', & ! index 714
-     '        C2H4 + OH --> ETOO                                                                          ', & ! index 715
-     '        C2H2 + OH --> 0.364 PCO + 0.364 HCOOH + 0.636 GLYX + 0.364 CO + 0.364 HO2 + 0.636 OH        ', & ! index 716
-     '       ETOO + HO2 --> ETHP                                                                          ', & ! index 717
-     '        ETOO + NO --> 0.995 POx + 0.005 ETHN + 0.995 ETO + 0.995 NO2                                ', & ! index 718
-     '       ETOO + NO3 --> LOx + ETO + NO2                                                               ', & ! index 719
-     '       ETOO + MO2 --> 0.6 ETO + 0.2 ETHP + 0.2 MOH + 0.2 GLYC + 0.8 CH2O + 0.6 HO2                  ' /) ! index up to 720
+     '     C4HVP1 + HO2 --> MVKOHOO + OH                                                                  ', & ! index 691
+     '     C4HVP1 + NO2 --> MVKN                                                                          ', & ! index 692
+     '      C4HVP2 + NO --> POx + MCROHOO + NO2                                                           ', & ! index 693
+     '     C4HVP2 + HO2 --> MCROHOO + OH                                                                  ', & ! index 694
+     '     C4HVP2 + NO2 --> MCRHN                                                                         ', & ! index 695
+     '     MCRENOL + OH --> 0.097 CO2 + 0.75 PCO + 0.653 PYAC + 0.063 MVKHCB + 0.187 HCOOH + 0.187... etc.', & ! index 696
+     '       MVKPC + OH --> PCO + MGLY + CO + OH                                                          ', & ! index 697
+     '       MVKDH + OH --> 0.6 MVKHC + 0.4 MVKHCB + HO2                                                  ', & ! index 698
+     '      MVKHCB + OH --> PCO + MGLY + CO + OH                                                          ', & ! index 699
+     '       MVKHC + OH --> 2 PCO + MCO3 + 2 CO + HO2                                                     ', & ! index 700
+     '       MCRDH + OH --> 0.84 PCO + 0.16 MVKHCB + 0.84 HAC + 0.84 CO + HO2                             ', & ! index 701
+     '    MVKOHOO + HO2 --> 0.255 MVKHC + 0.335 MVKHP + 0.05 MGLY + 0.36 GLYC + 0.36 MCO3 + 0.05 C... etc.', & ! index 702
+     '     MVKOHOO + NO --> POx + 0.242 MGLY + 0.758 GLYC + 0.758 MCO3 + 0.242 CH2O + NO2 + 0.242 HO2     ', & ! index 703
+     '     MVKOHOO + NO --> POx + MVKN                                                                    ', & ! index 704
+     '    MCROHOO + HO2 --> 0.507 PCO + 0.41 MCRHP + 0.083 MGLY + 0.507 HAC + 0.083 CH2O + 0.507 C... etc.', & ! index 705
+     '    MACR1OO + HO2 --> 0.5 CO2 + 0.13 POx + 0.325 PCO + 0.5 MACR1OOH + 0.175 MCO3 + 0.5 CH2O ... etc.', & ! index 706
+     '    MACR1OOH + OH --> 0.41 CO2 + 0.488 PCO + 0.098 HMML + 0.165 MACR1OO + 0.488 HAC + 0.087 ... etc.', & ! index 707
+     '          MCROHOO --> PCO + HAC + CO + OH                                                           ', & ! index 708
+     '     MCROHOO + NO --> POx + 0.86 PCO + 0.14 MGLY + 0.86 HAC + 0.14 CH2O + 0.86 CO + NO2 + 0.86 HO2  ', & ! index 709
+     '     MCROHOO + NO --> POx + MCRHN                                                                   ', & ! index 710
+     '     MACR1OO + NO --> CO2 + POx + 0.65 PCO + 0.35 MCO3 + CH2O + 0.65 MO2 + 0.65 CO + NO2            ', & ! index 711
+     '    MACR1OO + NO2 --> MPAN                                                                          ', & ! index 712
+     '    MACRNO2 + HO2 --> 0.5 CO2 + 0.13 POx + 0.13 MCRHNB + 0.37 MCRHN + 0.5 HAC + 0.5 NO2 + 0.... etc.', & ! index 713
+     '     MACRNO2 + NO --> CO2 + POx + HAC + 2 NO2                                                       ', & ! index 714
+     '    MACRNO2 + NO2 --> MPAN + NO2                                                                    ', & ! index 715
+     '    MACRNO2 + NO3 --> CO2 + LOx + HAC + 2 NO2                                                       ', & ! index 716
+     '    MACRNO2 + MO2 --> 0.7 CO2 + 0.3 MCRHNB + 0.7 HAC + CH2O + 0.7 NO2 + 0.7 HO2                     ', & ! index 717
+     '             MPAN --> MACR1OO + NO2                                                                 ', & ! index 718
+     '        MPAN + OH --> POx + 0.25 PCO + 0.75 HMML + 0.25 HAC + 0.25 CO + NO3                         ', & ! index 719
+     '        HMML + OH --> PCO + 0.3 HCOOH + 0.7 MGLY + 0.3 MCO3 + CO + 0.7 OH                           ' /) ! index up to 720
   CHARACTER(LEN=100), PARAMETER, DIMENSION(30) :: EQN_NAMES_24 = (/ &
-     '              ETO --> 2 CH2O + HO2                                                                  ', & ! index 721
-     '         ETO + O2 --> GLYC + HO2                                                                    ', & ! index 722
-     '        ETHN + OH --> POx + GLYC + NO2                                                              ', & ! index 723
-     '        ETHP + OH --> ETOO                                                                          ', & ! index 724
-     '        ETHP + OH --> GLYC + OH                                                                     ', & ! index 725
-     '        BENZ + OH --> BRO2 + 0.2 PCO + 0.54 PHEN + 0.55 AROMP4 + 0.46 AROMRO2 + 0.18 GLYX + ... etc.', & ! index 726
-     '        TOLU + OH --> TRO2 + 0.27 PCO + 0.19 CSL + 0.3 AROMP5 + 0.06 BALD + 0.68 AROMP4 + 0.... etc.', & ! index 727
-     '        XYLE + OH --> XRO2 + 0.3 PCO + 0.15 CSL + 0.45 RCOOH + 0.56 AROMP5 + 0.06 BALD + 0.2... etc.', & ! index 728
-     '    AROMRO2 + HO2 --> HO2 + OH                                                                      ', & ! index 729
-     '     AROMRO2 + NO --> POx + HO2 + NO2                                                               ', & ! index 730
-     '    AROMRO2 + NO3 --> LOx + HO2 + NO2                                                               ', & ! index 731
-     '    AROMRO2 + MO2 --> CH2O + 2 HO2                                                                  ', & ! index 732
-     '   AROMRO2 + MCO3 --> CO2 + MO2 + HO2                                                               ', & ! index 733
-     '     TLFUONE + OH --> TLFUO2                                                                        ', & ! index 734
-     '      TLFUO2 + NO --> POx + AROMCHO + HO2 + NO2                                                     ', & ! index 735
-     '     TLFUO2 + HO2 --> AROMCHO                                                                       ', & ! index 736
-     '     AROMCHO + OH --> AROMCO3                                                                       ', & ! index 737
-     '     AROMCO3 + NO --> 2 CO2 + POx + RCO3 + NO2                                                      ', & ! index 738
-     '    AROMCO3 + HO2 --> 0.44 CO2 + 0.15 POx + 0.41 RP + 0.15 RCOOH + 0.44 RCO3 + 0.15 O3 + 0.44 OH    ', & ! index 739
-     '    AROMCO3 + NO2 --> LOx + AROMPN                                                                  ', & ! index 740
-     '           AROMPN --> POx + AROMCO3 + NO2                                                           ', & ! index 741
-     '      AROMPN + OH --> POx + 2 PCO + MCO3 + CH2O + 2 CO + NO2                                        ', & ! index 742
-     '        PHEN + OH --> 0.8 MCT + 0.06 BENZO + 0.18 AROMP4 + 0.14 AROMRO2 + 0.06 GLYX + 0.8 HO2       ', & ! index 743
-     '       PHEN + NO3 --> 1.258 LOx + 0.742 BENZO + 0.258 NPHEN + 0.742 HNO3                            ', & ! index 744
-     '         CSL + OH --> 0.44 AROMP5 + 0.727 MCT + 0.073 BENZO + 0.2 AROMRO2 + 0.727 HO2               ', & ! index 745
-     '        CSL + NO3 --> 1.5 LOx + 0.44 AROMP5 + 0.3 BENZO + 0.2 AROMRO2 + 0.5 NPHEN + 0.5 HNO3        ', & ! index 746
-     '         MCT + OH --> 0.3 BENZO + 1.05 AROMP4 + 0.7 AROMRO2                                         ', & ! index 747
-     '         MCT + O3 --> LOx + AROMP4 + GLYC + HO2 + OH                                                ', & ! index 748
-     '        MCT + NO3 --> 1.5 LOx + 0.3 BENZO + 0.3 AROMP4 + 0.2 AROMRO2 + 0.5 NPHEN + 0.5 HNO3         ', & ! index 749
-     '        BALD + OH --> BZCO3                                                                         ' /) ! index up to 750
+     '       ICPDH + OH --> PCO + 0.35 MVKDH + 0.15 MCRDH + 0.5 MCRHP + CO + 0.5 HO2 + 0.5 OH             ', & ! index 721
+     '       IDCHP + OH --> 0.888 PCO + 0.444 MVKPC + 0.318 MVKHC + 0.126 MVKHCB + 0.08 IEPOXAOO +... etc.', & ! index 722
+     '       IDHDP + OH --> 0.667 IDHPE + 0.333 ICPDH + OH                                                ', & ! index 723
+     '       IDHPE + OH --> CO2 + 0.429 MVKHP + 0.571 MCRHP + OH                                          ', & ! index 724
+     '        ITCN + OH --> PCO + 0.75 MVKHP + 0.25 MCRHP + CO + NO2                                      ', & ! index 725
+     '        ITHN + OH --> 0.041 ICNOO + 0.022 MCRENOL + 0.9 ITCN + 0.037 IDHNBOO + 0.022 CH2O + ... etc.', & ! index 726
+     '      ETHLN + NO3 --> LOx + MCO3 + HNO3 + NO2                                                       ', & ! index 727
+     '        PYAC + OH --> CO2 + MCO3                                                                    ', & ! index 728
+     '        HMHP + OH --> 0.5 HCOOH + 0.5 CH2O + 0.5 HO2 + 0.5 OH                                       ', & ! index 729
+     '       MCO3 + HO2 --> 0.5 CO2 + 0.13 POx + 0.37 MAP + 0.13 ACTA + 0.5 MO2 + 0.13 O3 + 0.5 OH        ', & ! index 730
+     '     HPETHNL + OH --> PCO + CH2O + CO + OH                                                          ', & ! index 731
+     '     HPETHNL + OH --> GLYX + OH                                                                     ', & ! index 732
+     '         NAP + OH --> NRO2 + OH                                                                     ', & ! index 733
+     '       NRO2 + HO2 --> LNRO2H + HO2                                                                  ', & ! index 734
+     '        NRO2 + NO --> LNRO2N + NO                                                                   ', & ! index 735
+     '       RCOOH + OH --> CO2 + ETO2 + H2O                                                              ', & ! index 736
+     '        STYR + OH --> 0.3 ZRO2 + 0.7 BALD + 0.7 AROMRO2 + CH2O + 0.7 HO2                            ', & ! index 737
+     '       STYR + NO3 --> LOx + BALD + AROMRO2 + CH2O + NO2                                             ', & ! index 738
+     '        STYR + O3 --> LOx + 0.18 PCO + 0.1 BENZ + 0.62 BALD + 0.28 BENZO2 + 0.5 CH2OO + 0.5 ... etc.', & ! index 739
+     '         EBZ + OH --> 0.18 CSL + 0.07 ZRO2 + 0.4 AROMP5 + 0.8 AROMP4 + 0.813 AROMRO2 + 0.25 ... etc.', & ! index 740
+     '        EBZ + NO3 --> LOx + BALD + AROMRO2 + CH2O + HNO3                                            ', & ! index 741
+     '         TMB + OH --> 0.12 PCO + 0.15 TLFUONE + 0.03 CSL + 0.5 RCOOH + 0.05 ZRO2 + 0.6 AROMP... etc.', & ! index 742
+     '        TMB + NO3 --> LOx + 0.4 AROMP5 + BALD + AROMRO2 + HNO3                                      ', & ! index 743
+     '        ZRO2 + NO --> 0.89 POx + 0.11 RNO3 + 0.89 BALD + 0.89 NO2 + HO2                             ', & ! index 744
+     '       ZRO2 + HO2 --> BALD + OH                                                                     ', & ! index 745
+     '        RNO3 + OH --> POx + BALD + NO2 + HO2                                                        ', & ! index 746
+     '        C2H4 + O3 --> LOx + CH2OO + CH2O                                                            ', & ! index 747
+     '        C2H4 + OH --> ETOO                                                                          ', & ! index 748
+     '        C2H2 + OH --> 0.364 PCO + 0.364 HCOOH + 0.636 GLYX + 0.364 CO + 0.364 HO2 + 0.636 OH        ', & ! index 749
+     '       ETOO + HO2 --> ETHP                                                                          ' /) ! index up to 750
   CHARACTER(LEN=100), PARAMETER, DIMENSION(30) :: EQN_NAMES_25 = (/ &
-     '       BALD + NO3 --> LOx + BZCO3 + HNO3                                                            ', & ! index 751
-     '      BZCO3 + HO2 --> 0.35 CO2 + 0.15 POx + 0.65 BZCO3H + 0.15 BENZP + 0.2 BENZO2 + 0.15 O3 + 0.2 OH', & ! index 752
-     '       BZCO3 + NO --> CO2 + POx + BENZO2 + NO2                                                      ', & ! index 753
-     '      BZCO3 + NO2 --> LOx + BZPAN                                                                   ', & ! index 754
-     '      BZCO3H + OH --> BZCO3                                                                         ', & ! index 755
-     '            BZPAN --> POx + BZCO3 + NO2                                                             ', & ! index 756
-     '       BZPAN + OH --> CO2 + POx + BENZP + NO2                                                       ', & ! index 757
-     '     BENZO2 + NO2 --> POx + BENZO + NO3                                                             ', & ! index 758
-     '      BENZO2 + NO --> POx + BENZO + NO2                                                             ', & ! index 759
-     '     BENZO2 + NO3 --> LOx + BENZO + NO2                                                             ', & ! index 760
-     '     BENZO2 + HO2 --> BENZP                                                                         ', & ! index 761
-     '       BENZP + OH --> BENZO2                                                                        ', & ! index 762
-     '       BENZO + O3 --> LOx + BENZO2                                                                  ', & ! index 763
-     '      BENZO + NO2 --> LOx + NPHEN                                                                   ', & ! index 764
-     '       NPHEN + OH --> POx + 0.15 PCO + 0.9 AROMP4 + 0.5 R4N1 + 0.15 CO + 0.5 NO2                    ', & ! index 765
-     '      NPHEN + NO3 --> 0.15 PCO + 0.9 AROMP4 + 0.5 R4N1 + 0.5 HNO3 + 0.15 CO + NO2                   ', & ! index 766
-     '     BENZO2 + MO2 --> BENZO + CH2O + HO2                                                            ', & ! index 767
-     '      BZCO3 + MO2 --> CO2 + BENZO2 + CH2O + HO2                                                     ', & ! index 768
-     '      AROMP4 + OH --> 0.26 PCO + 0.43 RCOOH + 0.26 HCOOH + 0.6 GLYX + 0.33 RCO3 + 0.26 CO + ... etc.', & ! index 769
-     '      AROMP4 + O3 --> LOx + 0.5 PCO + 0.5 HCOOH + 0.6 GLYX + 0.9 GLYC + 0.5 CO + 0.1 HO2 + 0.1 OH   ', & ! index 770
-     '           AROMP4 --> 0.2 GLYX + 1.2 RCHO + 0.2 HO2                                                 ', & ! index 771
-     '      AROMP5 + OH --> 0.25 PCO + 0.52 RCOOH + 0.1 HCOOH + 0.15 ACTA + 0.6 MGLY + 0.33 RCO3 +... etc.', & ! index 772
-     '      AROMP5 + O3 --> LOx + 0.5 PCO + 0.2 HCOOH + 0.3 ACTA + 0.6 MGLY + 0.95 GLYC + 0.5 CO +... etc.', & ! index 773
-     '           AROMP5 --> 0.05 PCO + 0.2 MGLY + 1.15 RCHO + 0.2 ALK4O2 + 0.05 CO + 0.2 HO2              ', & ! index 774
-     '       BRO2 + HO2 --> LBRO2H + HO2                                                                  ', & ! index 775
-     '        BRO2 + NO --> LBRO2N + NO                                                                   ', & ! index 776
-     '       TRO2 + HO2 --> LTRO2H + HO2                                                                  ', & ! index 777
-     '        TRO2 + NO --> LTRO2N + NO                                                                   ', & ! index 778
-     '       XRO2 + HO2 --> LXRO2H + HO2                                                                  ', & ! index 779
-     '        XRO2 + NO --> LXRO2N + NO                                                                   ' /) ! index up to 780
+     '        ETOO + NO --> 0.995 POx + 0.005 ETHN + 0.995 ETO + 0.995 NO2                                ', & ! index 751
+     '       ETOO + NO3 --> LOx + ETO + NO2                                                               ', & ! index 752
+     '       ETOO + MO2 --> 0.6 ETO + 0.2 ETHP + 0.2 MOH + 0.2 GLYC + 0.8 CH2O + 0.6 HO2                  ', & ! index 753
+     '              ETO --> 2 CH2O + HO2                                                                  ', & ! index 754
+     '         ETO + O2 --> GLYC + HO2                                                                    ', & ! index 755
+     '        ETHN + OH --> POx + GLYC + NO2                                                              ', & ! index 756
+     '        ETHP + OH --> ETOO                                                                          ', & ! index 757
+     '        ETHP + OH --> GLYC + OH                                                                     ', & ! index 758
+     '        BENZ + OH --> BRO2 + 0.2 PCO + 0.54 PHEN + 0.55 AROMP4 + 0.46 AROMRO2 + 0.18 GLYX + ... etc.', & ! index 759
+     '        TOLU + OH --> TRO2 + 0.27 PCO + 0.19 CSL + 0.3 AROMP5 + 0.06 BALD + 0.68 AROMP4 + 0.... etc.', & ! index 760
+     '        XYLE + OH --> XRO2 + 0.3 PCO + 0.15 CSL + 0.45 RCOOH + 0.56 AROMP5 + 0.06 BALD + 0.2... etc.', & ! index 761
+     '    AROMRO2 + HO2 --> HO2 + OH                                                                      ', & ! index 762
+     '     AROMRO2 + NO --> POx + NO2 + HO2                                                               ', & ! index 763
+     '    AROMRO2 + NO3 --> LOx + NO2 + HO2                                                               ', & ! index 764
+     '    AROMRO2 + MO2 --> CH2O + 2 HO2                                                                  ', & ! index 765
+     '   AROMRO2 + MCO3 --> CO2 + MO2 + HO2                                                               ', & ! index 766
+     '     TLFUONE + OH --> TLFUO2                                                                        ', & ! index 767
+     '      TLFUO2 + NO --> POx + AROMCHO + NO2 + HO2                                                     ', & ! index 768
+     '     TLFUO2 + HO2 --> AROMCHO                                                                       ', & ! index 769
+     '     AROMCHO + OH --> AROMCO3                                                                       ', & ! index 770
+     '     AROMCO3 + NO --> 2 CO2 + POx + RCO3 + NO2                                                      ', & ! index 771
+     '    AROMCO3 + HO2 --> 0.44 CO2 + 0.15 POx + 0.41 RP + 0.15 RCOOH + 0.44 RCO3 + 0.15 O3 + 0.44 OH    ', & ! index 772
+     '    AROMCO3 + NO2 --> LOx + AROMPN                                                                  ', & ! index 773
+     '           AROMPN --> POx + AROMCO3 + NO2                                                           ', & ! index 774
+     '      AROMPN + OH --> POx + 2 PCO + MCO3 + CH2O + 2 CO + NO2                                        ', & ! index 775
+     '        PHEN + OH --> 0.8 MCT + 0.06 BENZO + 0.18 AROMP4 + 0.14 AROMRO2 + 0.06 GLYX + 0.8 HO2       ', & ! index 776
+     '       PHEN + NO3 --> 1.258 LOx + 0.742 BENZO + 0.258 NPHEN + 0.742 HNO3                            ', & ! index 777
+     '         CSL + OH --> 0.44 AROMP5 + 0.727 MCT + 0.073 BENZO + 0.2 AROMRO2 + 0.727 HO2               ', & ! index 778
+     '        CSL + NO3 --> 1.5 LOx + 0.44 AROMP5 + 0.3 BENZO + 0.2 AROMRO2 + 0.5 NPHEN + 0.5 HNO3        ', & ! index 779
+     '         MCT + OH --> 0.3 BENZO + 1.05 AROMP4 + 0.7 AROMRO2                                         ' /) ! index up to 780
   CHARACTER(LEN=100), PARAMETER, DIMENSION(30) :: EQN_NAMES_26 = (/ &
-     '        MO2 + NO3 --> LOx + CH2O + HO2 + NO2                                                        ', & ! index 781
-     '        FURA + OH --> BUTDI                                                                         ', & ! index 782
-     '              HO2 --> H2O                                                                           ', & ! index 783
-     '              NO2 --> 0.5 LOx + 0.5 HNO2 + 0.5 HNO3                                                 ', & ! index 784
-     '              NO3 --> LOx + HNO3                                                                    ', & ! index 785
-     '              NO3 --> LOx + NIT                                                                     ', & ! index 786
-     '              NO3 --> LOx + NITs                                                                    ', & ! index 787
-     '       N2O5 + H2O --> LOx + 2 HNO3                                                                  ', & ! index 788
-     '       N2O5 + HCl --> LOx + ClNO2 + HNO3                                                            ', & ! index 789
-     '             N2O5 --> LOx + 2 HNO3                                                                  ', & ! index 790
-     '    N2O5 + SALACL --> LOx + ClNO2 + HNO3                                                            ', & ! index 791
-     '    N2O5 + SALCCL --> LOx + ClNO2 + HNO3                                                            ', & ! index 792
-     '      OH + SALACL --> 0.5 Cl2                                                                       ', & ! index 793
-     '      SALCCL + OH --> 0.5 Cl2                                                                       ', & ! index 794
-     '      BrNO3 + H2O --> HOBr + HNO3                                                                   ', & ! index 795
-     '      BrNO3 + HCl --> LOx + BrCl + HNO3                                                             ', & ! index 796
-     '      ClNO3 + H2O --> HOCl + HNO3                                                                   ', & ! index 797
-     '      ClNO3 + HCl --> LOx + Cl2 + HNO3                                                              ', & ! index 798
-     '      ClNO3 + HBr --> LOx + BrCl + HNO3                                                             ', & ! index 799
-     '   ClNO3 + BrSALA --> LOx + BrCl + HNO3                                                             ', & ! index 800
-     '   ClNO3 + BrSALC --> LOx + BrCl + HNO3                                                             ', & ! index 801
-     '   ClNO3 + SALACL --> LOx + Cl2 + HNO3                                                              ', & ! index 802
-     '   ClNO3 + SALCCL --> LOx + Cl2 + HNO3                                                              ', & ! index 803
-     '   ClNO2 + SALACL --> LOx + HNO2 + Cl2                                                              ', & ! index 804
-     '   ClNO2 + SALCCL --> LOx + HNO2 + Cl2                                                              ', & ! index 805
-     '      ClNO2 + HCl --> LOx + HNO2 + Cl2                                                              ', & ! index 806
-     '   ClNO2 + BrSALA --> LOx + BrCl + HNO2                                                             ', & ! index 807
-     '   ClNO2 + BrSALC --> LOx + BrCl + HNO2                                                             ', & ! index 808
-     '      ClNO2 + HBr --> LOx + BrCl + HNO2                                                             ', & ! index 809
-     '       HOCl + HCl --> LOx + Cl2 + H2O                                                               ' /) ! index up to 810
+     '         MCT + O3 --> LOx + AROMP4 + GLYC + HO2 + OH                                                ', & ! index 781
+     '        MCT + NO3 --> 1.5 LOx + 0.3 BENZO + 0.3 AROMP4 + 0.2 AROMRO2 + 0.5 NPHEN + 0.5 HNO3         ', & ! index 782
+     '        BALD + OH --> BZCO3                                                                         ', & ! index 783
+     '       BALD + NO3 --> LOx + BZCO3 + HNO3                                                            ', & ! index 784
+     '      BZCO3 + HO2 --> 0.35 CO2 + 0.15 POx + 0.65 BZCO3H + 0.15 BENZP + 0.2 BENZO2 + 0.15 O3 + 0.2 OH', & ! index 785
+     '       BZCO3 + NO --> CO2 + POx + BENZO2 + NO2                                                      ', & ! index 786
+     '      BZCO3 + NO2 --> LOx + BZPAN                                                                   ', & ! index 787
+     '      BZCO3H + OH --> BZCO3                                                                         ', & ! index 788
+     '            BZPAN --> POx + BZCO3 + NO2                                                             ', & ! index 789
+     '       BZPAN + OH --> CO2 + POx + BENZP + NO2                                                       ', & ! index 790
+     '     BENZO2 + NO2 --> POx + BENZO + NO3                                                             ', & ! index 791
+     '      BENZO2 + NO --> POx + BENZO + NO2                                                             ', & ! index 792
+     '     BENZO2 + NO3 --> LOx + BENZO + NO2                                                             ', & ! index 793
+     '     BENZO2 + HO2 --> BENZP                                                                         ', & ! index 794
+     '       BENZP + OH --> BENZO2                                                                        ', & ! index 795
+     '       BENZO + O3 --> LOx + BENZO2                                                                  ', & ! index 796
+     '      BENZO + NO2 --> LOx + NPHEN                                                                   ', & ! index 797
+     '       NPHEN + OH --> POx + 0.15 PCO + 0.9 AROMP4 + 0.5 R4N1 + 0.15 CO + 0.5 NO2                    ', & ! index 798
+     '      NPHEN + NO3 --> 0.15 PCO + 0.9 AROMP4 + 0.5 R4N1 + 0.5 HNO3 + 0.15 CO + NO2                   ', & ! index 799
+     '     BENZO2 + MO2 --> BENZO + CH2O + HO2                                                            ', & ! index 800
+     '      BZCO3 + MO2 --> CO2 + BENZO2 + CH2O + HO2                                                     ', & ! index 801
+     '      AROMP4 + OH --> 0.26 PCO + 0.43 RCOOH + 0.26 HCOOH + 0.6 GLYX + 0.33 RCO3 + 0.26 CO + ... etc.', & ! index 802
+     '      AROMP4 + O3 --> LOx + 0.5 PCO + 0.5 HCOOH + 0.6 GLYX + 0.9 GLYC + 0.5 CO + 0.1 HO2 + 0.1 OH   ', & ! index 803
+     '           AROMP4 --> 0.2 GLYX + 1.2 RCHO + 0.2 HO2                                                 ', & ! index 804
+     '      AROMP5 + OH --> 0.25 PCO + 0.52 RCOOH + 0.1 HCOOH + 0.15 ACTA + 0.6 MGLY + 0.33 RCO3 +... etc.', & ! index 805
+     '      AROMP5 + O3 --> LOx + 0.5 PCO + 0.2 HCOOH + 0.3 ACTA + 0.6 MGLY + 0.95 GLYC + 0.5 CO +... etc.', & ! index 806
+     '           AROMP5 --> 0.05 PCO + 0.2 MGLY + 1.15 RCHO + 0.2 ALK4O2 + 0.05 CO + 0.2 HO2              ', & ! index 807
+     '       BRO2 + HO2 --> LBRO2H + HO2                                                                  ', & ! index 808
+     '        BRO2 + NO --> LBRO2N + NO                                                                   ', & ! index 809
+     '       TRO2 + HO2 --> LTRO2H + HO2                                                                  ' /) ! index up to 810
   CHARACTER(LEN=100), PARAMETER, DIMENSION(30) :: EQN_NAMES_27 = (/ &
-     '       HOCl + HBr --> LOx + BrCl + H2O                                                              ', & ! index 811
-     '    HOCl + SALACL --> LOx + Cl2 + H2O                                                               ', & ! index 812
-     '    HOCl + SALCCL --> LOx + Cl2 + H2O                                                               ', & ! index 813
-     '       HOCl + SO2 --> PH2SO4 + LOx + PSO4 + SO4 + HCl                                               ', & ! index 814
-     '       HOBr + HBr --> LOx + Br2 + H2O                                                               ', & ! index 815
-     '       HOBr + HCl --> LOx + BrCl + H2O                                                              ', & ! index 816
-     '    HOBr + SALACL --> LOx + BrCl + H2O                                                              ', & ! index 817
-     '    HOBr + SALCCL --> LOx + BrCl + H2O                                                              ', & ! index 818
-     '    HOBr + BrSALA --> LOx + Br2                                                                     ', & ! index 819
-     '    HOBr + BrSALC --> LOx + Br2                                                                     ', & ! index 820
-     '       HOBr + SO2 --> PH2SO4 + LOx + PSO4 + SO4 + HBr                                               ', & ! index 821
-     '         HBr + O3 --> HOBr                                                                          ', & ! index 822
-     '      BrSALA + O3 --> HOBr                                                                          ', & ! index 823
-     '      BrSALC + O3 --> HOBr                                                                          ', & ! index 824
-     '              HBr --> BrSALA                                                                        ', & ! index 825
-     '              HBr --> BrSALC                                                                        ', & ! index 826
-     '               HI --> AERI                                                                          ', & ! index 827
-     '               HI --> ISALA                                                                         ', & ! index 828
-     '               HI --> ISALC                                                                         ', & ! index 829
-     '              HOI --> ISALA + LOx                                                                   ', & ! index 830
-     '              HOI --> ISALC + LOx                                                                   ', & ! index 831
-     '             I2O2 --> 2 AERI + 2 LOx                                                                ', & ! index 832
-     '             I2O2 --> 2 ISALA + 2 LOx                                                               ', & ! index 833
-     '             I2O2 --> 2 ISALC + 2 LOx                                                               ', & ! index 834
-     '             I2O3 --> 2 AERI + 3 LOx                                                                ', & ! index 835
-     '             I2O3 --> 2 ISALA + 3 LOx                                                               ', & ! index 836
-     '             I2O3 --> 2 ISALC + 3 LOx                                                               ', & ! index 837
-     '             I2O4 --> 2 AERI + 4 LOx                                                                ', & ! index 838
-     '             I2O4 --> 2 ISALA + 4 LOx                                                               ', & ! index 839
-     '             I2O4 --> 2 ISALC + 4 LOx                                                               ' /) ! index up to 840
+     '        TRO2 + NO --> LTRO2N + NO                                                                   ', & ! index 811
+     '       XRO2 + HO2 --> LXRO2H + HO2                                                                  ', & ! index 812
+     '        XRO2 + NO --> LXRO2N + NO                                                                   ', & ! index 813
+     '        MO2 + NO3 --> LOx + CH2O + NO2 + HO2                                                        ', & ! index 814
+     '        FURA + OH --> BUTDI                                                                         ', & ! index 815
+     '         DMS + O3 --> RXN_DMSO3_aq + LOx + DMSO + O2                                                ', & ! index 816
+     '        DMSO + OH --> RXN_DMSOOH_aq + MSIA                                                          ', & ! index 817
+     '        MSIA + OH --> RXN_MSIAOH_aq + MSA                                                           ', & ! index 818
+     '        MSIA + O3 --> RXN_MSIAO3_aq + LOx + MSA                                                     ', & ! index 819
+     '         MSA + OH --> RXN_MSAOH_aq + PSO4 + SO4                                                     ', & ! index 820
+     '            HPMTF --> RXN_HPMTF_aero + PSO4 + SO4                                                   ', & ! index 821
+     '            HPMTF --> RXN_HPMTF_cld + PSO4 + SO4                                                    ', & ! index 822
+     '              HO2 --> H2O                                                                           ', & ! index 823
+     '              NO2 --> 0.5 LOx + 0.5 HNO2 + 0.5 HNO3                                                 ', & ! index 824
+     '              NO3 --> LOx + HNO3                                                                    ', & ! index 825
+     '              NO3 --> LOx + NIT                                                                     ', & ! index 826
+     '              NO3 --> LOx + NITs                                                                    ', & ! index 827
+     '       N2O5 + H2O --> LOx + 2 HNO3                                                                  ', & ! index 828
+     '       N2O5 + HCl --> LOx + ClNO2 + HNO3                                                            ', & ! index 829
+     '             N2O5 --> LOx + 2 HNO3                                                                  ', & ! index 830
+     '    N2O5 + SALACL --> LOx + ClNO2 + HNO3                                                            ', & ! index 831
+     '    N2O5 + SALCCL --> LOx + ClNO2 + HNO3                                                            ', & ! index 832
+     '      OH + SALACL --> 0.5 Cl2                                                                       ', & ! index 833
+     '      SALCCL + OH --> 0.5 Cl2                                                                       ', & ! index 834
+     '      BrNO3 + H2O --> HOBr + HNO3                                                                   ', & ! index 835
+     '      BrNO3 + HCl --> LOx + BrCl + HNO3                                                             ', & ! index 836
+     '      ClNO3 + H2O --> HNO3 + HOCl                                                                   ', & ! index 837
+     '      ClNO3 + HCl --> LOx + Cl2 + HNO3                                                              ', & ! index 838
+     '      ClNO3 + HBr --> LOx + BrCl + HNO3                                                             ', & ! index 839
+     '   ClNO3 + BrSALA --> LOx + BrCl + HNO3                                                             ' /) ! index up to 840
   CHARACTER(LEN=100), PARAMETER, DIMENSION(30) :: EQN_NAMES_28 = (/ &
-     '             IONO --> ISALA + LOx + HNO2                                                            ', & ! index 841
-     '             IONO --> ISALC + LOx + HNO2                                                            ', & ! index 842
-     '            IONO2 --> ISALA + LOx + HNO3                                                            ', & ! index 843
-     '            IONO2 --> ISALC + LOx + HNO3                                                            ', & ! index 844
-     '      IONO2 + H2O --> HOI + HNO3                                                                    ', & ! index 845
-     '    IONO + BrSALA --> LOx + IBr + HNO2                                                              ', & ! index 846
-     '    IONO + BrSALC --> LOx + IBr + HNO2                                                              ', & ! index 847
-     '    IONO + SALACL --> LOx + ICl + HNO2                                                              ', & ! index 848
-     '    IONO + SALCCL --> LOx + ICl + HNO2                                                              ', & ! index 849
-     '   IONO2 + BrSALA --> LOx + IBr + HNO3                                                              ', & ! index 850
-     '   IONO2 + BrSALC --> LOx + IBr + HNO3                                                              ', & ! index 851
-     '   IONO2 + SALACL --> LOx + ICl + HNO3                                                              ', & ! index 852
-     '   IONO2 + SALCCL --> LOx + ICl + HNO3                                                              ', & ! index 853
-     '     HOI + BrSALA --> LOx + IBr                                                                     ', & ! index 854
-     '     HOI + BrSALC --> LOx + IBr                                                                     ', & ! index 855
-     '     HOI + SALACL --> LOx + ICl                                                                     ', & ! index 856
-     '     HOI + SALCCL --> LOx + ICl                                                                     ', & ! index 857
-     '             GLYX --> SOAGX                                                                         ', & ! index 858
-     '             MGLY --> 1.5 SOAGX                                                                     ', & ! index 859
-     '           IEPOXA --> SOAIE                                                                         ', & ! index 860
-     '           IEPOXB --> SOAIE                                                                         ', & ! index 861
-     '           IEPOXD --> SOAIE                                                                         ', & ! index 862
-     '             LVOC --> LVOCOA                                                                        ', & ! index 863
-     '             MVKN --> LOx + IONITA                                                                  ', & ! index 864
-     '             R4N2 --> LOx + IONITA                                                                  ', & ! index 865
-     '           MONITS --> LOx + MONITA                                                                  ', & ! index 866
-     '           MONITU --> LOx + MONITA                                                                  ', & ! index 867
-     '            HONIT --> LOx + MONITA                                                                  ', & ! index 868
-     '             PYAC --> 1.5 SOAGX                                                                     ', & ! index 869
-     '             HMML --> 0.8 SOAIE                                                                     ' /) ! index up to 870
+     '   ClNO3 + BrSALC --> LOx + BrCl + HNO3                                                             ', & ! index 841
+     '   ClNO3 + SALACL --> LOx + Cl2 + HNO3                                                              ', & ! index 842
+     '   ClNO3 + SALCCL --> LOx + Cl2 + HNO3                                                              ', & ! index 843
+     '   ClNO2 + SALACL --> LOx + HNO2 + Cl2                                                              ', & ! index 844
+     '   ClNO2 + SALCCL --> LOx + HNO2 + Cl2                                                              ', & ! index 845
+     '      ClNO2 + HCl --> LOx + HNO2 + Cl2                                                              ', & ! index 846
+     '   ClNO2 + BrSALA --> LOx + BrCl + HNO2                                                             ', & ! index 847
+     '   ClNO2 + BrSALC --> LOx + BrCl + HNO2                                                             ', & ! index 848
+     '      ClNO2 + HBr --> LOx + BrCl + HNO2                                                             ', & ! index 849
+     '       HOCl + HCl --> LOx + Cl2 + H2O                                                               ', & ! index 850
+     '       HOCl + HBr --> LOx + BrCl + H2O                                                              ', & ! index 851
+     '    HOCl + SALACL --> LOx + Cl2 + H2O                                                               ', & ! index 852
+     '    HOCl + SALCCL --> LOx + Cl2 + H2O                                                               ', & ! index 853
+     '       HOCl + SO2 --> PH2SO4 + LOx + PSO4 + SO4 + HCl                                               ', & ! index 854
+     '       HOBr + HBr --> LOx + Br2 + H2O                                                               ', & ! index 855
+     '       HOBr + HCl --> LOx + BrCl + H2O                                                              ', & ! index 856
+     '    HOBr + SALACL --> LOx + BrCl + H2O                                                              ', & ! index 857
+     '    HOBr + SALCCL --> LOx + BrCl + H2O                                                              ', & ! index 858
+     '    HOBr + BrSALA --> LOx + Br2                                                                     ', & ! index 859
+     '    HOBr + BrSALC --> LOx + Br2                                                                     ', & ! index 860
+     '       HOBr + SO2 --> PH2SO4 + LOx + PSO4 + SO4 + HBr                                               ', & ! index 861
+     '         HBr + O3 --> HOBr                                                                          ', & ! index 862
+     '      BrSALA + O3 --> HOBr                                                                          ', & ! index 863
+     '      O3 + BrSALC --> HOBr                                                                          ', & ! index 864
+     '              HBr --> BrSALA                                                                        ', & ! index 865
+     '              HBr --> BrSALC                                                                        ', & ! index 866
+     '               HI --> AERI                                                                          ', & ! index 867
+     '               HI --> ISALA                                                                         ', & ! index 868
+     '               HI --> ISALC                                                                         ', & ! index 869
+     '              HOI --> ISALA + LOx                                                                   ' /) ! index up to 870
   CHARACTER(LEN=100), PARAMETER, DIMENSION(30) :: EQN_NAMES_29 = (/ &
-     '             IHN1 --> LOx + IONITA                                                                  ', & ! index 871
-     '             IHN2 --> LOx + IONITA                                                                  ', & ! index 872
-     '             IHN3 --> LOx + IONITA                                                                  ', & ! index 873
-     '             IHN4 --> LOx + IONITA                                                                  ', & ! index 874
-     '             ICHE --> SOAIE                                                                         ', & ! index 875
-     '             INPD --> LOx + IONITA                                                                  ', & ! index 876
-     '             INPB --> LOx + IONITA                                                                  ', & ! index 877
-     '              IDN --> 2 LOx + IONITA                                                                ', & ! index 878
-     '             ITCN --> LOx + IONITA                                                                  ', & ! index 879
-     '             ITHN --> LOx + IONITA                                                                  ', & ! index 880
-     '           MCRHNB --> LOx + IONITA                                                                  ', & ! index 881
-     '            MCRHN --> LOx + IONITA                                                                  ', & ! index 882
-     '            NPHEN --> AONITA                                                                        ', & ! index 883
-     '       H2O2 + SO2 --> PSO4MP + PSO4 + SO4                                                           ', & ! index 884
-     '         O3 + SO2 --> PSO4MP + LOx + PSO4 + SO4                                                     ', & ! index 885
-     '              SO2 --> PSO4MP + PSO4 + SO4                                                           ', & ! index 886
-     '        NO2 + SO2 --> PSO4MP + LOx + PSO4 + SO4                                                     ', & ! index 887
-     '       CH2O + SO2 --> PHMSMP + HMS                                                                  ', & ! index 888
-     '              HMS --> LHMSMP + CH2O + SO2                                                           ', & ! index 889
-     '   HMS + OH + SO2 --> 2 PSO4MP + 2 PSO4 + 2 SO4 + CH2O                                              ', & ! index 890
-     '               O3 --> O + O2                                                                        ', & ! index 891
-     '               O3 --> O1D + O2                                                                      ', & ! index 892
-     '               O2 --> 2 POx + 2 O                                                                   ', & ! index 893
-     '              NO2 --> O + NO                                                                        ', & ! index 894
-     '             H2O2 --> 2 OH                                                                          ', & ! index 895
-     '               MP --> CH2O + HO2 + OH                                                               ', & ! index 896
-     '             CH2O --> PCO + H + CO + HO2                                                            ', & ! index 897
-     '             CH2O --> PCO + CO + H2                                                                 ', & ! index 898
-     '             HNO3 --> NO2 + OH                                                                      ', & ! index 899
-     '             HNO2 --> OH + NO                                                                       ' /) ! index up to 900
+     '              HOI --> ISALC + LOx                                                                   ', & ! index 871
+     '             I2O2 --> 2 AERI + 2 LOx                                                                ', & ! index 872
+     '             I2O2 --> 2 ISALA + 2 LOx                                                               ', & ! index 873
+     '             I2O2 --> 2 ISALC + 2 LOx                                                               ', & ! index 874
+     '             I2O3 --> 2 AERI + 3 LOx                                                                ', & ! index 875
+     '             I2O3 --> 2 ISALA + 3 LOx                                                               ', & ! index 876
+     '             I2O3 --> 2 ISALC + 3 LOx                                                               ', & ! index 877
+     '             I2O4 --> 2 AERI + 4 LOx                                                                ', & ! index 878
+     '             I2O4 --> 2 ISALA + 4 LOx                                                               ', & ! index 879
+     '             I2O4 --> 2 ISALC + 4 LOx                                                               ', & ! index 880
+     '             IONO --> ISALA + LOx + HNO2                                                            ', & ! index 881
+     '             IONO --> ISALC + LOx + HNO2                                                            ', & ! index 882
+     '            IONO2 --> ISALA + LOx + HNO3                                                            ', & ! index 883
+     '            IONO2 --> ISALC + LOx + HNO3                                                            ', & ! index 884
+     '      IONO2 + H2O --> HNO3 + HOI                                                                    ', & ! index 885
+     '    IONO + BrSALA --> LOx + IBr + HNO2                                                              ', & ! index 886
+     '    IONO + BrSALC --> LOx + IBr + HNO2                                                              ', & ! index 887
+     '    IONO + SALACL --> LOx + ICl + HNO2                                                              ', & ! index 888
+     '    IONO + SALCCL --> LOx + ICl + HNO2                                                              ', & ! index 889
+     '   IONO2 + BrSALA --> LOx + IBr + HNO3                                                              ', & ! index 890
+     '   IONO2 + BrSALC --> LOx + IBr + HNO3                                                              ', & ! index 891
+     '   IONO2 + SALACL --> LOx + ICl + HNO3                                                              ', & ! index 892
+     '   IONO2 + SALCCL --> LOx + ICl + HNO3                                                              ', & ! index 893
+     '     HOI + BrSALA --> LOx + IBr                                                                     ', & ! index 894
+     '     HOI + BrSALC --> LOx + IBr                                                                     ', & ! index 895
+     '     HOI + SALACL --> LOx + ICl                                                                     ', & ! index 896
+     '     HOI + SALCCL --> LOx + ICl                                                                     ', & ! index 897
+     '             GLYX --> SOAGX                                                                         ', & ! index 898
+     '             MGLY --> 1.5 SOAGX                                                                     ', & ! index 899
+     '           IEPOXA --> SOAIE                                                                         ' /) ! index up to 900
   CHARACTER(LEN=100), PARAMETER, DIMENSION(30) :: EQN_NAMES_30 = (/ &
-     '             HNO4 --> POx + NO3 + OH                                                                ', & ! index 901
-     '             HNO4 --> HO2 + NO2                                                                     ', & ! index 902
-     '              NO3 --> O + NO2                                                                       ', & ! index 903
-     '              NO3 --> 2 LOx + NO + O2                                                               ', & ! index 904
-     '             N2O5 --> NO3 + NO2                                                                     ', & ! index 905
-     '             ALD2 --> 0.88 PCO + 0.12 MCO3 + 0.88 MO2 + 0.88 CO + HO2                               ', & ! index 906
-     '             ALD2 --> PCO + CH4 + CO                                                                ', & ! index 907
-     '              PAN --> 0.3 CO2 + 0.3 POx + 0.7 MCO3 + 0.3 MO2 + 0.3 NO3 + 0.7 NO2                    ', & ! index 908
-     '             APAN --> POx + ACO3 + NO2                                                              ', & ! index 909
-     '              ACR --> 0.7 PCO + 0.4 C2H4 + 0.3 ACO3 + 0.3 CH2O + 0.7 CO + 0.3 HO2                   ', & ! index 910
-     '          AROMCHO --> PCO + MCO3 + CH2O + CO + HO2                                                  ', & ! index 911
-     '             RCHO --> PCO + 0.49 OTHRO2 + 0.07 A3O2 + 0.27 B3O2 + CO + HO2                          ', & ! index 912
-     '             ACET --> MCO3 + MO2                                                                    ', & ! index 913
-     '             ACET --> PCO + 2 MO2 + CO                                                              ', & ! index 914
-     '              MEK --> 0.415 OTHRO2 + 0.06 A3O2 + 0.15 RCO3 + 0.23 B3O2 + 0.85 MCO3 + 0.15 MO2       ', & ! index 915
-     '             GLYC --> PCO + 0.1 MOH + 0.9 CH2O + CO + 1.73 HO2 + 0.07 OH                            ', & ! index 916
-     '             GLYX --> 2 PCO + 2 CO + 2 HO2                                                          ', & ! index 917
-     '             GLYX --> 2 PCO + 2 CO + H2                                                             ', & ! index 918
-     '             GLYX --> PCO + CH2O + CO                                                               ', & ! index 919
-     '             MGLY --> PCO + MCO3 + CO + HO2                                                         ', & ! index 920
-     '              MVK --> PCO + PRPE + CO                                                               ', & ! index 921
-     '              MVK --> PCO + MCO3 + CH2O + CO + HO2                                                  ', & ! index 922
-     '              MVK --> RCO3 + MO2                                                                    ', & ! index 923
-     '             MACR --> PCO + MCO3 + CH2O + CO + HO2                                                  ', & ! index 924
-     '              HAC --> MCO3 + CH2O + HO2                                                             ', & ! index 925
-     '             PRPN --> RCHO + HO2 + NO2 + OH                                                         ', & ! index 926
-     '              ETP --> ALD2 + HO2 + OH                                                               ', & ! index 927
-     '             RA3P --> RCHO + HO2 + OH                                                               ', & ! index 928
-     '             RB3P --> ACET + HO2 + OH                                                               ', & ! index 929
-     '              R4P --> 1.5 RCHO + HO2 + OH                                                           ' /) ! index up to 930
+     '           IEPOXB --> SOAIE                                                                         ', & ! index 901
+     '           IEPOXD --> SOAIE                                                                         ', & ! index 902
+     '             LVOC --> LVOCOA                                                                        ', & ! index 903
+     '             MVKN --> LOx + IONITA                                                                  ', & ! index 904
+     '             R4N2 --> LOx + IONITA                                                                  ', & ! index 905
+     '           MONITS --> LOx + MONITA                                                                  ', & ! index 906
+     '           MONITU --> LOx + MONITA                                                                  ', & ! index 907
+     '            HONIT --> LOx + MONITA                                                                  ', & ! index 908
+     '             PYAC --> 1.5 SOAGX                                                                     ', & ! index 909
+     '             HMML --> 0.8 SOAIE                                                                     ', & ! index 910
+     '             IHN1 --> LOx + IONITA                                                                  ', & ! index 911
+     '             IHN2 --> LOx + IONITA                                                                  ', & ! index 912
+     '             IHN3 --> LOx + IONITA                                                                  ', & ! index 913
+     '             IHN4 --> LOx + IONITA                                                                  ', & ! index 914
+     '             ICHE --> SOAIE                                                                         ', & ! index 915
+     '             INPD --> LOx + IONITA                                                                  ', & ! index 916
+     '             INPB --> LOx + IONITA                                                                  ', & ! index 917
+     '              IDN --> 2 LOx + IONITA                                                                ', & ! index 918
+     '             ITCN --> LOx + IONITA                                                                  ', & ! index 919
+     '             ITHN --> LOx + IONITA                                                                  ', & ! index 920
+     '           MCRHNB --> LOx + IONITA                                                                  ', & ! index 921
+     '            MCRHN --> LOx + IONITA                                                                  ', & ! index 922
+     '            NPHEN --> AONITA                                                                        ', & ! index 923
+     '       H2O2 + SO2 --> PSO4MP + PSO4 + SO4                                                           ', & ! index 924
+     '         O3 + SO2 --> PSO4MP + LOx + PSO4 + SO4                                                     ', & ! index 925
+     '              SO2 --> PSO4MP + PSO4 + SO4                                                           ', & ! index 926
+     '        NO2 + SO2 --> PSO4MP + LOx + PSO4 + SO4                                                     ', & ! index 927
+     '       CH2O + SO2 --> PHMSMP + HMS                                                                  ', & ! index 928
+     '              HMS --> LHMSMP + CH2O + SO2                                                           ', & ! index 929
+     '   HMS + OH + SO2 --> 2 PSO4MP + 2 PSO4 + 2 SO4 + CH2O                                              ' /) ! index up to 930
   CHARACTER(LEN=100), PARAMETER, DIMENSION(30) :: EQN_NAMES_31 = (/ &
-     '              R7P --> RCHO + HO2 + OH                                                               ', & ! index 931
-     '            ALK4P --> 1.5 RCHO + HO2 + OH                                                           ', & ! index 932
-     '               PP --> CH2O + ALD2 + HO2 + OH                                                        ', & ! index 933
-     '               RP --> ALD2 + MO2 + HO2 + OH                                                         ', & ! index 934
-     '             R4N2 --> 0.19 MEK + 0.34 ACET + 0.15 RCHO + 0.34 OTHRO2 + 0.05 A3O2 + 0.19 B3O2... etc.', & ! index 935
-     '             R7N2 --> POx + 1.558 RCHO + 0.326 RCO3 + 0.326 MCO3 + 0.348 ALD2 + 0.326 HO2 + NO2     ', & ! index 936
-     '             RNO3 --> POx + BALD + HO2 + NO2 + H2O                                                  ', & ! index 937
-     '           ALK4N2 --> 0.19 MEK + 0.34 ACET + 0.15 RCHO + 0.34 OTHRO2 + 0.05 A3O2 + 0.19 B3O2... etc.', & ! index 938
-     '              MAP --> CO2 + MO2 + OH                                                                ', & ! index 939
-     '              Br2 --> 2 Br                                                                          ', & ! index 940
-     '              BrO --> Br + O                                                                        ', & ! index 941
-     '             HOBr --> LOx + Br + OH                                                                 ', & ! index 942
-     '            BrNO3 --> Br + NO3                                                                      ', & ! index 943
-     '            BrNO3 --> BrO + NO2                                                                     ', & ! index 944
-     '            BrNO2 --> Br + NO2                                                                      ', & ! index 945
-     '            CHBr3 --> 3 Br                                                                          ', & ! index 946
-     '           CH2Br2 --> 2 Br                                                                          ', & ! index 947
-     '            CH3Br --> MO2 + Br                                                                      ', & ! index 948
-     '            CH3Cl --> MO2 + Cl                                                                      ', & ! index 949
-     '           CH2Cl2 --> 2 Cl                                                                          ', & ! index 950
-     '             BrCl --> Cl + Br                                                                       ', & ! index 951
-     '              Cl2 --> 2 Cl                                                                          ', & ! index 952
-     '              ClO --> Cl + O                                                                        ', & ! index 953
-     '             OClO --> ClO + O                                                                       ', & ! index 954
-     '            Cl2O2 --> 2 LOx + ClOO + Cl                                                             ', & ! index 955
-     '            ClNO2 --> Cl + NO2                                                                      ', & ! index 956
-     '            ClNO3 --> Cl + NO3                                                                      ', & ! index 957
-     '            ClNO3 --> ClO + NO2                                                                     ', & ! index 958
-     '             HOCl --> LOx + Cl + OH                                                                 ', & ! index 959
-     '          CH3CCl3 --> 3 Cl                                                                          ' /) ! index up to 960
+     '               O3 --> O + O2                                                                        ', & ! index 931
+     '               O3 --> O1D + O2                                                                      ', & ! index 932
+     '               O2 --> 2 POx + 2 O                                                                   ', & ! index 933
+     '              NO2 --> O + NO                                                                        ', & ! index 934
+     '             H2O2 --> 2 OH                                                                          ', & ! index 935
+     '               MP --> CH2O + HO2 + OH                                                               ', & ! index 936
+     '             CH2O --> PCO + H + CO + HO2                                                            ', & ! index 937
+     '             CH2O --> PCO + CO + H2                                                                 ', & ! index 938
+     '             HNO3 --> NO2 + OH                                                                      ', & ! index 939
+     '             HNO2 --> OH + NO                                                                       ', & ! index 940
+     '             HNO4 --> POx + NO3 + OH                                                                ', & ! index 941
+     '             HNO4 --> NO2 + HO2                                                                     ', & ! index 942
+     '              NO3 --> O + NO2                                                                       ', & ! index 943
+     '              NO3 --> 2 LOx + NO + O2                                                               ', & ! index 944
+     '             N2O5 --> NO3 + NO2                                                                     ', & ! index 945
+     '             ALD2 --> 0.88 PCO + 0.12 MCO3 + 0.88 MO2 + 0.88 CO + HO2                               ', & ! index 946
+     '             ALD2 --> PCO + CH4 + CO                                                                ', & ! index 947
+     '              PAN --> 0.3 CO2 + 0.3 POx + 0.7 MCO3 + 0.3 MO2 + 0.3 NO3 + 0.7 NO2                    ', & ! index 948
+     '             APAN --> POx + ACO3 + NO2                                                              ', & ! index 949
+     '              ACR --> 0.7 PCO + 0.4 C2H4 + 0.3 ACO3 + 0.3 CH2O + 0.7 CO + 0.3 HO2                   ', & ! index 950
+     '          AROMCHO --> PCO + MCO3 + CH2O + CO + HO2                                                  ', & ! index 951
+     '             RCHO --> PCO + 0.49 OTHRO2 + 0.07 A3O2 + 0.27 B3O2 + CO + HO2                          ', & ! index 952
+     '             ACET --> MCO3 + MO2                                                                    ', & ! index 953
+     '             ACET --> PCO + 2 MO2 + CO                                                              ', & ! index 954
+     '              MEK --> 0.415 OTHRO2 + 0.15 RCO3 + 0.06 A3O2 + 0.23 B3O2 + 0.85 MCO3 + 0.15 MO2       ', & ! index 955
+     '             GLYC --> PCO + 0.1 MOH + 0.9 CH2O + CO + 1.73 HO2 + 0.07 OH                            ', & ! index 956
+     '             GLYX --> 2 PCO + 2 CO + 2 HO2                                                          ', & ! index 957
+     '             GLYX --> 2 PCO + 2 CO + H2                                                             ', & ! index 958
+     '             GLYX --> PCO + CH2O + CO                                                               ', & ! index 959
+     '             MGLY --> PCO + MCO3 + CO + HO2                                                         ' /) ! index up to 960
   CHARACTER(LEN=100), PARAMETER, DIMENSION(30) :: EQN_NAMES_32 = (/ &
-     '             CCl4 --> 4 Cl                                                                          ', & ! index 961
-     '            CFC11 --> 3 Cl                                                                          ', & ! index 962
-     '            CFC12 --> 2 Cl                                                                          ', & ! index 963
-     '           CFC113 --> 3 Cl                                                                          ', & ! index 964
-     '           CFC114 --> 2 Cl                                                                          ', & ! index 965
-     '           CFC115 --> Cl                                                                            ', & ! index 966
-     '          HCFC123 --> 2 Cl                                                                          ', & ! index 967
-     '         HCFC141b --> 2 Cl                                                                          ', & ! index 968
-     '         HCFC142b --> Cl                                                                            ', & ! index 969
-     '           HCFC22 --> Cl                                                                            ', & ! index 970
-     '            H1301 --> Br                                                                            ', & ! index 971
-     '            H1211 --> Cl + Br                                                                       ', & ! index 972
-     '            H2402 --> 2 Br                                                                          ', & ! index 973
-     '             ClOO --> Cl + O2                                                                       ', & ! index 974
-     '               I2 --> 2 I                                                                           ', & ! index 975
-     '              HOI --> LOx + I + OH                                                                  ', & ! index 976
-     '               IO --> I + O                                                                         ', & ! index 977
-     '              OIO --> 2 LOx + I + O2                                                                ', & ! index 978
-     '              INO --> I + NO                                                                        ', & ! index 979
-     '             IONO --> I + NO2                                                                       ', & ! index 980
-     '            IONO2 --> I + NO3                                                                       ', & ! index 981
-     '             I2O2 --> OIO + I                                                                       ', & ! index 982
-     '             CH3I --> I                                                                             ', & ! index 983
-     '            CH2I2 --> 2 I                                                                           ', & ! index 984
-     '           CH2ICl --> I + Cl                                                                        ', & ! index 985
-     '           CH2IBr --> I + Br                                                                        ', & ! index 986
-     '             I2O4 --> 2 OIO                                                                         ', & ! index 987
-     '             I2O3 --> OIO + IO                                                                      ', & ! index 988
-     '              IBr --> I + Br                                                                        ', & ! index 989
-     '              ICl --> I + Cl                                                                        ' /) ! index up to 990
+     '              MVK --> PCO + PRPE + CO                                                               ', & ! index 961
+     '              MVK --> PCO + MCO3 + CH2O + CO + HO2                                                  ', & ! index 962
+     '              MVK --> RCO3 + MO2                                                                    ', & ! index 963
+     '             MACR --> PCO + MCO3 + CH2O + CO + HO2                                                  ', & ! index 964
+     '              HAC --> MCO3 + CH2O + HO2                                                             ', & ! index 965
+     '             PRPN --> RCHO + NO2 + HO2 + OH                                                         ', & ! index 966
+     '              ETP --> ALD2 + HO2 + OH                                                               ', & ! index 967
+     '             RA3P --> RCHO + HO2 + OH                                                               ', & ! index 968
+     '             RB3P --> ACET + HO2 + OH                                                               ', & ! index 969
+     '              R4P --> 1.5 RCHO + HO2 + OH                                                           ', & ! index 970
+     '              R7P --> RCHO + HO2 + OH                                                               ', & ! index 971
+     '            ALK4P --> 1.5 RCHO + HO2 + OH                                                           ', & ! index 972
+     '               PP --> CH2O + ALD2 + HO2 + OH                                                        ', & ! index 973
+     '               RP --> ALD2 + MO2 + HO2 + OH                                                         ', & ! index 974
+     '             R4N2 --> 0.19 MEK + 0.34 ACET + 0.15 RCHO + 0.34 OTHRO2 + 0.05 A3O2 + 0.19 B3O2... etc.', & ! index 975
+     '             R7N2 --> POx + 1.558 RCHO + 0.326 RCO3 + 0.326 MCO3 + 0.348 ALD2 + NO2 + 0.326 HO2     ', & ! index 976
+     '             RNO3 --> POx + BALD + NO2 + HO2 + H2O                                                  ', & ! index 977
+     '           ALK4N2 --> 0.19 MEK + 0.34 ACET + 0.15 RCHO + 0.34 OTHRO2 + 0.05 A3O2 + 0.19 B3O2... etc.', & ! index 978
+     '              MAP --> CO2 + MO2 + OH                                                                ', & ! index 979
+     '              Br2 --> 2 Br                                                                          ', & ! index 980
+     '              BrO --> Br + O                                                                        ', & ! index 981
+     '             HOBr --> LOx + Br + OH                                                                 ', & ! index 982
+     '            BrNO3 --> Br + NO3                                                                      ', & ! index 983
+     '            BrNO3 --> NO2 + BrO                                                                     ', & ! index 984
+     '            BrNO2 --> Br + NO2                                                                      ', & ! index 985
+     '            CHBr3 --> 3 Br                                                                          ', & ! index 986
+     '           CH2Br2 --> 2 Br                                                                          ', & ! index 987
+     '            CH3Br --> MO2 + Br                                                                      ', & ! index 988
+     '            CH3Cl --> MO2 + Cl                                                                      ', & ! index 989
+     '           CH2Cl2 --> 2 Cl                                                                          ' /) ! index up to 990
   CHARACTER(LEN=100), PARAMETER, DIMENSION(30) :: EQN_NAMES_33 = (/ &
-     '              MPN --> POx + CH2O + HO2 + NO3                                                        ', & ! index 991
-     '              MPN --> MO2 + NO2                                                                     ', & ! index 992
-     '            ATOOH --> MCO3 + CH2O + OH                                                              ', & ! index 993
-     '              N2O --> POx + O1D + N2                                                                ', & ! index 994
-     '              OCS --> PCO + CO + SO2                                                                ', & ! index 995
-     '              SO4 --> 2 OH + SO2                                                                    ', & ! index 996
-     '               NO --> POx + N + O                                                                   ', & ! index 997
-     '              PIP --> RCHO + HO2 + OH                                                               ', & ! index 998
-     '            ETHLN --> PCO + CH2O + CO + HO2 + NO2                                                   ', & ! index 999
-     '           MONITS --> MEK + NO2                                                                     ', & ! index 1000
-     '           MONITU --> RCHO + NO2                                                                    ', & ! index 1001
-     '            HONIT --> HAC + NO2                                                                     ', & ! index 1002
-     '             NITs --> LOx + HNO2                                                                    ', & ! index 1003
-     '             NITs --> NO2                                                                           ', & ! index 1004
-     '              NIT --> LOx + HNO2                                                                    ', & ! index 1005
-     '              NIT --> NO2                                                                           ', & ! index 1006
-     '            MENO3 --> POx + CH2O + HO2 + NO2                                                        ', & ! index 1007
-     '            ETNO3 --> POx + ALD2 + HO2 + NO2                                                        ', & ! index 1008
-     '           IPRNO3 --> POx + ACET + HO2 + NO2                                                        ', & ! index 1009
-     '           NPRNO3 --> POx + RCHO + HO2 + NO2                                                        ', & ! index 1010
-     '             HMHP --> CH2O + 2 OH                                                                   ', & ! index 1011
-     '          HPETHNL --> PCO + CH2O + CO + HO2 + OH                                                    ', & ! index 1012
-     '             PYAC --> CO2 + MCO3 + HO2                                                              ', & ! index 1013
-     '           PROPNN --> MCO3 + CH2O + NO2                                                             ', & ! index 1014
-     '            MVKHC --> PCO + MCO3 + CH2O + CO + HO2                                                  ', & ! index 1015
-     '           MVKHCB --> 0.5 PCO + 0.5 GLYX + 0.5 MGLY + 0.5 MCO3 + 0.5 CO + 1.5 HO2                   ', & ! index 1016
-     '            MVKHP --> 0.47 MGLY + 0.53 GLYC + 0.53 MCO3 + 0.47 CH2O + 0.47 HO2 + OH                 ', & ! index 1017
-     '            MVKPC --> 0.571 PCO + 0.429 GLYX + 0.571 MGLY + 0.429 MCO3 + 0.571 CO + 0.571 HO2 + OH  ', & ! index 1018
-     '          MCRENOL --> 0.875 PCO + 0.75 PYAC + 0.125 GLYX + 0.125 MGLY + 0.125 MCO3 + 0.875 C... etc.', & ! index 1019
-     '            MCRHP --> 0.77 PCO + 0.23 MGLY + 0.77 HAC + 0.23 CH2O + 0.77 CO + HO2 + OH              ' /) ! index up to 1020
+     '             BrCl --> Br + Cl                                                                       ', & ! index 991
+     '              Cl2 --> 2 Cl                                                                          ', & ! index 992
+     '              ClO --> O + Cl                                                                        ', & ! index 993
+     '             OClO --> O + ClO                                                                       ', & ! index 994
+     '            Cl2O2 --> 2 LOx + ClOO + Cl                                                             ', & ! index 995
+     '            ClNO2 --> NO2 + Cl                                                                      ', & ! index 996
+     '            ClNO3 --> NO3 + Cl                                                                      ', & ! index 997
+     '            ClNO3 --> NO2 + ClO                                                                     ', & ! index 998
+     '             HOCl --> LOx + OH + Cl                                                                 ', & ! index 999
+     '          CH3CCl3 --> 3 Cl                                                                          ', & ! index 1000
+     '             CCl4 --> 4 Cl                                                                          ', & ! index 1001
+     '            CFC11 --> 3 Cl                                                                          ', & ! index 1002
+     '            CFC12 --> 2 Cl                                                                          ', & ! index 1003
+     '           CFC113 --> 3 Cl                                                                          ', & ! index 1004
+     '           CFC114 --> 2 Cl                                                                          ', & ! index 1005
+     '           CFC115 --> Cl                                                                            ', & ! index 1006
+     '          HCFC123 --> 2 Cl                                                                          ', & ! index 1007
+     '         HCFC141b --> 2 Cl                                                                          ', & ! index 1008
+     '         HCFC142b --> Cl                                                                            ', & ! index 1009
+     '           HCFC22 --> Cl                                                                            ', & ! index 1010
+     '            H1301 --> Br                                                                            ', & ! index 1011
+     '            H1211 --> Br + Cl                                                                       ', & ! index 1012
+     '            H2402 --> 2 Br                                                                          ', & ! index 1013
+     '             ClOO --> Cl + O2                                                                       ', & ! index 1014
+     '               I2 --> 2 I                                                                           ', & ! index 1015
+     '              HOI --> LOx + I + OH                                                                  ', & ! index 1016
+     '               IO --> I + O                                                                         ', & ! index 1017
+     '              OIO --> 2 LOx + I + O2                                                                ', & ! index 1018
+     '              INO --> I + NO                                                                        ', & ! index 1019
+     '             IONO --> I + NO2                                                                       ' /) ! index up to 1020
   CHARACTER(LEN=100), PARAMETER, DIMENSION(30) :: EQN_NAMES_34 = (/ &
-     '         MACR1OOH --> 1.238 CO2 + 0.25 MACR1OOH + 0.262 MCO3 + 0.75 CH2O + 0.488 MO2 + 0.75 OH      ', & ! index 1021
-     '             MVKN --> 0.3 ETHLN + 0.69 GLYC + 1.01 MCO3 + 0.29 HO2 + 0.7 NO2 + 0.01 OH              ', & ! index 1022
-     '            MCRHN --> PCO + HAC + CO + HO2 + NO2                                                    ', & ! index 1023
-     '           MCRHNB --> PCO + PROPNN + CO + HO2 + OH                                                  ', & ! index 1024
-     '             RIPA --> MVK + CH2O + HO2 + OH                                                         ', & ! index 1025
-     '             RIPB --> MACR + CH2O + HO2 + OH                                                        ', & ! index 1026
-     '             RIPC --> HC5A + HO2 + OH                                                               ', & ! index 1027
-     '             RIPD --> HC5A + HO2 + OH                                                               ', & ! index 1028
-     '           HPALD1 --> 0.888 PCO + 0.112 IDC + 0.224 C4HVP1 + 0.112 MVKPC + 0.552 MCRENOL + 0... etc.', & ! index 1029
-     '           HPALD2 --> 0.818 PCO + 0.182 IDC + 0.182 C4HVP2 + 0.182 MVKPC + 0.454 MCRENOL + 0... etc.', & ! index 1030
-     '           HPALD3 --> PCO + MVK + CO + HO2 + OH                                                     ', & ! index 1031
-     '           HPALD4 --> PCO + MACR + CO + HO2 + OH                                                    ', & ! index 1032
-     '             IHN1 --> 0.55 PCO + 0.45 HC5A + 0.55 MVKHP + 0.55 CO + 0.45 HO2 + NO2 + 0.55 OH        ', & ! index 1033
-     '             IHN2 --> MVK + CH2O + HO2 + NO2                                                        ', & ! index 1034
-     '             IHN3 --> MACR + CH2O + HO2 + NO2                                                       ', & ! index 1035
-     '             IHN4 --> 0.55 PCO + 0.45 HC5A + 0.55 MCRHP + 0.55 CO + 0.45 HO2 + NO2 + 0.55 OH        ', & ! index 1036
-     '             INPB --> 0.097 MACR + 0.903 MVK + CH2O + 0.33 HO2 + NO2 + 0.67 OH                      ', & ! index 1037
-     '             INPD --> 0.841 INA + 0.159 ICN + 0.159 HO2 + OH                                        ', & ! index 1038
-     '             INPD --> 0.841 IHOO1 + 0.159 IHOO4 + NO2                                               ', & ! index 1039
-     '              ICN --> 0.839 PCO + 0.161 IDC + 0.128 C4HVP2 + 0.068 C4HVP1 + 0.162 MVKPC + 0.... etc.', & ! index 1040
-     '              IDN --> 0.222 INA + 0.223 ICN + 0.5 GLYC + 0.5 HAC + 0.005 MACR + 0.05 MVK + 0... etc.', & ! index 1041
-     '            ICPDH --> PCO + 0.35 MVKDH + 0.15 MCRDH + 0.5 MCRHP + CO + 1.5 HO2 + 0.5 OH             ', & ! index 1042
-     '            ICPDH --> 0.163 PCO + 0.163 MCRDH + 0.133 MVKHCB + 0.586 GLYX + 0.118 MGLY + 0.1... etc.', & ! index 1043
-     '            IDHDP --> 0.75 ICPDH + 0.25 GLYC + 0.25 HAC + 0.75 HO2 + 1.25 OH                        ', & ! index 1044
-     '            IDHPE --> 0.571 GLYX + 0.429 MGLY + 0.429 GLYC + 0.571 HAC + HO2 + OH                   ', & ! index 1045
-     '            IDCHP --> PCO + 0.454 MVKPC + 0.391 MVKHC + 0.155 MVKHCB + CO + 1.454 HO2 + 0.546 OH    ', & ! index 1046
-     '             ITHN --> 0.5 MCRHN + 0.15 ETHLN + 0.05 MVKN + 0.3 GLYC + 0.45 HAC + 0.55 CH2O +... etc.', & ! index 1047
-     '             ITHN --> 0.5 HPETHNL + 0.05 ATOOH + 0.15 MCRHP + 0.35 GLYC + 0.8 HAC + 0.15 CH2... etc.', & ! index 1048
-     '             ITCN --> MGLY + GLYC + NO2 + OH                                                        ', & ! index 1049
-     '             ITCN --> PCO + 0.5 MVKHP + 0.5 MCRHP + CO + HO2 + NO2                                  ' /) ! index up to 1050
-  CHARACTER(LEN=100), PARAMETER, DIMENSION(17) :: EQN_NAMES_35 = (/ &
-     '             ETHP --> ETO + OH                                                                      ', & ! index 1051
-     '             BALD --> PCO + BENZO2 + CO + HO2                                                       ', & ! index 1052
-     '           BZCO3H --> CO2 + BENZO2 + OH                                                             ', & ! index 1053
-     '            BENZP --> BENZO                                                                         ', & ! index 1054
-     '            NPHEN --> CO2 + PCO + AROMP4 + HNO2 + CO + HO2                                          ', & ! index 1055
-     '              PPN --> 0.3 POx + 0.7 RCO3 + 0.3 NO3 + 0.7 NO2                                        ', & ! index 1056
-     '            APINP --> PINAL + HO2 + OH                                                              ', & ! index 1057
-     '            PINAL --> PCO + C96O2 + CO + HO2                                                        ', & ! index 1058
-     '           PINO3H --> CO2 + C96O2 + OH                                                              ', & ! index 1059
-     '          PINONIC --> CO2 + C96O2 + OH                                                              ', & ! index 1060
-     '           C96O2H --> AROMRO2 + 0.5 MEK + ACET + RCO3 + CH2O + OH                                   ', & ! index 1061
-     '            BPINP --> BPINO + CH2O + HO2 + OH                                                       ', & ! index 1062
-     '          BPINOOH --> 0.27 LIMO3 + 0.6 ACET + 0.6 RCHO + 0.6 R4O2 + HO2 + OH                        ', & ! index 1063
-     '           LIMO3H --> CO2 + RCHO + 0.8 R4O2 + MCO3 + 0.4 CH2O + OH                                  ', & ! index 1064
-     '           LIMO2H --> CO2 + RCHO + 0.8 R4O2 + MCO3 + 0.4 CH2O + OH                                  ', & ! index 1065
-     '              PIP --> 0.675 MYRCO + 0.45 ACET + 0.45 MVK + 0.1 CH2O + HO2 + OH                      ', & ! index 1066
-     '            LIMAL --> PCO + 0.9 LIMO3 + CO + HO2                                                    ' /) ! index up to 1067
-  CHARACTER(LEN=100), PARAMETER, DIMENSION(1067) :: EQN_NAMES = (/&
+     '            IONO2 --> I + NO3                                                                       ', & ! index 1021
+     '             I2O2 --> OIO + I                                                                       ', & ! index 1022
+     '             CH3I --> I                                                                             ', & ! index 1023
+     '            CH2I2 --> 2 I                                                                           ', & ! index 1024
+     '           CH2ICl --> I + Cl                                                                        ', & ! index 1025
+     '           CH2IBr --> I + Br                                                                        ', & ! index 1026
+     '             I2O4 --> 2 OIO                                                                         ', & ! index 1027
+     '             I2O3 --> OIO + IO                                                                      ', & ! index 1028
+     '              IBr --> I + Br                                                                        ', & ! index 1029
+     '              ICl --> I + Cl                                                                        ', & ! index 1030
+     '              MPN --> POx + CH2O + NO3 + HO2                                                        ', & ! index 1031
+     '              MPN --> MO2 + NO2                                                                     ', & ! index 1032
+     '            ATOOH --> MCO3 + CH2O + OH                                                              ', & ! index 1033
+     '              N2O --> POx + O1D + N2                                                                ', & ! index 1034
+     '              OCS --> PCO + CO + SO2                                                                ', & ! index 1035
+     '              SO4 --> 2 OH + SO2                                                                    ', & ! index 1036
+     '               NO --> POx + N + O                                                                   ', & ! index 1037
+     '              PIP --> RCHO + HO2 + OH                                                               ', & ! index 1038
+     '            ETHLN --> PCO + CH2O + CO + NO2 + HO2                                                   ', & ! index 1039
+     '           MONITS --> MEK + NO2                                                                     ', & ! index 1040
+     '           MONITU --> RCHO + NO2                                                                    ', & ! index 1041
+     '            HONIT --> HAC + NO2                                                                     ', & ! index 1042
+     '             NITs --> LOx + HNO2                                                                    ', & ! index 1043
+     '             NITs --> NO2                                                                           ', & ! index 1044
+     '              NIT --> LOx + HNO2                                                                    ', & ! index 1045
+     '              NIT --> NO2                                                                           ', & ! index 1046
+     '            MENO3 --> POx + CH2O + NO2 + HO2                                                        ', & ! index 1047
+     '            ETNO3 --> POx + ALD2 + NO2 + HO2                                                        ', & ! index 1048
+     '           IPRNO3 --> POx + ACET + NO2 + HO2                                                        ', & ! index 1049
+     '           NPRNO3 --> POx + RCHO + NO2 + HO2                                                        ' /) ! index up to 1050
+  CHARACTER(LEN=100), PARAMETER, DIMENSION(30) :: EQN_NAMES_35 = (/ &
+     '             HMHP --> CH2O + 2 OH                                                                   ', & ! index 1051
+     '          HPETHNL --> PCO + CH2O + CO + HO2 + OH                                                    ', & ! index 1052
+     '             PYAC --> CO2 + MCO3 + HO2                                                              ', & ! index 1053
+     '           PROPNN --> MCO3 + CH2O + NO2                                                             ', & ! index 1054
+     '            MVKHC --> PCO + MCO3 + CH2O + CO + HO2                                                  ', & ! index 1055
+     '           MVKHCB --> 0.5 PCO + 0.5 GLYX + 0.5 MGLY + 0.5 MCO3 + 0.5 CO + 1.5 HO2                   ', & ! index 1056
+     '            MVKHP --> 0.47 MGLY + 0.53 GLYC + 0.53 MCO3 + 0.47 CH2O + 0.47 HO2 + OH                 ', & ! index 1057
+     '            MVKPC --> 0.571 PCO + 0.429 GLYX + 0.571 MGLY + 0.429 MCO3 + 0.571 CO + 0.571 HO2 + OH  ', & ! index 1058
+     '          MCRENOL --> 0.875 PCO + 0.75 PYAC + 0.125 GLYX + 0.125 MGLY + 0.125 MCO3 + 0.875 C... etc.', & ! index 1059
+     '            MCRHP --> 0.77 PCO + 0.23 MGLY + 0.77 HAC + 0.23 CH2O + 0.77 CO + HO2 + OH              ', & ! index 1060
+     '         MACR1OOH --> 1.238 CO2 + 0.25 MACR1OOH + 0.262 MCO3 + 0.75 CH2O + 0.488 MO2 + 0.75 OH      ', & ! index 1061
+     '             MVKN --> 0.3 ETHLN + 0.69 GLYC + 1.01 MCO3 + 0.7 NO2 + 0.29 HO2 + 0.01 OH              ', & ! index 1062
+     '            MCRHN --> PCO + HAC + CO + NO2 + HO2                                                    ', & ! index 1063
+     '           MCRHNB --> PCO + PROPNN + CO + HO2 + OH                                                  ', & ! index 1064
+     '             RIPA --> MVK + CH2O + HO2 + OH                                                         ', & ! index 1065
+     '             RIPB --> MACR + CH2O + HO2 + OH                                                        ', & ! index 1066
+     '             RIPC --> HC5A + HO2 + OH                                                               ', & ! index 1067
+     '             RIPD --> HC5A + HO2 + OH                                                               ', & ! index 1068
+     '           HPALD1 --> 0.888 PCO + 0.112 IDC + 0.224 C4HVP1 + 0.112 MVKPC + 0.552 MCRENOL + 0... etc.', & ! index 1069
+     '           HPALD2 --> 0.818 PCO + 0.182 IDC + 0.182 C4HVP2 + 0.182 MVKPC + 0.454 MCRENOL + 0... etc.', & ! index 1070
+     '           HPALD3 --> PCO + MVK + CO + HO2 + OH                                                     ', & ! index 1071
+     '           HPALD4 --> PCO + MACR + CO + HO2 + OH                                                    ', & ! index 1072
+     '             IHN1 --> 0.55 PCO + 0.45 HC5A + 0.55 MVKHP + 0.55 CO + NO2 + 0.45 HO2 + 0.55 OH        ', & ! index 1073
+     '             IHN2 --> MVK + CH2O + NO2 + HO2                                                        ', & ! index 1074
+     '             IHN3 --> MACR + CH2O + NO2 + HO2                                                       ', & ! index 1075
+     '             IHN4 --> 0.55 PCO + 0.45 HC5A + 0.55 MCRHP + 0.55 CO + NO2 + 0.45 HO2 + 0.55 OH        ', & ! index 1076
+     '             INPB --> 0.097 MACR + 0.903 MVK + CH2O + NO2 + 0.33 HO2 + 0.67 OH                      ', & ! index 1077
+     '             INPD --> 0.841 INA + 0.159 ICN + 0.159 HO2 + OH                                        ', & ! index 1078
+     '             INPD --> 0.159 IHOO4 + 0.841 IHOO1 + NO2                                               ', & ! index 1079
+     '              ICN --> 0.839 PCO + 0.161 IDC + 0.068 C4HVP1 + 0.128 C4HVP2 + 0.162 MVKPC + 0.... etc.' /) ! index up to 1080
+  CHARACTER(LEN=100), PARAMETER, DIMENSION(27) :: EQN_NAMES_36 = (/ &
+     '              IDN --> 0.222 INA + 0.223 ICN + 0.5 GLYC + 0.5 HAC + 0.005 MACR + 0.05 MVK + 0... etc.', & ! index 1081
+     '            ICPDH --> PCO + 0.35 MVKDH + 0.15 MCRDH + 0.5 MCRHP + CO + 1.5 HO2 + 0.5 OH             ', & ! index 1082
+     '            ICPDH --> 0.163 PCO + 0.163 MCRDH + 0.133 MVKHCB + 0.586 GLYX + 0.118 MGLY + 0.1... etc.', & ! index 1083
+     '            IDHDP --> 0.75 ICPDH + 0.25 GLYC + 0.25 HAC + 0.75 HO2 + 1.25 OH                        ', & ! index 1084
+     '            IDHPE --> 0.571 GLYX + 0.429 MGLY + 0.429 GLYC + 0.571 HAC + HO2 + OH                   ', & ! index 1085
+     '            IDCHP --> PCO + 0.454 MVKPC + 0.391 MVKHC + 0.155 MVKHCB + CO + 1.454 HO2 + 0.546 OH    ', & ! index 1086
+     '             ITHN --> 0.5 MCRHN + 0.15 ETHLN + 0.05 MVKN + 0.3 GLYC + 0.45 HAC + 0.55 CH2O +... etc.', & ! index 1087
+     '             ITHN --> 0.5 HPETHNL + 0.05 ATOOH + 0.15 MCRHP + 0.35 GLYC + 0.8 HAC + 0.15 CH2... etc.', & ! index 1088
+     '             ITCN --> MGLY + GLYC + NO2 + OH                                                        ', & ! index 1089
+     '             ITCN --> PCO + 0.5 MVKHP + 0.5 MCRHP + CO + NO2 + HO2                                  ', & ! index 1090
+     '             ETHP --> ETO + OH                                                                      ', & ! index 1091
+     '             BALD --> PCO + BENZO2 + CO + HO2                                                       ', & ! index 1092
+     '           BZCO3H --> CO2 + BENZO2 + OH                                                             ', & ! index 1093
+     '            BENZP --> BENZO                                                                         ', & ! index 1094
+     '            NPHEN --> CO2 + PCO + AROMP4 + HNO2 + CO + HO2                                          ', & ! index 1095
+     '              PPN --> 0.3 POx + 0.7 RCO3 + 0.3 NO3 + 0.7 NO2                                        ', & ! index 1096
+     '            APINP --> PINAL + HO2 + OH                                                              ', & ! index 1097
+     '            PINAL --> PCO + C96O2 + CO + HO2                                                        ', & ! index 1098
+     '           PINO3H --> CO2 + C96O2 + OH                                                              ', & ! index 1099
+     '          PINONIC --> CO2 + C96O2 + OH                                                              ', & ! index 1100
+     '           C96O2H --> AROMRO2 + 0.5 MEK + ACET + RCO3 + CH2O + OH                                   ', & ! index 1101
+     '            BPINP --> BPINO + CH2O + HO2 + OH                                                       ', & ! index 1102
+     '          BPINOOH --> 0.27 LIMO3 + 0.6 ACET + 0.6 RCHO + 0.6 R4O2 + HO2 + OH                        ', & ! index 1103
+     '           LIMO3H --> CO2 + RCHO + 0.8 R4O2 + MCO3 + 0.4 CH2O + OH                                  ', & ! index 1104
+     '           LIMO2H --> CO2 + RCHO + 0.8 R4O2 + MCO3 + 0.4 CH2O + OH                                  ', & ! index 1105
+     '              PIP --> 0.675 MYRCO + 0.45 ACET + 0.45 MVK + 0.1 CH2O + HO2 + OH                      ', & ! index 1106
+     '            LIMAL --> PCO + 0.9 LIMO3 + CO + HO2                                                    ' /) ! index up to 1107
+  CHARACTER(LEN=100), PARAMETER, DIMENSION(1107) :: EQN_NAMES = (/&
     EQN_NAMES_0, EQN_NAMES_1, EQN_NAMES_2, EQN_NAMES_3, EQN_NAMES_4, &
     EQN_NAMES_5, EQN_NAMES_6, EQN_NAMES_7, EQN_NAMES_8, EQN_NAMES_9, &
     EQN_NAMES_10, EQN_NAMES_11, EQN_NAMES_12, EQN_NAMES_13, EQN_NAMES_14, &
